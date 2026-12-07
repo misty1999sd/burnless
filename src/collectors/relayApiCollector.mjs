@@ -16,15 +16,18 @@ const OPENROUTER_WATCH_PATTERNS = [
 ]
 
 const NEWAPI_WATCH_PATTERNS = [
-  /^claude-(opus|sonnet|haiku)-(4|5)/i,
+  /^claude-(fable|opus|sonnet|haiku)-(3\.7|4|5)/i,
+  /^claude-fable/i,
   /^gpt-(4o|5|6|image)/i,
+  /^codex/i,
   /^o[34]-/i,
   /^gemini-(2\.5|3|4)/i,
-  /^deepseek-(chat|reasoner|r1|v3|v4)/i,
+  /^deepseek-(chat|reasoner|r1|v3|v4|flash|pro)/i,
   /^grok-(3|4)/i,
   /^glm-[45]/i,
   /^kimi-k/i,
   /^qwen[34]-/i,
+  /^minimax-/i,
   /^(flux|dall-e|sora|veo|kling|seedream|seedance|nanobanana|nano-banana|qwen-image)/i,
 ]
 
@@ -46,7 +49,7 @@ function detectNewApiCategory(modelName, quotaType) {
   return quotaType === 1 ? 'image' : 'token'
 }
 
-function enrichRelayRow(raw, providerKind = 'relay', contextWindow = null) {
+function enrichRelayRow(raw, providerKind = 'relay', contextWindow = null, cachedCnyPer1M = null) {
   const base = normalizeRelayModelPrice(raw)
   const meta = canonicalizeModelMeta(base.model, base.category)
   const blended =
@@ -60,6 +63,7 @@ function enrichRelayRow(raw, providerKind = 'relay', contextWindow = null) {
     canonicalModel: meta.canonicalModel,
     category: meta.category,
     modelFamily: meta.modelFamily,
+    cachedCnyPer1M: Number.isFinite(Number(cachedCnyPer1M)) && Number(cachedCnyPer1M) > 0 ? Math.round(Number(cachedCnyPer1M) * 10000) / 10000 : null,
     blendedCnyPer1M: blended,
     contextWindow: Number.isFinite(Number(contextWindow)) ? Number(contextWindow) : null,
     observedAt: new Date().toISOString(),
@@ -268,10 +272,19 @@ export function parseNewApiPricingPayload(pricingJson, statusJson, source, usdTo
       const quotaType = Number(m.quota_type || 0)
       const groups = Array.isArray(m.enable_groups) ? m.enable_groups : []
       let ratio = defaultGroupRatio
+      let chosenGroup = groups.includes('default') ? 'default' : ''
       if (groups.length > 0 && !groups.includes('default')) {
-        const candidates = groups.map((g) => Number(groupRatios[g])).filter((n) => Number.isFinite(n) && n > 0)
-        if (candidates.length > 0) ratio = Math.min(...candidates)
+        let bestRatio = Infinity
+        for (const g of groups) {
+          const r = Number(groupRatios[g])
+          if (Number.isFinite(r) && r > 0 && r < bestRatio) {
+            bestRatio = r
+            chosenGroup = g
+          }
+        }
+        if (Number.isFinite(bestRatio)) ratio = bestRatio
       }
+      const grpSuffix = chosenGroup && chosenGroup !== 'default' ? ` · 分组 ${chosenGroup}` : ''
 
       const category = detectNewApiCategory(name, quotaType)
       if (quotaType === 1) {
@@ -287,7 +300,7 @@ export function parseNewApiPricingPayload(pricingJson, statusJson, source, usdTo
           unit: category === 'image' ? '张' : '次',
           paymentMethods: source.paymentMethods,
           homepage: source.homepage,
-          note: `New-API 实抓 · 站内汇率 ¥${cnyPerStationUsd}/$1`,
+          note: `New-API${grpSuffix} · 汇率 ¥${cnyPerStationUsd}/$1`,
         })
       }
 
@@ -308,7 +321,7 @@ export function parseNewApiPricingPayload(pricingJson, statusJson, source, usdTo
         outputCnyPer1M: outCny,
         paymentMethods: source.paymentMethods,
         homepage: source.homepage,
-        note: `New-API 实抓 · 汇率 ¥${cnyPerStationUsd}/$1 · 倍率 ${modelRatio}x`,
+        note: `New-API${grpSuffix} · 汇率 ¥${cnyPerStationUsd}/$1 · 倍率 ${modelRatio}×`,
       })
     })
     .filter(Boolean)
@@ -382,6 +395,7 @@ export async function collectShengsuanyunRelay(source, usdToCny = 7.25, fetchImp
       const inCny = Number(m.pricing.input_price) > 0 ? Math.round(Number(m.pricing.input_price) * mult * 10000) / 10000 : null
       const outCny = Number(m.pricing.output_price) > 0 ? Math.round(Number(m.pricing.output_price) * mult * 10000) / 10000 : null
       const imgCny = Number(m.pricing.image_price) > 0 ? Math.round(Number(m.pricing.image_price) * mult * 10000) / 10000 : null
+      const cachedCny = Number(m.pricing.cached_price) > 0 ? Math.round(Number(m.pricing.cached_price) * mult * 10000) / 10000 : null
       const isImg = inCny === null && imgCny !== null
       return enrichRelayRow(
         {
@@ -395,10 +409,11 @@ export async function collectShengsuanyunRelay(source, usdToCny = 7.25, fetchImp
           unit: isImg ? '张' : '1M tokens',
           paymentMethods: source.paymentMethods,
           homepage: source.homepage,
-          note: `胜算云公开路由实抓${m.supports_prompt_cache ? ' · 支持 Prompt 缓存' : ''}`,
+          note: `胜算云公开路由实抓${m.supports_prompt_cache ? ' · 支持缓存计费' : ''}`,
         },
         'relay',
-        m.context_window
+        m.context_window,
+        cachedCny
       )
     })
 
@@ -440,6 +455,7 @@ export async function collectPpioRelay(source, fetchImpl = globalThis.fetch) {
     .map((m) => {
       const inCny = Number(m.pricing.prompt.price_per_m_decimal)
       const outCny = Number(m.pricing.completion?.price_per_m_decimal || inCny)
+      const cachedCny = Number(m.pricing.input_cache_read?.price_per_m_decimal || 0) || null
       return enrichRelayRow(
         {
           providerId: source.id,
@@ -453,7 +469,8 @@ export async function collectPpioRelay(source, fetchImpl = globalThis.fetch) {
           note: '派欧算力云公开模型价目实抓（CNY 直结）',
         },
         'relay',
-        m.context_size
+        m.context_size,
+        cachedCny
       )
     })
 
@@ -502,6 +519,7 @@ export async function collectModelsDevOfficial(source, usdToCny = 7.25, fetchImp
     for (const m of list.slice(0, 8)) {
       const inCny = Math.round(Number(m.cost.input) * usdToCny * 10000) / 10000
       const outCny = Math.round(Number(m.cost.output || m.cost.input) * usdToCny * 10000) / 10000
+      const cachedCny = Number(m.cost.cache_read) > 0 ? Math.round(Number(m.cost.cache_read) * usdToCny * 10000) / 10000 : null
       models.push(
         enrichRelayRow(
           {
@@ -513,10 +531,11 @@ export async function collectModelsDevOfficial(source, usdToCny = 7.25, fetchImp
             outputCnyPer1M: outCny,
             paymentMethods: prov.payment,
             homepage: prov.homepage,
-            note: `官方公开美元标价 $${m.cost.input} / $${m.cost.output}（models.dev 同步）`,
+            note: `官方标价 $${m.cost.input}/$${m.cost.output}${m.cost.cache_read ? ` · 缓存读 $${m.cost.cache_read}` : ''}`,
           },
           'official',
-          m.limit?.context
+          m.limit?.context,
+          cachedCny
         )
       )
     }
@@ -550,22 +569,185 @@ export async function collectModelsDevOfficial(source, usdToCny = 7.25, fetchImp
   }
 }
 
+/**
+ * Sub2API Model Plaza (`/api/v1/model-plaza` + optional `/api/v1/settings/public`)
+ * Parses grouped subscription-pool / payg multipliers with exact Input, Output, Cache-Write & Cache-Read CNY/1M prices!
+ */
+export function parseSub2ApiPlazaPayload(plazaJson, source) {
+  const groups = Array.isArray(plazaJson?.data?.groups) ? plazaJson.data.groups : []
+  const cnyPerCredit = Number.isFinite(Number(source.cnyPerCredit)) && Number(source.cnyPerCredit) > 0 ? Number(source.cnyPerCredit) : 1
+  const maxItems = Number(source.maxModels) || 48
+
+  const bestByCanonical = new Map()
+  let rawCount = 0
+
+  for (const g of groups) {
+    // Negative IDs on Sub2API (e.g. -1, -2, -3) are read-only official baseline reference groups, not purchasable!
+    if (Number(g.id) < 0) continue
+    const mult = Number(g.rate_multiplier)
+    if (!Number.isFinite(mult) || mult <= 0) continue
+    const gModels = Array.isArray(g.models) ? g.models : []
+    rawCount += gModels.length
+
+    for (const m of gModels) {
+      const name = String(m.name || m.id || '').trim()
+      if (!name || name.length > 60) continue
+      const p = m.pricing
+      if (!p) continue
+
+      const mode = String(p.billing_mode || 'token').toLowerCase()
+      const perReqRaw = Number(p.per_request_price ?? p.image_output_price ?? 0)
+      const inPerTok = Number(p.input_price ?? 0)
+      const outPerTok = Number(p.output_price ?? 0)
+      const cacheReadPerTok = Number(p.cache_read_price ?? 0)
+      const cacheWritePerTok = Number(p.cache_write_price ?? 0)
+
+      let row = null
+      const effMult = Math.round(mult * cnyPerCredit * 1000) / 1000
+      const grpName = String(g.name || '默认分组').trim().slice(0, 22)
+
+      if ((mode === 'per_request' || mode === 'image' || mode === 'video') && perReqRaw > 0 && inPerTok <= 0) {
+        const perReqCny = Math.round(perReqRaw * mult * cnyPerCredit * 10000) / 10000
+        if (perReqCny <= 0) continue
+        const cat = detectNewApiCategory(name, 1)
+        row = enrichRelayRow({
+          providerId: source.id,
+          providerName: source.name,
+          model: name,
+          category: cat,
+          perRequestCny: perReqCny,
+          unit: cat === 'video' ? '次' : '张',
+          paymentMethods: source.paymentMethods,
+          homepage: source.homepage,
+          note: `Sub2API 分组「${grpName}」(${effMult}×)`,
+        })
+      } else if (inPerTok > 0 || outPerTok > 0) {
+        const inCny = Math.round(inPerTok * 1_000_000 * mult * cnyPerCredit * 10000) / 10000
+        const outCny = Math.round((outPerTok > 0 ? outPerTok : inPerTok) * 1_000_000 * mult * cnyPerCredit * 10000) / 10000
+        const cacheReadCny = cacheReadPerTok > 0 ? Math.round(cacheReadPerTok * 1_000_000 * mult * cnyPerCredit * 10000) / 10000 : null
+        const cacheWriteCny = cacheWritePerTok > 0 ? Math.round(cacheWritePerTok * 1_000_000 * mult * cnyPerCredit * 10000) / 10000 : null
+        if (inCny <= 0 && outCny <= 0) continue
+
+        const cwText = cacheWriteCny ? ` · 缓存写 ¥${cacheWriteCny}/1M` : ''
+        row = enrichRelayRow(
+          {
+            providerId: source.id,
+            providerName: source.name,
+            model: name,
+            category: 'token',
+            inputCnyPer1M: inCny,
+            outputCnyPer1M: outCny,
+            paymentMethods: source.paymentMethods,
+            homepage: source.homepage,
+            note: `Sub2API 分组「${grpName}」(${effMult}×)${cwText}`,
+          },
+          'relay',
+          null,
+          cacheReadCny
+        )
+      }
+
+      if (!row) continue
+      const scorePrice = row.blendedCnyPer1M ?? row.perRequestCny ?? Infinity
+      const prev = bestByCanonical.get(row.canonicalModel)
+      const prevPrice = prev ? (prev.blendedCnyPer1M ?? prev.perRequestCny ?? Infinity) : Infinity
+      if (!prev || scorePrice < prevPrice) {
+        bestByCanonical.set(row.canonicalModel, row)
+      }
+    }
+  }
+
+  // Prioritize flagship coding/chat/image/video models first, then remaining models up to maxItems
+  const allDeduped = [...bestByCanonical.values()]
+  const watched = allDeduped.filter((r) => NEWAPI_WATCH_PATTERNS.some((re) => re.test(r.canonicalModel) || re.test(r.model)))
+  const others = allDeduped.filter((r) => !watched.includes(r))
+  const models = [...watched, ...others].slice(0, maxItems)
+
+  return { models, catalogTotal: rawCount, groupCount: groups.filter((g) => Number(g.id) >= 0).length }
+}
+
+export async function collectSub2ApiRelay(source, fetchImpl = globalThis.fetch) {
+  const t0 = Date.now()
+  const res = await fetchImpl(source.pricingUrl, {
+    headers: { 'User-Agent': BROWSER_UA, Accept: 'application/json' },
+    signal: AbortSignal.timeout(18_000),
+  })
+  const latencyMs = Date.now() - t0
+  if (!res.ok) {
+    const err = new Error(`${source.name} model-plaza HTTP ${res.status}`)
+    err.httpStatus = res.status
+    err.latencyMs = latencyMs
+    throw err
+  }
+  const plazaJson = await res.json()
+  const parsed = parseSub2ApiPlazaPayload(plazaJson, source)
+
+  return {
+    sourceId: source.id,
+    sourceName: source.name,
+    status: 'ok',
+    httpStatus: res.status,
+    latencyMs,
+    count: parsed.models.length,
+    catalogTotal: parsed.catalogTotal,
+    models: parsed.models,
+    changelogEvents: [],
+  }
+}
+
+/**
+ * Lightweight live health & latency probe for verified grassroots relays whose pricing requires login.
+ */
+export async function collectRelayDirectoryProbe(source, fetchImpl = globalThis.fetch) {
+  const t0 = Date.now()
+  const target = source.statusUrl || source.pricingUrl || source.homepage
+  const res = await fetchImpl(target, {
+    headers: { 'User-Agent': BROWSER_UA, Accept: 'application/json, text/html' },
+    signal: AbortSignal.timeout(14_000),
+  })
+  const latencyMs = Date.now() - t0
+  if (!res.ok) {
+    const err = new Error(`${source.name} probe HTTP ${res.status}`)
+    err.httpStatus = res.status
+    err.latencyMs = latencyMs
+    throw err
+  }
+  return {
+    sourceId: source.id,
+    sourceName: source.name,
+    status: 'ok',
+    httpStatus: res.status,
+    latencyMs,
+    count: 0,
+    catalogTotal: 0,
+    models: [],
+    changelogEvents: [],
+  }
+}
+
 export async function collectAllRelays(config, fetchImpl = globalThis.fetch) {
   const usdToCny = Number(config.usdToCny) || 7.25
   const enabled = (config.relayApis || []).filter((s) => s.enabled)
+  const settled = new Array(enabled.length)
+  const concurrency = Math.min(16, Math.max(1, enabled.length))
+  let nextIdx = 0
 
-  const settled = await Promise.all(
-    enabled.map(async (src) => {
+  async function worker() {
+    while (nextIdx < enabled.length) {
+      const idx = nextIdx++
+      const src = enabled[idx]
       const t0 = Date.now()
       try {
         let out
         if (src.type === '66code') out = await collect66codeRelay(src, fetchImpl)
+        else if (src.type === 'sub2api') out = await collectSub2ApiRelay(src, fetchImpl)
+        else if (src.type === 'relay-probe') out = await collectRelayDirectoryProbe(src, fetchImpl)
         else if (src.type === 'new-api') out = await collectNewApiRelay(src, usdToCny, fetchImpl)
         else if (src.type === 'shengsuanyun') out = await collectShengsuanyunRelay(src, usdToCny, fetchImpl)
         else if (src.type === 'ppinfra') out = await collectPpioRelay(src, fetchImpl)
         else if (src.type === 'models-dev') out = await collectModelsDevOfficial(src, usdToCny, fetchImpl)
         else out = await collectOpenRouterRelay(src, usdToCny, fetchImpl)
-        return {
+        settled[idx] = {
           source: src,
           models: out.models,
           changelogEvents: out.changelogEvents || [],
@@ -582,7 +764,7 @@ export async function collectAllRelays(config, fetchImpl = globalThis.fetch) {
           },
         }
       } catch (err) {
-        return {
+        settled[idx] = {
           source: src,
           models: [],
           changelogEvents: [],
@@ -599,8 +781,10 @@ export async function collectAllRelays(config, fetchImpl = globalThis.fetch) {
           },
         }
       }
-    })
-  )
+    }
+  }
+
+  await Promise.all(Array.from({ length: concurrency }, () => worker()))
 
   const allModels = []
   const logs = []

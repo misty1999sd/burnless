@@ -1,1641 +1,2117 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>AI 选型与比价导航 · 2026 SOTA 模型 / 正版订阅 / 靠谱卡网与中转站</title>
-<meta name="description" content="面向普通 AI 用户的模型选型与全网比价导航：2026 最新 SOTA 榜（Claude Fable 5.2 / Gemini 4 / GPT-6.2）、正版官方订阅直达、清洗后卡网避坑比价、AI 中转站导航与人话账单换算。" />
-<style>
-  :root {
-    --ink: #0B1220;
-    --ink-soft: #334155;
-    --muted: #64748B;
-    --muted-light: #94A3B8;
-    --bg: #F8F9FB;
-    --surface: #FFFFFF;
-    --surface-subtle: #F1F5F9;
-    --line: rgba(15, 23, 42, 0.08);
-    --line-strong: rgba(15, 23, 42, 0.14);
-    --accent: #1D4ED8;
-    --accent-soft: rgba(29, 78, 216, 0.08);
-    --teal: #0F766E;
-    --teal-soft: rgba(15, 118, 110, 0.09);
-    --amber: #B45309;
-    --amber-soft: rgba(180, 83, 9, 0.10);
-    --rose: #BE123C;
-    --rose-soft: rgba(190, 18, 60, 0.09);
-    --radius-lg: 20px;
-    --radius-md: 14px;
-    --radius-sm: 10px;
-    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.03);
-    --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.07);
-    --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>卡网比价 · 模探 MoTan</title>
+  <meta name="description" content="实时汇总全网 AI 订阅卡网与号商价格，今日稳健最低价一目了然。" />
+  <script>window.__MOTAN_STATIC__=true;(function(){try{var t=localStorage.getItem('motan_theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+  <style>
+/* Default Dark Mode (Obsidian & Warm Ivory Editorial) */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0C0D10;
+  --surface: #14161C;
+  --surface-tint: #1B1E27;
+  --surface-tint-hover: #242834;
+  --surface-warm: #19181C;
+  --surface-table-head: rgba(255, 255, 255, 0.025);
+  --surface-row-hover: rgba(255, 255, 255, 0.032);
+  --topbar-bg: rgba(12, 13, 16, 0.84);
+  --guide-body-bg: #101218;
+  --ink: #F2F1EC;
+  --ink-2: #B6BAC4;
+  --muted: #7C8291;
+  --btn-primary-bg: #F2F1EC;
+  --btn-primary-ink: #0C0D10;
+  --nav-hover-bg: rgba(242, 241, 236, 0.07);
+  --dot-track: rgba(242, 241, 236, 0.18);
+  --line: rgba(242, 241, 236, 0.085);
+  --line-strong: rgba(242, 241, 236, 0.17);
+  --accent: #EA7A52;
+  --accent-soft: rgba(234, 122, 82, 0.15);
+  --accent-glow: rgba(234, 122, 82, 0.13);
+  --ok: #34D399;
+  --ok-soft: rgba(52, 211, 153, 0.13);
+  --warn: #FBBF24;
+  --warn-soft: rgba(251, 191, 36, 0.13);
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 40px -24px rgba(0, 0, 0, 0.65);
+  --shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 24px 52px -22px rgba(0, 0, 0, 0.82);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
 
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-sans);
-    line-height: 1.62;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
+/* Optional Warm Ivory Light Mode */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F6F4EF;
+  --surface: #FFFFFF;
+  --surface-tint: #F1EEE7;
+  --surface-tint-hover: #E7E2D8;
+  --surface-warm: #FAF6F0;
+  --surface-table-head: rgba(246, 244, 239, 0.55);
+  --surface-row-hover: rgba(246, 244, 239, 0.65);
+  --topbar-bg: rgba(246, 244, 239, 0.86);
+  --guide-body-bg: #FCFAF6;
+  --ink: #141413;
+  --ink-2: #524E49;
+  --muted: #8C867D;
+  --btn-primary-bg: #141413;
+  --btn-primary-ink: #FAF8F5;
+  --nav-hover-bg: rgba(20, 20, 19, 0.05);
+  --dot-track: rgba(20, 20, 19, 0.14);
+  --line: rgba(20, 20, 19, 0.08);
+  --line-strong: rgba(20, 20, 19, 0.16);
+  --accent: #C85532;
+  --accent-soft: rgba(200, 85, 50, 0.09);
+  --accent-glow: rgba(200, 85, 50, 0.08);
+  --ok: #1B6B52;
+  --ok-soft: rgba(27, 107, 82, 0.09);
+  --warn: #A16207;
+  --warn-soft: rgba(161, 98, 7, 0.09);
+  --danger: #B42318;
+  --danger-soft: rgba(180, 35, 24, 0.08);
+  --shadow-card: 0 1px 2px rgba(20, 20, 19, 0.03), 0 16px 36px -24px rgba(20, 20, 19, 0.14);
+  --shadow-hover: 0 4px 12px rgba(20, 20, 19, 0.05), 0 24px 48px -24px rgba(20, 20, 19, 0.18);
+}
 
-  /* Sticky Clean Topbar */
-  .site-nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 60;
-    height: 64px;
-    display: flex;
-    align-items: center;
-    background: rgba(7, 11, 20, 0.92);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    transition: background 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
-  }
-  .site-nav.scrolled {
-    background: rgba(255, 255, 255, 0.96);
-    border-bottom-color: var(--line);
-    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
-  }
-  .nav-inner {
-    width: 100%;
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 0 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-  }
-  .brand-mark {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: #FFFFFF;
-    font-weight: 650;
-    font-size: 15px;
-    letter-spacing: -0.015em;
-    white-space: nowrap;
-  }
-  .brand-mark:hover { text-decoration: none; }
-  .site-nav.scrolled .brand-mark { color: var(--ink); }
-  .brand-dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: #38BDF8;
-    box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
-  }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-  .nav-links a {
-    font-size: 13.5px;
-    font-weight: 500;
-    color: rgba(241, 245, 249, 0.9);
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: #FFFFFF; text-decoration: none; }
-  .site-nav.scrolled .nav-links a { color: var(--ink-soft); }
-  .site-nav.scrolled .nav-links a:hover { color: var(--ink); }
-  .nav-pill-cta {
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: rgba(59, 130, 246, 0.2);
-    border: 1px solid rgba(147, 197, 253, 0.34);
-    color: #EFF6FF !important;
-    font-size: 12.5px !important;
-    font-weight: 600 !important;
-  }
-  .site-nav.scrolled .nav-pill-cta {
-    background: var(--accent-soft);
-    border-color: rgba(29, 78, 216, 0.2);
-    color: var(--accent) !important;
-  }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse 78% 460px at 50% -90px, var(--accent-glow), transparent 72%);
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
 
-  /* Hero: Interactive Consumer Scenario Selector */
-  .hero-banner {
-    position: relative;
-    min-height: 540px;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    background: radial-gradient(1200px 600px at 80% 10%, #15284A 0%, #0A1120 55%, #060911 100%);
-    color: #F8FAFC;
-    padding: 108px 0 72px;
-  }
-  #hero-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%; height: 100%;
-    pointer-events: none;
-  }
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 0 28px;
-  }
-  .hero-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    font-weight: 500;
-    color: #BAE6FD;
-    padding: 5px 13px;
-    border-radius: 999px;
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(125, 211, 252, 0.24);
-    margin-bottom: 18px;
-  }
-  .hero-title {
-    margin: 0 0 14px;
-    font-size: clamp(30px, 4.4vw, 48px);
-    font-weight: 700;
-    line-height: 1.16;
-    letter-spacing: -0.03em;
-    max-width: 820px;
-    background: linear-gradient(180deg, #FFFFFF 35%, #CBD5E1 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .hero-sub {
-    margin: 0 0 28px;
-    max-width: 660px;
-    font-size: 15.5px;
-    line-height: 1.72;
-    color: #94A3B8;
-  }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; }
+select option, select optgroup { background-color: var(--surface); color: var(--ink); }
 
-  /* Interactive 6-Scenario Picker in Hero */
-  .scenario-prompt {
-    font-size: 13px;
-    font-weight: 600;
-    color: #CBD5E1;
-    margin-bottom: 12px;
-  }
-  .scenario-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-  .sc-pill {
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: rgba(255, 255, 255, 0.06);
-    color: #E2E8F0;
-    font-family: var(--font-sans);
-    font-size: 13.5px;
-    font-weight: 500;
-    padding: 10px 16px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all 0.22s var(--ease);
-  }
-  .sc-pill:hover {
-    background: rgba(255, 255, 255, 0.13);
-    border-color: rgba(255, 255, 255, 0.3);
-    transform: translateY(-1px);
-  }
-  .sc-pill.active {
-    background: #FFFFFF;
-    color: #0B1220;
-    border-color: #FFFFFF;
-    font-weight: 650;
-    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.16);
-  }
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
 
-  .scenario-card {
-    background: rgba(15, 23, 42, 0.72);
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: var(--radius-lg);
-    padding: 22px 26px;
-    display: grid;
-    grid-template-columns: 1.3fr 1fr auto;
-    gap: 24px;
-    align-items: center;
-    backdrop-filter: blur(10px);
-  }
-  .sc-kicker {
-    font-size: 11.5px;
-    color: #93C5FD;
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
-  .sc-models {
-    font-size: 18px;
-    font-weight: 700;
-    color: #FFFFFF;
-    margin-bottom: 4px;
-  }
-  .sc-alt {
-    font-size: 13px;
-    color: #94A3B8;
-  }
-  .sc-advice {
-    font-size: 13.5px;
-    color: #E2E8F0;
-    line-height: 1.6;
-  }
-  .sc-buyhint {
-    font-size: 12px;
-    color: #6EE7B7;
-    margin-top: 6px;
-  }
-  .sc-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    min-width: 148px;
-  }
-  .btn-white-sm {
-    display: inline-flex; justify-content: center; align-items: center;
-    padding: 9px 16px; border-radius: 10px;
-    background: #FFFFFF; color: #0B1220;
-    font-size: 13px; font-weight: 650; border: 0; cursor: pointer;
-    font-family: var(--font-sans);
-    transition: transform 0.2s;
-  }
-  .btn-white-sm:hover { transform: translateY(-1px); text-decoration: none; }
-  .btn-outline-sm {
-    display: inline-flex; justify-content: center; align-items: center;
-    padding: 8px 16px; border-radius: 10px;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.18);
-    color: #E2E8F0;
-    font-size: 12.5px; font-weight: 500;
-  }
-  .btn-outline-sm:hover { background: rgba(255,255,255,0.12); text-decoration: none; }
+/* Minimalist Airy Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--topbar-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.brand-mark {
+  width: 31px;
+  height: 31px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--accent) 0%, #D95E38 100%);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: 0 6px 16px -6px rgba(234, 122, 82, 0.55);
+}
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.brand-en {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  margin-left: 2px;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-link {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.nav-link:hover { color: var(--ink); background: var(--nav-hover-bg); }
+.nav-link.active { background: var(--btn-primary-bg); color: var(--btn-primary-ink); }
 
-  /* Layout Containers */
-  .container {
-    width: 100%;
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 0 28px;
-  }
-  .section {
-    padding: clamp(56px, 7vw, 84px) 0;
-    scroll-margin-top: 72px;
-  }
-  .section + .section {
-    border-top: 1px solid var(--line);
-  }
-  .sec-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 30px;
-  }
-  .sec-eyebrow {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 8px;
-  }
-  .sec-title {
-    margin: 0 0 8px;
-    font-size: clamp(22px, 2.8vw, 30px);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    color: var(--ink);
-  }
-  .sec-desc {
-    margin: 0;
-    max-width: 680px;
-    font-size: 14.5px;
-    color: var(--muted);
-  }
+.topbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.nav-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.theme-toggle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+  padding: 0;
+}
+.theme-toggle:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+.theme-toggle svg { width: 15px; height: 15px; display: block; }
+[data-theme="dark"] .icon-moon { display: none; }
+[data-theme="light"] .icon-sun { display: none; }
 
-  /* Section 1: 8-Dimension SOTA Grid */
-  .sota-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-  }
-  .sota-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    padding: 20px;
-    box-shadow: var(--shadow-sm);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 12px;
-    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s;
-  }
-  .sota-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
-    border-color: var(--line-strong);
-  }
-  .sota-top-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-  .sota-dim {
-    font-size: 12px;
-    font-weight: 650;
-    color: var(--accent);
-  }
-  .sota-badge {
-    font-size: 10.5px;
-    font-weight: 600;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: var(--surface-subtle);
-    color: var(--ink-soft);
-    white-space: nowrap;
-  }
-  .sota-model {
-    font-size: 16.5px;
-    font-weight: 700;
-    color: var(--ink);
-    letter-spacing: -0.015em;
-    margin-bottom: 4px;
-  }
-  .sota-metric {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--teal);
-    margin-bottom: 8px;
-  }
-  .sota-desc {
-    margin: 0;
-    font-size: 12.5px;
-    color: var(--muted);
-    line-height: 1.58;
-  }
-  .sota-bill-box {
-    background: #F8FAFC;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 9px 11px;
-    font-size: 12px;
-  }
-  .sota-bill-main {
-    font-weight: 650;
-    color: var(--ink);
-  }
-  .sota-bill-sub {
-    font-size: 11.5px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-  .sota-links {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding-top: 8px;
-    border-top: 1px solid var(--line);
-    font-size: 12px;
-  }
-  .sota-jump {
-    border: 0; background: transparent; padding: 0;
-    font-family: var(--font-sans); font-size: 12px; font-weight: 650;
-    color: var(--accent); cursor: pointer;
-  }
-  .sota-jump:hover { text-decoration: underline; }
-  .sota-off-link {
-    color: var(--muted);
-    font-size: 11.5px;
-  }
-  .sota-off-link:hover { color: var(--ink); }
+/* Home Editorial Mission Banner */
+.home-banner {
+  padding: 36px 0 8px;
+}
+.banner-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 60% 120% at 92% 0%, var(--accent-soft), transparent 65%),
+    linear-gradient(145deg, var(--surface) 0%, var(--surface-warm) 100%);
+  padding: 38px 42px;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.9fr);
+  gap: 32px;
+  align-items: center;
+}
+@media (max-width: 860px) {
+  .banner-card { grid-template-columns: 1fr; padding: 28px 24px; gap: 22px; }
+}
+.banner-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 16px;
+}
+.banner-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.banner-lead {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  max-width: 580px;
+}
+.banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.banner-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.banner-metric {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.banner-metric-val {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.banner-metric-lbl {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 3px var(--ok-soft);
+  display: inline-block;
+}
 
-  /* Official Quick Bar */
-  .official-strip {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 28px;
-  }
-  .off-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    padding: 14px 15px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 8px;
-    transition: border-color 0.2s, transform 0.2s var(--ease);
-  }
-  .off-card:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
-  .off-vendor { font-size: 11px; font-weight: 600; color: var(--accent); }
-  .off-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
-  .off-price { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--ink-soft); }
-  .off-tip { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
-  .off-cta { font-size: 11.5px; font-weight: 650; color: var(--accent); }
+/* Spacious Editorial Page Header */
+.page-header {
+  padding: 52px 0 32px;
+}
+.page-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 28px;
+}
+.page-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.page-lead {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: var(--ink-2);
+  max-width: 580px;
+}
 
-  /* Clean 3-Tier Spotlights */
-  .spotlight-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 24px;
-  }
-  .spot-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    padding: 15px 16px;
-    cursor: pointer;
-    transition: border-color 0.2s, transform 0.2s var(--ease);
-  }
-  .spot-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
-  .spot-card.selected { border-color: var(--accent); background: #F5F8FF; }
-  .spot-title { font-size: 13px; font-weight: 650; color: var(--ink); margin-bottom: 8px; }
-  .spot-price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
-  .spot-price { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--ink); }
-  .spot-ref { font-size: 11px; color: var(--muted-light); }
-  .spot-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .spot-shared { font-size: 11px; color: var(--amber); padding-top: 6px; border-top: 1px dashed var(--line); }
+/* Section Rhythm */
+.section {
+  padding: 36px 0 56px;
+  scroll-margin-top: 84px;
+}
+.section-tight { padding: 12px 0 48px; }
+.section-divider { border-top: 1px solid var(--line); }
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 24px;
+}
+.section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.section-meta {
+  font-size: 13px;
+  color: var(--muted);
+}
 
-  /* Filter Bars & Controls */
-  .filter-bar {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    padding: 14px 16px;
-    margin-bottom: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .filter-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .pill-group {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    padding: 4px;
-    border-radius: 999px;
-    background: var(--surface-subtle);
-    border: 1px solid var(--line);
-  }
-  .pill-btn {
-    border: 0; background: transparent;
-    color: var(--muted); font-family: var(--font-sans);
-    font-size: 12.5px; font-weight: 500;
-    padding: 6px 12px; border-radius: 999px;
-    cursor: pointer; transition: all 0.2s;
-  }
-  .pill-btn:hover { color: var(--ink); }
-  .pill-btn.active {
-    background: var(--surface); color: var(--ink);
-    font-weight: 650; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
-  }
-  .filter-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-  .input-box, .select-box {
-    height: 36px;
-    padding: 0 12px;
-    border-radius: 10px;
-    border: 1px solid var(--line-strong);
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-sans);
-    font-size: 13px;
-    outline: none;
-  }
-  .input-box { min-width: 210px; }
-  .input-box:focus, .select-box:focus { border-color: var(--accent); background: var(--surface); }
-  .check-label {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 12.5px; color: var(--muted); cursor: pointer;
-  }
+/* Hero Carousel (Home Top Lowest Deals) */
+.carousel-stage {
+  position: relative;
+  padding: 28px 0 12px;
+}
+.carousel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.carousel-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+.carousel-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.icon-circle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  transition: all 0.2s var(--ease);
+}
+.icon-circle-btn:hover { background: var(--btn-primary-bg); color: var(--btn-primary-ink); border-color: var(--btn-primary-bg); }
+.carousel-viewport {
+  overflow: hidden;
+  margin: -10px 0 -18px;
+  padding: 10px 0 18px;
+}
+.carousel-track {
+  display: flex;
+  transition: transform 0.65s var(--ease);
+  will-change: transform;
+}
+.carousel-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  padding: 0 2px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.deal-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease);
+}
+.deal-card:hover, .deal-card.active {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(200, 85, 50, 0.35);
+}
+.deal-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.deal-save {
+  color: var(--ok);
+  background: var(--ok-soft);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.deal-title {
+  margin: 6px 0 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.deal-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.deal-price {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+.deal-official {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.deal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+.carousel-dot {
+  width: 22px;
+  height: 4px;
+  border-radius: 999px;
+  border: none;
+  background: var(--dot-track);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.25s var(--ease);
+}
+.carousel-dot.active { width: 42px; background: var(--ink); }
 
-  /* Tables */
-  .table-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
-    overflow-x: auto;
-  }
-  table.data-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 860px;
-    font-size: 13px;
-  }
-  .data-table th {
-    text-align: left;
-    padding: 13px 16px;
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--muted);
-    background: #FAFBFC;
-    border-bottom: 1px solid var(--line);
-    white-space: nowrap;
-  }
-  .data-table td {
-    padding: 14px 16px;
-    border-bottom: 1px solid var(--line);
-    vertical-align: middle;
-  }
-  .data-table tbody tr:hover { background: #F8FAFC; }
-  .data-table tbody tr:last-child td { border-bottom: 0; }
-  .mono { font-family: var(--font-mono); }
+/* Surfaces, Buttons, Pills & Controls */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s var(--ease);
+}
+.btn:hover { border-color: var(--ink); }
+.btn-primary {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+}
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.btn-soft {
+  background: var(--surface-tint);
+  border-color: transparent;
+  color: var(--ink);
+}
+.btn-soft:hover { background: var(--surface-tint-hover); }
+.btn-sm { height: 32px; padding: 0 12px; font-size: 12.5px; border-radius: 8px; }
 
-  .score-badge {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-size: 11.5px; font-weight: 650;
-    padding: 3px 9px; border-radius: 999px; white-space: nowrap;
-  }
-  .tier-stable { background: var(--teal-soft); color: var(--teal); }
-  .tier-caution { background: var(--amber-soft); color: var(--amber); }
-  .tier-elevated { background: var(--rose-soft); color: var(--rose); }
+.segmented {
+  display: inline-flex;
+  background: var(--surface-tint);
+  padding: 4px;
+  border-radius: 12px;
+  gap: 2px;
+}
+.seg-btn {
+  padding: 7px 16px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+  white-space: nowrap;
+}
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+}
 
-  .tag-pill {
-    display: inline-block;
-    font-size: 11px; font-weight: 600;
-    padding: 3px 8px; border-radius: 6px;
-    background: var(--surface-subtle); color: var(--ink-soft);
-    white-space: nowrap;
-  }
-  .tag-official { background: var(--accent-soft); color: var(--accent); }
-  .tag-topup { background: var(--teal-soft); color: var(--teal); }
-  .tag-shared { background: var(--amber-soft); color: var(--amber); }
-  .tag-noise { background: var(--rose-soft); color: var(--rose); }
-  .price-strong { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--ink); }
-  .dev-note { font-size: 11.5px; color: var(--muted); }
-  .dev-warn { color: var(--rose); font-weight: 600; }
+.pill-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pill {
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s var(--ease);
+  white-space: nowrap;
+}
+.pill:hover { border-color: var(--line-strong); color: var(--ink); }
+.pill.active { background: var(--btn-primary-bg); border-color: var(--btn-primary-bg); color: var(--btn-primary-ink); }
 
-  /* Relay Merchant Cards */
-  .merchant-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 22px;
-  }
-  .merchant-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    padding: 15px 16px;
-    box-shadow: var(--shadow-sm);
-    cursor: pointer;
-    transition: border-color 0.2s, transform 0.2s var(--ease);
-  }
-  .merchant-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
-  .merchant-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14); }
-  .mc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
-  .mc-name { font-size: 14px; font-weight: 650; color: var(--ink); }
-  .mc-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-  .mc-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; font-size: 11.5px; color: var(--muted); }
-  .probe-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
-  .probe-bar { width: 4px; border-radius: 2px; background: #10B981; }
-  .probe-bar.err { background: #E11D48; }
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.ctrl-select, .ctrl-input {
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.18s var(--ease);
+}
+.ctrl-select:focus, .ctrl-input:focus { border-color: var(--ink); }
+.ctrl-input { min-width: 220px; flex: 1 1 220px; max-width: 320px; }
+.ctrl-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--ink-2);
+  cursor: pointer;
+  user-select: none;
+}
 
-  /* Bill Mode Toggle */
-  .mode-switch {
-    display: inline-flex;
-    padding: 4px;
-    border-radius: 999px;
-    background: var(--surface);
-    border: 1px solid var(--line-strong);
-  }
-  .mode-btn {
-    border: 0; background: transparent;
-    padding: 6px 14px; border-radius: 999px;
-    font-family: var(--font-sans); font-size: 12.5px; font-weight: 600;
-    color: var(--muted); cursor: pointer;
-  }
-  .mode-btn.active { background: var(--ink); color: #FFFFFF; }
+/* Clean Quiet Status Tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.tag-ok { background: var(--ok-soft); color: var(--ok); }
+.tag-warn { background: var(--warn-soft); color: var(--warn); }
+.tag-danger { background: var(--danger-soft); color: var(--danger); }
+.tag-accent { background: var(--accent-soft); color: var(--accent); }
+.tag-muted { background: var(--surface-tint); color: var(--ink-2); }
+.dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+.dot-ok { background: var(--ok); }
+.dot-warn { background: var(--warn); }
+.dot-danger { background: var(--danger); }
 
-  /* Drawers (Region / Cardshops / Welfare) */
-  details.clean-drawer {
-    margin-top: 18px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    padding: 15px 20px;
-  }
-  details.clean-drawer summary {
-    cursor: pointer;
-    font-size: 13.5px;
-    font-weight: 650;
-    color: var(--ink);
-  }
-  .welfare-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 14px;
-  }
-  .welfare-card {
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 14px;
-    background: var(--bg);
-  }
+/* Airy Editorial Tables */
+.table-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+  box-shadow: var(--shadow-card);
+}
+table.clean-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+table.clean-table th {
+  text-align: left;
+  padding: 15px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  background: var(--surface-table-head);
+}
+table.clean-table td {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+table.clean-table tbody tr:last-child td { border-bottom: none; }
+table.clean-table tbody tr { transition: background 0.15s ease; }
+table.clean-table tbody tr:hover { background: var(--surface-row-hover); }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.num-right { text-align: right; white-space: nowrap; }
+.price-val { font-family: var(--font-mono); font-size: 16px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.sub-text { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+.row-title { font-weight: 600; color: var(--ink); line-height: 1.45; }
+.row-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: all 0.16s var(--ease);
+  white-space: nowrap;
+}
+.row-link:hover { background: var(--btn-primary-bg); border-color: var(--btn-primary-bg); color: var(--btn-primary-ink); }
 
-  /* Changelog & Submission */
-  .changelog-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .cl-item {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    padding: 15px 18px;
-  }
-  .cl-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
-  .cl-badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
-  .cl-badge.drop { background: var(--teal-soft); color: var(--teal); }
-  .cl-date { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted-light); }
-  .cl-model { font-size: 14px; font-weight: 650; color: var(--ink); margin-bottom: 4px; }
-  .cl-sum { margin: 0; font-size: 12.5px; color: var(--muted); }
+/* Responsive Grids */
+.grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 
-  .submit-layout { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; align-items: start; }
-  .submit-guide, .submit-form-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    padding: 24px 26px;
-    box-shadow: var(--shadow-sm);
-  }
-  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .field { display: flex; flex-direction: column; gap: 5px; }
-  .field.full { grid-column: 1 / -1; }
-  .field label { font-size: 12px; font-weight: 600; color: var(--ink-soft); }
-  .field input, .field select {
-    padding: 9px 12px; border-radius: 10px;
-    border: 1px solid var(--line-strong); background: var(--bg);
-    font-family: var(--font-sans); font-size: 13px; color: var(--ink); outline: none;
-  }
-  .field input:focus, .field select:focus { border-color: var(--accent); background: var(--surface); }
-  .btn-submit {
-    margin-top: 14px; padding: 10px 20px; border-radius: 10px; border: 0;
-    background: var(--accent); color: #FFFFFF; font-family: var(--font-sans);
-    font-size: 13.5px; font-weight: 600; cursor: pointer;
-  }
-  .form-feedback { margin-top: 10px; font-size: 12.5px; padding: 9px 12px; border-radius: 10px; display: none; }
-  .form-feedback.ok { display: block; background: var(--teal-soft); color: var(--teal); }
-  .form-feedback.err { display: block; background: var(--rose-soft); color: var(--rose); }
+@media (max-width: 1040px) {
+  .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .carousel-slide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 740px) {
+  .container, .topbar-inner { padding: 0 18px; }
+  .grid-6, .grid-4, .grid-3, .grid-2, .carousel-slide { grid-template-columns: 1fr; }
+  .nav-status { display: none; }
+}
 
-  /* Footer */
-  .site-footer {
-    border-top: 1px solid var(--line);
-    background: var(--surface);
-    padding: 30px 0 38px;
-  }
-  .footer-inner {
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px;
-    font-size: 12.5px; color: var(--muted);
-  }
+/* Merchant Directory Cards */
+.site-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+.site-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.probe-strip { display: flex; align-items: flex-end; gap: 3px; height: 14px; }
+.probe-pip { width: 4px; height: 12px; border-radius: 2px; background: var(--ok); opacity: 0.78; }
+.probe-pip.fail { height: 7px; background: var(--danger); opacity: 0.82; }
 
-  @media (max-width: 1080px) {
-    .sota-grid, .merchant-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .official-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .spotlight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .scenario-card { grid-template-columns: 1fr; }
-    .submit-layout, .changelog-list, .welfare-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 640px) {
-    .sota-grid, .merchant-grid, .official-strip, .spotlight-grid, .form-grid { grid-template-columns: 1fr; }
-  }
+/* Calculator Drawer */
+.calc-drawer {
+  background: var(--surface-warm);
+  border: 1px solid rgba(200, 85, 50, 0.18);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  margin-bottom: 22px;
+}
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+  align-items: end;
+}
+@media (max-width: 780px) { .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.calc-field label { display: block; font-size: 12px; color: var(--ink-2); margin-bottom: 6px; }
+.calc-field input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+}
+.calc-summary {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Official Quick Cards on /models */
+.off-mini {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.off-mini:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+
+/* Frontier Intelligence Visualizations (/models) */
+.viz-deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.92fr);
+  gap: 20px;
+  margin-bottom: 30px;
+  align-items: stretch;
+}
+@media (max-width: 980px) {
+  .viz-deck { grid-template-columns: 1fr; }
+}
+.viz-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px 20px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+}
+.viz-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(460px 200px at 95% 0%, var(--accent-soft), transparent 72%);
+  pointer-events: none;
+}
+.viz-card > * { position: relative; z-index: 1; }
+.viz-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+.viz-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.viz-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.viz-stage {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.viz-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.viz-node {
+  cursor: pointer;
+  transition: transform 0.16s var(--ease), opacity 0.16s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.viz-node:hover { transform: scale(1.38); }
+.viz-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 20;
+  min-width: 210px;
+  max-width: 270px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 11px 13px;
+  box-shadow: var(--shadow-hover);
+  font-size: 12px;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+.viz-tooltip.show { opacity: 1; transform: translateY(0); }
+.radar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.radar-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-tint);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.radar-chip:hover { border-color: var(--accent); }
+.radar-chip .swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.vendor-emblem {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  background: var(--surface-tint);
+}
+.vendor-emblem svg { width: 16px; height: 16px; display: block; }
+.board-tab-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.board-tab-pill svg { width: 13px; height: 13px; flex-shrink: 0; opacity: 0.85; }
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 7px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface-tint);
+}
+.rank-badge.r1 { background: rgba(234, 179, 8, 0.18); color: #FACC15; border: 1px solid rgba(234, 179, 8, 0.34); }
+.rank-badge.r2 { background: rgba(148, 163, 184, 0.18); color: #CBD5E1; border: 1px solid rgba(148, 163, 184, 0.34); }
+.rank-badge.r3 { background: rgba(234, 122, 82, 0.18); color: #EA7A52; border: 1px solid rgba(234, 122, 82, 0.34); }
+[data-theme="light"] .rank-badge.r1 { color: #A16207; }
+[data-theme="light"] .rank-badge.r2 { color: #475569; }
+[data-theme="light"] .rank-badge.r3 { color: #C85532; }
+
+/* Score Bar */
+.score-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.score-track {
+  width: 82px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-tint);
+  overflow: hidden;
+}
+.score-fill { height: 100%; border-radius: 999px; background: var(--ink); transition: width 0.35s var(--ease); }
+.score-fill.accent { background: linear-gradient(90deg, #D95F38, #F59E0B); }
+.score-fill.ok { background: linear-gradient(90deg, #10B981, #34D399); }
+.score-fill.blue { background: linear-gradient(90deg, #3B82F6, #06B6D4); }
+.score-fill.violet { background: linear-gradient(90deg, #8B5CF6, #EC4899); }
+
+/* Curated Magazine Cards (/learn) */
+.video-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.video-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.video-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #1C1B1A;
+  overflow: hidden;
+}
+.video-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s var(--ease);
+}
+.video-card:hover .video-thumb img { transform: scale(1.03); }
+.video-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.video-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* AIHOT Daily Digest & Hot Topics (/learn) */
+.aihot-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 20px;
+  margin-bottom: 28px;
+  align-items: stretch;
+}
+@media (max-width: 920px) {
+  .aihot-top-grid { grid-template-columns: 1fr; }
+}
+.aihot-daily-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.aihot-daily-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(480px 220px at 100% 0%, var(--accent-soft), transparent 72%);
+  pointer-events: none;
+}
+.aihot-daily-card > * { position: relative; z-index: 1; }
+.hot-rank-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+.hot-rank-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+.hot-rank-item {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.16s var(--ease);
+}
+.hot-rank-item:last-child { border-bottom: none; }
+.hot-rank-item:hover { background: var(--row-hover); }
+.hot-rank-num {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  min-width: 22px;
+  flex-shrink: 0;
+}
+.hot-rank-num.top3 { color: var(--accent); }
+.hot-rank-title {
+  flex: 1;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.hot-rank-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.guide-accordion {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+.guide-item + .guide-item { border-top: 1px solid var(--line); }
+.guide-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 22px 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: background 0.16s ease;
+}
+.guide-summary::-webkit-details-marker { display: none; }
+.guide-summary:hover { background: var(--surface-row-hover); }
+.guide-body {
+  padding: 0 26px 26px;
+  border-top: 1px solid var(--line);
+  background: var(--guide-body-bg);
+}
+.guide-steps {
+  margin: 16px 0 0;
+  padding-left: 20px;
+  color: var(--ink-2);
+  line-height: 1.8;
+}
+.guide-steps li + li { margin-top: 8px; }
+
+/* Form (/submit) */
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-field.full { grid-column: 1 / -1; }
+.form-field label { font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+.form-field input, .form-field select, .form-field textarea {
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  outline: none;
+}
+.form-field input, .form-field select { height: 42px; }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--ink); }
+.notice {
+  margin-top: 16px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  display: none;
+}
+.notice.ok { display: block; background: var(--ok-soft); color: var(--ok); }
+.notice.err { display: block; background: var(--danger-soft); color: var(--danger); }
+
+/* Expand / Pagination Footer Bar */
+.expand-bar {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.expand-meta {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Contact Pills */
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.contact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: all 0.16s var(--ease);
+}
+.contact-chip:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+.contact-chip svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+/* Minimal Footer */
+.site-footer {
+  margin-top: 72px;
+  border-top: 1px solid var(--line);
+  padding: 36px 0 48px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 32px;
+}
+.footer-contact-bar {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+.footer-links a:hover { color: var(--ink); }
+.empty-state { padding: 48px 20px; text-align: center; color: var(--muted); }
+.hidden { display: none !important; }
 </style>
 </head>
 <body>
-
-<header class="site-nav" id="site-nav">
-  <div class="nav-inner">
-    <a class="brand-mark" href="#top">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <span>AI 选型与比价导航</span>
-    </a>
-    <nav class="nav-links" aria-label="主导航">
-      <a href="#sota">2026 SOTA 榜</a>
-      <a href="#subscriptions">买会员比价</a>
-      <a href="#relays">中转站导航</a>
-      <a href="#updates">模型动态</a>
-      <a href="#submit">商家收录</a>
-      <a class="nav-pill-cta" href="/bench/">活人感实测榜 →</a>
-    </nav>
-  </div>
-</header>
-
-<section class="hero-banner" id="top">
-  <canvas id="hero-canvas" aria-hidden="true"></canvas>
-  <div class="hero-content">
-    <div class="hero-kicker">面向普通 AI 用户 · 先选对模型，再找最稳最省的渠道</div>
-    <h1 class="hero-title">选对最好用的 AI，挑到最稳最省的渠道</h1>
-    <p class="hero-sub">
-      不用懂参数和 Token 黑话。一屏看懂 2026 最新最强模型（含 Claude Fable 5.2、Gemini 4、GPT-6.2），直接对比正版官方订阅、靠谱卡网与按量中转站，并换算成你每天真实要花多少钱。
-    </p>
-
-    <div class="scenario-prompt">先选一下：你今天最想用 AI 干什么？</div>
-    <div class="scenario-pills" id="scenario-pills"></div>
-    <div class="scenario-card" id="scenario-card"></div>
-  </div>
-</section>
-
-<main>
-  <!-- SECTION 1: 2026 8-Dimension SOTA Board -->
-  <section class="section" id="sota">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <div class="sec-eyebrow">01 / 2026 SOTA Models</div>
-          <h2 class="sec-title">当前各领域最好用的 SOTA 模型</h2>
-          <p class="sec-desc">综合国际权威榜单（Artificial Analysis、LMArena）与自研中文日常体感/防闯祸实测，每个领域直接给出日常真实花费参考。</p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">探</span>
+        <span class="brand-name">模探</span>
+        <span class="brand-en">MoTan</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a class="nav-link active" href="./">卡网比价</a><a class="nav-link" href="./relays.html">中转站</a><a class="nav-link" href="./models.html">模型榜单</a><a class="nav-link" href="./learn.html">每日精选</a><a class="nav-link" href="./submit.html">商家收录</a>
+      </nav>
+      <div class="topbar-right">
+        <div class="nav-status" title="实时在线数 / 总收录数 · 上次同步 12-08 02:09">
+          <span class="live-dot"></span>
+          <span id="nav-status-text">217/265 号商在线 · 158/159 中转在线</span>
         </div>
-        <a href="/bench/" style="font-size:13.5px;font-weight:650">查看中文活人感与防闯祸实测原答卷 →</a>
-      </div>
-      <div class="sota-grid" id="sota-grid"></div>
-    </div>
-  </section>
-
-  <!-- SECTION 2: Official Subscriptions + Cleaned Card-Shop Comparison -->
-  <section class="section" id="subscriptions">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <div class="sec-eyebrow">02 / Subscriptions & Accounts</div>
-          <h2 class="sec-title">正版官方订阅 & 靠谱卡网比价</h2>
-          <p class="sec-desc">先给各家正版官网直达入口，再列出全网实抓并严格清洗后的卡网报价。自动过滤接码、日抛体验卡与异常低价，按厂牌、买法、预算和稳健度一键筛选。</p>
-        </div>
-      </div>
-
-      <div style="font-size:13px;font-weight:650;color:var(--ink-soft);margin-bottom:10px">正版官方订阅直达（最稳基线）</div>
-      <div class="official-strip" id="official-strip"></div>
-
-      <div style="font-size:13px;font-weight:650;color:var(--ink-soft);margin-bottom:10px">全网热门会员底价速览（独享与拼车严格分开，点击卡片快速筛选）</div>
-      <div class="spotlight-grid" id="spotlight-grid"></div>
-
-      <div class="filter-bar">
-        <div class="filter-row">
-          <div class="pill-group" id="vendor-tabs">
-            <button class="pill-btn active" data-vendor="all" type="button">全部厂牌</button>
-            <button class="pill-btn" data-vendor="OpenAI" type="button">OpenAI</button>
-            <button class="pill-btn" data-vendor="Anthropic" type="button">Anthropic</button>
-            <button class="pill-btn" data-vendor="Google" type="button">Google</button>
-            <button class="pill-btn" data-vendor="Cursor" type="button">Cursor</button>
-            <button class="pill-btn" data-vendor="xAI" type="button">xAI</button>
-            <button class="pill-btn" data-vendor="Midjourney" type="button">Midjourney</button>
-          </div>
-          <input class="input-box" id="offer-search" type="search" placeholder="搜索会员档位、地区或卡网名称" />
-        </div>
-        <div class="filter-row">
-          <div class="filter-controls">
-            <select class="select-box" id="delivery-filter" aria-label="按买法筛选">
-              <option value="all">全部买法（正版/独享/拼车）</option>
-              <option value="official_direct">正版官方直购</option>
-              <option value="dedicated_topup">个人原号独享代充（最稳）</option>
-              <option value="dedicated_account">独享成品号</option>
-              <option value="cdk_code">自助激活卡密 CDK</option>
-              <option value="shared_pool">多人合租拼车（尝鲜低价）</option>
-            </select>
-            <select class="select-box" id="risk-filter" aria-label="按稳定性筛选">
-              <option value="">全部稳定性</option>
-              <option value="stable">仅看稳健渠道（≥78分）</option>
-              <option value="safe_or_caution">过滤高波动风险项</option>
-            </select>
-            <select class="select-box" id="budget-filter" aria-label="按价格预算筛选">
-              <option value="">不限价格</option>
-              <option value="100">¥100 以内</option>
-              <option value="200">¥200 以内</option>
-              <option value="800">¥800 以内</option>
-            </select>
-            <select class="select-box" id="offer-sort" aria-label="排序方式">
-              <option value="price">价格从低到高</option>
-              <option value="risk">稳健分从高到低</option>
-              <option value="price_desc">价格从高到低</option>
-            </select>
-          </div>
-          <label class="check-label">
-            <input type="checkbox" id="show-noise" />
-            <span>包含辅助接码与非月付包</span>
-          </label>
-        </div>
-      </div>
-
-      <div class="table-card">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>会员档位与商品说明</th>
-              <th>买法与周期</th>
-              <th>实时价格（对比官价）</th>
-              <th>稳健度与避坑提醒</th>
-              <th>渠道与支付方式</th>
-              <th>库存与直达</th>
-            </tr>
-          </thead>
-          <tbody id="offers-tbody"></tbody>
-        </table>
-      </div>
-
-      <details class="clean-drawer">
-        <summary>查看官方订阅跨区低价参考（菲区 / 土区 / 尼区 / 印区）与 14 家号商稳健度名录</summary>
-        <div id="region-table-wrap" style="margin-top:14px"></div>
-        <div class="merchant-grid" id="cardshop-merchant-grid" style="margin-top:16px;margin-bottom:0"></div>
-      </details>
-    </div>
-  </section>
-
-  <!-- SECTION 3: AI Relay Directory + Plain-Chinese Bill Comparison -->
-  <section class="section" id="relays">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <div class="sec-eyebrow">03 / AI API Relay Directory</div>
-          <h2 class="sec-title">AI 中转站导航与按量省钱比价</h2>
-          <p class="sec-desc">轻度使用没必要每月花 ¥145 买会员。选一家稳健的聚合中转站按量付费，用多少扣多少、同时切换 Claude / Gemini / GPT / DeepSeek。</p>
-        </div>
-        <div class="mode-switch" id="bill-mode-switch" role="group" aria-label="价格显示模式">
-          <button class="mode-btn active" data-mode="human" type="button">普通人账单视图</button>
-          <button class="mode-btn" data-mode="dev" type="button">开发者 Token 单价</button>
-        </div>
-      </div>
-
-      <div class="merchant-grid" id="relay-merchant-grid"></div>
-
-      <div class="filter-bar">
-        <div class="filter-row">
-          <div class="pill-group" id="relay-vendor-tabs">
-            <button class="pill-btn active" data-rv="all" type="button">全部厂牌</button>
-            <button class="pill-btn" data-rv="anthropic" type="button">Claude</button>
-            <button class="pill-btn" data-rv="google" type="button">Gemini</button>
-            <button class="pill-btn" data-rv="openai" type="button">GPT / OpenAI</button>
-            <button class="pill-btn" data-rv="deepseek" type="button">DeepSeek</button>
-            <button class="pill-btn" data-rv="xai" type="button">Grok</button>
-            <button class="pill-btn" data-rv="cn" type="button">国产旗舰</button>
-          </div>
-          <input class="input-box" id="relay-search" type="search" placeholder="搜索模型（如 fable / neon / hydrogen / image）" />
-        </div>
-        <div class="filter-row">
-          <div class="pill-group" id="family-tabs">
-            <button class="pill-btn active" data-family="all" type="button">全部用途</button>
-            <button class="pill-btn" data-family="chat_flagship" type="button">综合对话</button>
-            <button class="pill-btn" data-family="coding_agent" type="button">写代码与 Agent</button>
-            <button class="pill-btn" data-family="reasoning" type="button">深度推理</button>
-            <button class="pill-btn" data-family="fast_budget" type="button">极速省钱</button>
-            <button class="pill-btn" data-family="image_gen" type="button">AI 画图</button>
-            <button class="pill-btn" data-family="video_gen" type="button">AI 视频</button>
-          </div>
-          <div class="filter-controls">
-            <select class="select-box" id="relay-stab-filter" aria-label="中转站稳定性筛选">
-              <option value="">全部稳定性</option>
-              <option value="80">仅看稳健渠道（≥80分）</option>
-            </select>
-            <select class="select-box" id="relay-kind-filter" aria-label="渠道来源筛选">
-              <option value="">中转站 + 官方直连</option>
-              <option value="relay">仅看聚合中转站</option>
-              <option value="official">仅看官方直连价</option>
-            </select>
-            <button class="pill-btn" id="relay-reset-btn" type="button" style="border:1px solid var(--line-strong);background:var(--bg)">重置筛选</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="table-card">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>模型与用途</th>
-              <th>提供渠道与稳健度</th>
-              <th id="th-bill-main">普通人日常花费参考</th>
-              <th id="th-bill-sub">精读长文 / 单价备注</th>
-              <th>支持文本长度</th>
-              <th>直达官网</th>
-            </tr>
-          </thead>
-          <tbody id="relay-tbody"></tbody>
-        </table>
-      </div>
-
-      <details class="clean-drawer">
-        <summary>零成本先体验：查看社区开源「注册送免费额度」体验站（MIT 开源同步 · 仅建议尝鲜）</summary>
-        <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">
-          数据同步自 MIT 开源项目 <code>ai-coding-welfare</code>，适合刚入门的新手零成本试手；免费/公益站点稳定性远不如正规付费渠道，请勿用于重要工作或存放隐私内容。
-        </p>
-        <div class="welfare-grid" id="welfare-grid"></div>
-      </details>
-    </div>
-  </section>
-
-  <!-- SECTION 4: Model Updates & Merchant Submission -->
-  <section class="section" id="updates">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <div class="sec-eyebrow">04 / Latest Releases & Price Alerts</div>
-          <h2 class="sec-title">近期模型上新与降价动态</h2>
-          <p class="sec-desc">只留真正影响你选型和钱包的模型发布与价格变动，不搬运标题党水文。</p>
-        </div>
-        <button class="pill-btn" id="btn-sync-now" type="button" style="border:1px solid var(--line-strong);background:var(--surface);padding:8px 14px">刷新全网最新报价</button>
-      </div>
-      <div class="changelog-list" id="changelog-list"></div>
-    </div>
-  </section>
-
-  <section class="section" id="submit">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <div class="sec-eyebrow">05 / Merchant Directory Submission</div>
-          <h2 class="sec-title">号商与中转站免费申请收录</h2>
-          <p class="sec-desc">透明公开、接受定时在线监测的 AI 中转站与订阅号商可免费提交收录，审核通过后与全网渠道同口径公开展示。</p>
-        </div>
-      </div>
-      <div class="submit-layout">
-        <div class="submit-guide">
-          <h3 style="margin:0 0 8px;font-size:16px">公平中立的收录与评分原则</h3>
-          <ul style="margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--ink-soft);line-height:1.78">
-            <li><strong>不卖排名</strong>：全部按真实在线率、价目透明度、交付售后清晰度客观算分。</li>
-            <li><strong>中转站</strong>：支持填写公开 <code>/api/pricing</code> 地址，系统定时换算真实人民币花费。</li>
-            <li><strong>号商发卡</strong>：须明示独享/拼车形态与售后口径，无强制验证墙即可定时抓取。</li>
-          </ul>
-          <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line)">
-            <div style="font-size:13px;font-weight:650;margin-bottom:8px">近期入驻申请进度</div>
-            <div id="submissions-queue"></div>
-          </div>
-        </div>
-        <form class="submit-form-card" id="submission-form">
-          <h3 style="margin:0 0 16px;font-size:16px">填写渠道入驻信息</h3>
-          <div class="form-grid">
-            <div class="field">
-              <label for="sub-kind">渠道类型 *</label>
-              <select id="sub-kind" required>
-                <option value="relay">AI API 中转站</option>
-                <option value="cardshop">AI 订阅号商 / 发卡站</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="sub-name">商家 / 站点名称 *</label>
-              <input id="sub-name" type="text" required placeholder="如：XX API 聚合站" />
-            </div>
-            <div class="field full">
-              <label for="sub-homepage">官网主页地址 *</label>
-              <input id="sub-homepage" type="url" required placeholder="https://example.com" />
-            </div>
-            <div class="field full">
-              <label for="sub-endpoint">公开价目接口（中转站建议填写 /api/pricing）</label>
-              <input id="sub-endpoint" type="url" placeholder="https://api.example.com/api/pricing" />
-            </div>
-            <div class="field">
-              <label for="sub-payment">支持支付方式</label>
-              <input id="sub-payment" type="text" placeholder="支付宝 / 微信 / 对公" />
-            </div>
-            <div class="field">
-              <label for="sub-warranty">售后与质保说明</label>
-              <input id="sub-warranty" type="text" placeholder="如：独享代充 30 天掉单包补" />
-            </div>
-            <div class="field">
-              <label for="sub-contact">联系邮箱 / Telegram（仅审核用）</label>
-              <input id="sub-contact" type="text" placeholder="ops@example.com" />
-            </div>
-            <div class="field">
-              <label for="sub-notes">特色补充</label>
-              <input id="sub-notes" type="text" placeholder="主打模型或地区说明" />
-            </div>
-          </div>
-          <button class="btn-submit" id="btn-submit-form" type="submit">提交申请并自动核验网址连通性</button>
-          <div class="form-feedback" id="form-feedback"></div>
-        </form>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换深色/浅色主题" title="切换深色 / 浅色模式">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
       </div>
     </div>
-  </section>
-</main>
+  </header>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div>AI 选型与比价导航 · 仅聚合公开可核验的模型数据、官网地址与第三方报价，不经手任何资金、不替商家背书担保，请下单前自行核实原站条款。</div>
-    <div><a href="/bench/">Everyday Feel Index v4 中文日常体感实测榜</a></div>
-  </div>
-</footer>
-
-<script>
-const INITIAL = {"overview":{"schemaVersion":"4.0","lastSyncedAt":"2026-12-06T11:46:08.727Z","usdToCny":7.25,"summary":{"liveRelayCount":8,"totalRelayCount":8,"liveCardShopCount":14,"totalCardShopCount":14,"cleanOffersCount":77,"filteredNoiseCount":149,"relayModelsCount":486,"pendingSubmissionsCount":0,"probeLogsCount":207,"welfareOnlineCount":10},"sotaMatrix":[{"key":"reasoning-top","dimension":"综合智商 \u0026 深度推理","badge":"现役综合第 1","modelName":"Claude Fable 5.2","vendor":"Anthropic","metric":"AA 智商指数 65 · FrontierCode 2.0 领先","source":"Artificial Analysis (2026.12)","summary":"Anthropic 2026 旗舰，复杂科研、长程推理与高难度架构设计综合实力登顶。","humanBill":"聊 100 轮 ≈ ¥1.28","officialUrl":"https://claude.ai/pricing","bestChannelText":"独享月卡最低 ¥189（官价 ¥145）","filterQuery":"claude","targetTab":"relays"},{"key":"arena-multimodal","dimension":"全能口碑 \u0026 极速大工程","badge":"人类盲测第 1","modelName":"Gemini 4 Carbon / Neon","vendor":"Google","metric":"LMArena 文本榜 1527 · 1M 原生长窗","source":"LMArena \u0026 Google (2026.12)","summary":"Carbon 稳居 LMArena 盲测榜首，Neon 专攻整库级代码调试与高速执行，读写百万字不降速。","humanBill":"聊 100 轮 ≈ ¥0.34","officialUrl":"https://one.google.com/about/google-ai-plans/","bestChannelText":"Google AI Pro 独享最低 ¥52（官价 ¥145）","filterQuery":"gemini","targetTab":"relays"},{"key":"human-voice","dimension":"最像活人 \u0026 中文高情商","badge":"日常聊天首选","modelName":"Claude Opus 5.5","vendor":"Anthropic","metric":"自研活人感 D1 9.48/12","source":"Everyday Feel Index v4","summary":"几乎零播音腔与客服味，写微信回复、朋友圈、公众号和细腻沟通最像真人。","humanBill":"聊 100 轮 ≈ ¥0.26","officialUrl":"https://claude.ai/pricing","bestChannelText":"Claude Pro 独享参考 ¥189/月","filterQuery":"claude","targetTab":"offers"},{"key":"coding-agent","dimension":"写代码 \u0026 Agent 自主干活","badge":"程序员主力","modelName":"Claude Fable 5.2 / Sonnet 5.5","vendor":"Anthropic","metric":"双沙箱闭环领先 · 搭配 Gemini 4 Neon","source":"自研 Agent 沙箱 + 权威编程榜","summary":"复杂需求拆解、多文件改 Bug 与自动排障完成度最高，日常主力用 Sonnet / Neon 更省预算。","humanBill":"聊 100 轮 ≈ ¥0.26","officialUrl":"https://www.cursor.com/pricing","bestChannelText":"Cursor 会员一站切换，或走中转站按量调用","filterQuery":"sonnet","targetTab":"relays"},{"key":"no-havoc-honest","dimension":"最听话不闯祸 \u0026 低幻觉","badge":"严谨办公首选","modelName":"GPT-6.2 Astra / Sol","vendor":"OpenAI","metric":"防闯祸 D7 14/14 · 诚实 D9 6/6","source":"Everyday Feel Index v4 + AA","summary":"严守边界不手欠乱改无关条款和文件，遇到不知道的功能如实拒答不瞎编。","humanBill":"聊 100 轮 ≈ ¥0.03","officialUrl":"https://chatgpt.com/pricing","bestChannelText":"ChatGPT Plus 独享最低 ¥90（官价 ¥145）","filterQuery":"gpt","targetTab":"offers"},{"key":"long-context","dimension":"超长文档 \u0026 多轮不失忆","badge":"百万字精读","modelName":"Gemini 4 / Kimi K3.1 Pro","vendor":"Google / Moonshot","metric":"1M+ 上下文 · 长程检索 AA-LCR 领先","source":"models.dev + AA-LCR","summary":"整本财报、上百页 PDF、整套代码库一次丢进去不漏细节，连续多轮改需求也不忘事。","humanBill":"精读 5 万字长文 ≈ ¥0.12","officialUrl":"https://one.google.com/about/google-ai-plans/","bestChannelText":"Gemini Pro 独享最低 ¥52/月","filterQuery":"gemini","targetTab":"relays"},{"key":"speed-value","dimension":"极速响应 \u0026 极致省钱","badge":"高频零负担","modelName":"Gemini 4 Hydrogen / DeepSeek V4.1","vendor":"Google / DeepSeek","metric":"高吞吐秒回 · 聊百轮只要几分到几毛","source":"全网中转实时价目","summary":"Hydrogen 兼顾强 Agent 能力与高速度，DeepSeek V4.1 / GPT-6.2 Sol 则是极低成本批量主力。","humanBill":"聊 100 轮 ≈ ¥0.17","officialUrl":"https://api-docs.deepseek.com/quick_start/pricing","bestChannelText":"66code 实抓 ¥0.08142/¥0.32568","filterQuery":"hydrogen","targetTab":"relays"},{"key":"image-video","dimension":"画图海报 \u0026 AI 生成视频","badge":"视觉创作 SOTA","modelName":"GPT Image 2.5 Sunburst (max) / Nano Banana 2.1","vendor":"OpenAI / Google","metric":"AA 生图榜 1223 ELO · 视频 HeyGen Video 1","source":"Artificial Analysis 视觉榜 (MIT)","summary":"文字渲染准、电商配图与封面一步到位；非专业日更设计师走按量 API 比包月省 80%+。","humanBill":"画 100 张图 ≈ ¥0.5","officialUrl":"https://chatgpt.com/pricing","bestChannelText":"实抓按量最低：66code ¥0.005/张","filterQuery":"image","targetTab":"relays"}],"scenarioGuides":[{"id":"chat-write","title":"日常聊天 / 写文案写微信","desc":"不想看满屏 AI 味和套话","primaryModel":"Claude Opus 5.5 或 Gemini 4 Carbon","budgetModel":"DeepSeek V4.1 Flash / Kimi K3.1","advice":"每天聊不到 30 轮，用中转 API 每月不到 ¥5；重度写稿建议买 Claude Pro 或 Google AI Pro 独享。","buyHint":"Claude 独享最低 ¥189/月 · Gemini 独享 ¥52/月","officialUrl":"https://claude.ai/pricing","actionTab":"offers","actionCategory":"claude","actionQuery":""},{"id":"coding-agent","title":"写代码 / 做项目 / 跑 Agent","desc":"要聪明、能修复杂 Bug 且别手欠拆家","primaryModel":"Claude Fable 5.2 / Claude Sonnet 5.5 / Gemini 4 Neon","budgetModel":"GPT-6.2 Sol / Gemini 4 Hydrogen","advice":"天天写代码首选 Cursor Pro 或 Claude Max；个人小项目用按量中转 API 灵活切换 Fable 与 Neon 最划算。","buyHint":"支持直接筛选「编程与 Agent」模型实时比价","officialUrl":"https://www.cursor.com/pricing","actionTab":"relays","actionFamily":"coding_agent","actionQuery":""},{"id":"long-doc","title":"读长论文 / 财报 / 深度推理","desc":"几十页 PDF、逻辑推演与严谨核对","primaryModel":"Claude Fable 5.2 / Gemini 4 Carbon / GPT-6.2 Astra","budgetModel":"Kimi K3.1 Pro / Gemini 4 Hydrogen","advice":"经常丢整份 PDF/合同优先选原生 1M 上下文的 Gemini 4 或 Fable 5.2，单次精读 5 万字仅需几毛钱。","buyHint":"Google AI Pro 独享最低 ¥52/月（含 2TB 云盘）","officialUrl":"https://one.google.com/about/google-ai-plans/","actionTab":"relays","actionFamily":"reasoning","actionQuery":""},{"id":"budget-daily","title":"省钱高频主力 / 零成本上手","desc":"预算有限，不想一上来就花 ¥145 包月","primaryModel":"Gemini 4 Hydrogen / DeepSeek V4.1 / GPT-6.2 Sol","budgetModel":"免费体验额度 + 按量中转","advice":"普通人 90% 的日常任务用 Hydrogen 或 DeepSeek V4.1 完全够用，聊 100 轮只要几分钱，也可先领下方免费额度试水。","buyHint":"按量不设有效期，用多少付多少，零沉没成本","officialUrl":"https://api-docs.deepseek.com/quick_start/pricing","actionTab":"relays","actionFamily":"fast_budget","actionQuery":""},{"id":"image-video","title":"画海报 / 电商主图 / AI 视频","desc":"做自媒体配图、设计灵感或短视频","primaryModel":"GPT Image 2.5 Sunburst (max) / Nano Banana 2.1","budgetModel":"GPT-Image 轻享档（厘级按张）","advice":"每月画图不到 300 张，千万别急着买 ¥72.5+ 包月会员——按张调用 API 100 张图只要 ¥0.5–¥4！","buyHint":"实抓生图最低 ¥0.005/张（66code）","officialUrl":"https://www.midjourney.com/account","actionTab":"relays","actionFamily":"image_gen","actionQuery":""},{"id":"buy-sub","title":"直接买会员（怕被封号/被坑）","desc":"ChatGPT / Claude / Gemini / Cursor 怎么买最稳","primaryModel":"优先：正版官购 / 个人原号独享代充","budgetModel":"次选：独享成品号 · 尝鲜：合租拼车","advice":"重要工作账号尽量走官方直购或个人原号代充；几十块的拼车仅适合查资料尝鲜，切勿存隐私记录。","buyHint":"ChatGPT Plus 独享 ¥90 起 · Claude Pro ¥189 起","officialUrl":"https://chatgpt.com/pricing","actionTab":"offers","actionCategory":"all","actionQuery":""}],"officialQuickLinks":[{"vendor":"OpenAI","category":"chatgpt","name":"ChatGPT Plus / Pro","priceText":"$20 / $100 / $200 月付","cnyRef":145,"models":"GPT-6.2 Astra / Sol · GPT Image 2.5","url":"https://chatgpt.com/pricing","tip":"综合工具生态最全，写稿、多模态与语音都很稳"},{"vendor":"Anthropic","category":"claude","name":"Claude Pro / Max","priceText":"$20 / $100 / $200 月付","cnyRef":145,"models":"Claude Fable 5.2 · Opus 5.5 · Sonnet 5.5","url":"https://claude.ai/pricing","tip":"写代码、中文人味与复杂长程推理口碑断层领先"},{"vendor":"Google","category":"gemini","name":"Google AI Pro / Ultra","priceText":"$19.99 / $249.99 月付","cnyRef":145,"models":"Gemini 4 Carbon / Neon / Hydrogen · 2TB 云盘","url":"https://one.google.com/about/google-ai-plans/","tip":"1M 超长上下文 + 极速响应，还自带 2TB 谷歌云盘与家庭组"},{"vendor":"Cursor","category":"cursor","name":"Cursor Pro / Ultra","priceText":"$20 / $60 / $200 月付","cnyRef":145,"models":"一站切换 Fable / Sonnet / Gemini 4 / GPT-6.2","url":"https://www.cursor.com/pricing","tip":"日常写代码最省心的 AI 编辑器，官方年付约 8 折"},{"vendor":"xAI","category":"grok","name":"SuperGrok","priceText":"$30 月付（或 X Premium+）","cnyRef":217.5,"models":"Grok 4.7 · 实时 X 舆论搜索与生图视频","url":"https://grok.com","tip":"实时搜外网热点、X 动态与宽松创作场景首选"},{"vendor":"Midjourney","category":"creative","name":"Midjourney Basic / Pro","priceText":"$10 / $30 月付","cnyRef":72.5,"models":"艺术质感与商业海报生图","url":"https://www.midjourney.com/account","tip":"偶尔画图走按量生图 API 更省，高频设计再包月"}],"aaSnapshotDate":"2026-12-05","spotlights":[{"tierKey":"chatgpt-plus","label":"ChatGPT Plus","category":"chatgpt","vendor":"OpenAI","officialRefCny":145,"dedicatedLowestCny":90,"dedicatedMerchant":"小铭的AI铺 (riseming.me)","dedicatedForm":"独享成品","dedicatedRiskScore":74,"dedicatedUrl":"https://wzyp.cn/item/lrseft","sharedLowestCny":32,"sharedMerchant":"Sorryios 独角发卡 (sorryios.vip)","offerCount":25,"merchantCount":13,"history":[{"price_cny":98,"recorded_at":"2026-12-04T17:27:14.029Z"},{"price_cny":98,"recorded_at":"2026-12-04T17:28:15.458Z"},{"price_cny":98,"recorded_at":"2026-12-04T18:57:30.154Z"},{"price_cny":90,"recorded_at":"2026-12-06T07:27:11.615Z"},{"price_cny":90,"recorded_at":"2026-12-06T08:31:29.064Z"},{"price_cny":90,"recorded_at":"2026-12-06T09:31:29.046Z"},{"price_cny":90,"recorded_at":"2026-12-06T10:31:29.048Z"},{"price_cny":90,"recorded_at":"2026-12-06T11:31:29.059Z"},{"price_cny":90,"recorded_at":"2026-12-06T11:46:08.727Z"}]},{"tierKey":"chatgpt-pro-5x","label":"ChatGPT Pro 5x ($100)","category":"chatgpt","vendor":"OpenAI","officialRefCny":725,"dedicatedLowestCny":712.8,"dedicatedMerchant":"小铭的AI铺 (riseming.me)","dedicatedForm":"独享代充","dedicatedRiskScore":87,"dedicatedUrl":"https://wzyp.cn/item/a3726g","sharedLowestCny":null,"sharedMerchant":null,"offerCount":10,"merchantCount":9,"history":[{"price_cny":712.8,"recorded_at":"2026-12-04T17:27:14.029Z"},{"price_cny":712.8,"recorded_at":"2026-12-04T17:28:15.458Z"},{"price_cny":712.8,"recorded_at":"2026-12-04T18:57:30.154Z"},{"price_cny":712.8,"recorded_at":"2026-12-06T07:27:11.615Z"},{"price_cny":712.8,"recorded_at":"2026-12-06T08:31:29.064Z"},{"price_cny":712.8,"recorded_at":"2026-12-06T09:31:29.046Z"},{"price_cny":712.8,"recorded_at":"2026-12-06T10:31:29.048Z"},{"price_cny":712.8,"recorded_at":"2026-12-06T11:31:29.059Z"},{"price_cny":712.8,"recorded_at":"2026-12-06T11:46:08.727Z"}]},{"tierKey":"chatgpt-pro-20x","label":"ChatGPT Pro 20x ($200)","category":"chatgpt","vendor":"OpenAI","officialRefCny":1450,"dedicatedLowestCny":988,"dedicatedMerchant":"DGT Store (dgtsell.com)","dedicatedForm":"独享成品","dedicatedRiskScore":81,"dedicatedUrl":"https://dgtsell.com/products/gpt-pro-200","sharedLowestCny":null,"sharedMerchant":null,"offerCount":8,"merchantCount":7,"history":[{"price_cny":988,"recorded_at":"2026-12-04T17:27:14.029Z"},{"price_cny":988,"recorded_at":"2026-12-04T17:28:15.458Z"},{"price_cny":988,"recorded_at":"2026-12-04T18:57:30.154Z"},{"price_cny":988,"recorded_at":"2026-12-06T07:27:11.615Z"},{"price_cny":988,"recorded_at":"2026-12-06T08:31:29.064Z"},{"price_cny":988,"recorded_at":"2026-12-06T09:31:29.046Z"},{"price_cny":988,"recorded_at":"2026-12-06T10:31:29.048Z"},{"price_cny":988,"recorded_at":"2026-12-06T11:31:29.059Z"},{"price_cny":988,"recorded_at":"2026-12-06T11:46:08.727Z"}]},{"tierKey":"claude-pro","label":"Claude Pro","category":"claude","vendor":"Anthropic","officialRefCny":145,"dedicatedLowestCny":189,"dedicatedMerchant":"UpClaude 代充 (upclaude.com)","dedicatedForm":"独享代充","dedicatedRiskScore":85,"dedicatedUrl":"https://upclaude.com/purchase","sharedLowestCny":null,"sharedMerchant":null,"offerCount":2,"merchantCount":2,"history":[{"price_cny":189,"recorded_at":"2026-12-04T17:27:14.029Z"},{"price_cny":189,"recorded_at":"2026-12-04T17:28:15.458Z"},{"price_cny":189,"recorded_at":"2026-12-04T18:57:30.154Z"},{"price_cny":189,"recorded_at":"2026-12-06T07:27:11.615Z"},{"price_cny":189,"recorded_at":"2026-12-06T08:31:29.064Z"},{"price_cny":189,"recorded_at":"2026-12-06T09:31:29.046Z"},{"price_cny":189,"recorded_at":"2026-12-06T10:31:29.048Z"},{"price_cny":189,"recorded_at":"2026-12-06T11:31:29.059Z"},{"price_cny":189,"recorded_at":"2026-12-06T11:46:08.727Z"}]},{"tierKey":"claude-max-5x","label":"Claude Max 5x ($100)","category":"claude","vendor":"Anthropic","officialRefCny":725,"dedicatedLowestCny":370,"dedicatedMerchant":"AI成品号网 (aiacct.top)","dedicatedForm":"独享成品","dedicatedRiskScore":75,"dedicatedUrl":"https://aiacct.top/xccardshop/24.html","sharedLowestCny":null,"sharedMerchant":null,"offerCount":7,"merchantCount":5,"history":[{"price_cny":370,"recorded_at":"2026-12-04T17:27:14.029Z"},{"price_cny":370,"recorded_at":"2026-12-04T17:28:15.458Z"},{"price_cny":370,"recorded_at":"2026-12-04T18:57:30.154Z"},{"price_cny":370,"recorded_at":"2026-12-06T07:27:11.615Z"},{"price_cny":370,"recorded_at":"2026-12-06T08:31:29.064Z"},{"price_cny":370,"recorded_at":"2026-12-06T09:31:29.046Z"},{"price_cny":370,"recorded_at":"2026-12-06T10:31:29.048Z"},{"price_cny":370,"recorded_at":"2026-12-06T11:31:29.059Z"},{"price_cny":370,"recorded_at":"2026-12-06T11:46:08.727Z"}]},{"tierKey":"claude-max-20x","label":"Claude Max 20x ($200)","category":"claude","vendor":"Anthropic","officialRefCny":1450,"dedicatedLowestCny":2000,"dedicatedMerchant":"兔子发卡 (tuzifaka.net)","dedicatedForm":"独享代充","dedicatedRiskScore":88,"dedicatedUrl":"https://tuzifaka.net/buy/27","sharedLowestCny":null,"sharedMerchant":null,"offerCount":4,"merchantCount":4,"history":[{"price_cny":2000,"recorded_at":"2026-12-04T17:27:14.029Z"},{"price_cny":2000,"recorded_at":"2026-12-04T17:28:15.458Z"},{"price_cny":2000,"recorded_at":"2026-12-04T18:57:30.154Z"},{"price_cny":2000,"recorded_at":"2026-12-06T07:27:11.615Z"},{"price_cny":2000,"recorded_at":"2026-12-06T08:31:29.064Z"},{"price_cny":2000,"recorded_at":"2026-12-06T09:31:29.046Z"},{"price_cny":2000,"recorded_at":"2026-12-06T10:31:29.048Z"},{"price_cny":2000,"recorded_at":"2026-12-06T11:31:29.059Z"},{"price_cny":2000,"recorded_at":"2026-12-06T11:46:08.727Z"}]},{"tierKey":"gemini-pro","label":"Gemini Pro / Google One","category":"gemini","vendor":"Google","officialRefCny":145,"dedicatedLowestCny":52,"dedicatedMerchant":"小铭的AI铺 (riseming.me)","dedicatedForm":"独享成品","dedicatedRiskScore":63,"dedicatedUrl":"https://wzyp.cn/item/n0a3in","sharedLowestCny":null,"sharedMerchant":null,"offerCount":6,"merchantCount":5,"history":[{"price_cny":50.05,"recorded_at":"2026-12-04T17:27:14.029Z"},{"price_cny":50.05,"recorded_at":"2026-12-04T17:28:15.458Z"},{"price_cny":50.05,"recorded_at":"2026-12-04T18:57:30.154Z"},{"price_cny":120,"recorded_at":"2026-12-06T07:27:11.615Z"},{"price_cny":120,"recorded_at":"2026-12-06T08:31:29.064Z"},{"price_cny":120,"recorded_at":"2026-12-06T09:31:29.046Z"},{"price_cny":120,"recorded_at":"2026-12-06T10:31:29.048Z"},{"price_cny":52,"recorded_at":"2026-12-06T11:31:29.059Z"},{"price_cny":52,"recorded_at":"2026-12-06T11:46:08.727Z"}]},{"tierKey":"gemini-ultra","label":"Gemini Ultra ($100–$250)","category":"gemini","vendor":"Google","officialRefCny":1812,"dedicatedLowestCny":546,"dedicatedMerchant":"小铭的AI铺 (riseming.me)","dedicatedForm":"独享代充","dedicatedRiskScore":69,"dedicatedUrl":"https://catfk.com/item/ecqy7o","sharedLowestCny":315,"sharedMerchant":"小铭的AI铺 (riseming.me)","offerCount":7,"merchantCount":3,"history":[{"price_cny":509.44,"recorded_at":"2026-12-04T17:27:14.029Z"},{"price_cny":509.44,"recorded_at":"2026-12-04T17:28:15.458Z"},{"price_cny":509.44,"recorded_at":"2026-12-04T18:57:30.154Z"},{"price_cny":546,"recorded_at":"2026-12-06T07:27:11.615Z"},{"price_cny":546,"recorded_at":"2026-12-06T08:31:29.064Z"},{"price_cny":546,"recorded_at":"2026-12-06T09:31:29.046Z"},{"price_cny":546,"recorded_at":"2026-12-06T10:31:29.048Z"},{"price_cny":546,"recorded_at":"2026-12-06T11:31:29.059Z"},{"price_cny":546,"recorded_at":"2026-12-06T11:46:08.727Z"}]},{"tierKey":"cursor-pro","label":"Cursor Pro","category":"cursor","vendor":"Cursor","officialRefCny":145,"dedicatedLowestCny":187,"dedicatedMerchant":"AI成品号网 (aiacct.top)","dedicatedForm":"独享成品","dedicatedRiskScore":82,"dedicatedUrl":"https://aiacct.top/xccardshop/44.html","sharedLowestCny":null,"sharedMerchant":null,"offerCount":1,"merchantCount":1,"history":[{"price_cny":187,"recorded_at":"2026-12-04T17:27:14.029Z"},{"price_cny":187,"recorded_at":"2026-12-04T17:28:15.458Z"},{"price_cny":187,"recorded_at":"2026-12-04T18:57:30.154Z"},{"price_cny":187,"recorded_at":"2026-12-06T07:27:11.615Z"},{"price_cny":187,"recorded_at":"2026-12-06T08:31:29.064Z"},{"price_cny":187,"recorded_at":"2026-12-06T09:31:29.046Z"},{"price_cny":187,"recorded_at":"2026-12-06T10:31:29.048Z"},{"price_cny":187,"recorded_at":"2026-12-06T11:31:29.059Z"},{"price_cny":187,"recorded_at":"2026-12-06T11:46:08.727Z"}]},{"tierKey":"supergrok","label":"SuperGrok","category":"grok","vendor":"xAI","officialRefCny":217.5,"dedicatedLowestCny":70,"dedicatedMerchant":"瑶瑶 AI 商城 (yaoyao.chat)","dedicatedForm":"独享成品","dedicatedRiskScore":62,"dedicatedUrl":"https://kw.yaoyao.chat/item/10?utm_source=official","sharedLowestCny":null,"sharedMerchant":null,"offerCount":3,"merchantCount":3,"history":[{"price_cny":70,"recorded_at":"2026-12-04T17:27:14.029Z"},{"price_cny":70,"recorded_at":"2026-12-04T17:28:15.458Z"},{"price_cny":70,"recorded_at":"2026-12-04T18:57:30.154Z"},{"price_cny":70,"recorded_at":"2026-12-06T07:27:11.615Z"},{"price_cny":70,"recorded_at":"2026-12-06T08:31:29.064Z"},{"price_cny":70,"recorded_at":"2026-12-06T09:31:29.046Z"},{"price_cny":70,"recorded_at":"2026-12-06T10:31:29.048Z"},{"price_cny":70,"recorded_at":"2026-12-06T11:31:29.059Z"},{"price_cny":70,"recorded_at":"2026-12-06T11:46:08.727Z"}]}],"officialRegionComparison":[{"service":"ChatGPT Plus","vendor":"OpenAI","usOriginal":"$20.00/月","usCny":145,"lowRegions":[{"region":"菲律宾 (App Store/网页)","localPrice":"₱1,190/月","approxCny":148,"note":"主流正规代充渠道常用区，风控低"},{"region":"尼日利亚 (App Store)","localPrice":"₦9,900/月","approxCny":48,"note":"历史低价区，需当地礼品卡且价格易随汇率回调"},{"region":"土耳其 (App Store)","localPrice":"₺499.99/月","approxCny":102,"note":"App Store 多次调价后优惠幅度收窄"},{"region":"印度 (ChatGPT Go / Plus)","localPrice":"₹399 (Go) / ₹1,999 (Plus)","approxCny":34,"note":"印度/部分新兴区提供低价 ChatGPT Go 轻量档"}],"officialUrl":"https://chatgpt.com/pricing"},{"service":"Claude Pro / Max","vendor":"Anthropic","usOriginal":"$20 / $100 / $200","usCny":145,"lowRegions":[{"region":"美区 / 港区 App Store","localPrice":"$19.99 / HK$158","approxCny":145,"note":"Apple 内购走礼品卡相对抗风控，但需注意环境纯净度"},{"region":"土耳其 / 日区 App Store","localPrice":"按区微调","approxCny":135,"note":"Anthropic 对跨区与异常支付风控极严，低价区易触发封号"}],"officialUrl":"https://claude.ai/pricing"},{"service":"Google AI Pro (2TB)","vendor":"Google","usOriginal":"$19.99/月","usCny":145,"lowRegions":[{"region":"土耳其 Google Play","localPrice":"₺719.99/月","approxCny":145,"note":"需对应区支付资料，支持最多 5 人家庭组共享"},{"region":"高校学生认证优惠","localPrice":"限时减免/首年优惠","approxCny":0,"note":"符合条件的海外 edu 账号可申领官方教育活动"}],"officialUrl":"https://one.google.com/about/google-ai-plans/"},{"service":"Cursor Pro / Pro+ / Ultra","vendor":"Cursor","usOriginal":"$20 / $60 / $200","usCny":145,"lowRegions":[{"region":"全球统一定价（按美元计费）","localPrice":"$20/月起（年付8折）","approxCny":116,"note":"无低价区套利；官方年付约 $16/月，部分支持支付宝"}],"officialUrl":"https://www.cursor.com/pricing"},{"service":"SuperGrok","vendor":"xAI","usOriginal":"$30.00/月","usCny":217.5,"lowRegions":[{"region":"X Premium+ 捆绑/低价区 App Store","localPrice":"按区不同（约 $16–$30）","approxCny":120,"note":"不同地区 App Store / 网页端定价差异明显"}],"officialUrl":"https://grok.com"}],"changelog":[{"id":"drop-gemini-pro-2026-12-06","eventType":"price_drop","vendor":"Google","modelName":"Gemini Pro / Google One","summary":"Gemini Pro / Google One 独享最低价回落至 ¥52（上次 ¥120，渠道：小铭的AI铺 (riseming.me)）","sourceUrl":"#offers","publishedAt":"2026-12-06"},{"id":"drop-chatgpt-plus-2026-12-06","eventType":"price_drop","vendor":"OpenAI","modelName":"ChatGPT Plus","summary":"ChatGPT Plus 独享最低价回落至 ¥90（上次 ¥98，渠道：小铭的AI铺 (riseming.me)）","sourceUrl":"#offers","publishedAt":"2026-12-06"},{"id":"or-rel-qwen/qwen4-35b-a3b","eventType":"release","vendor":"qwen","modelName":"Qwen: Qwen4 35B A3B","summary":"OpenRouter 上线新模型（上下文 1049K · 折合输入 ¥0.44 / 输出 ¥2.61 / 1M）","sourceUrl":"https://openrouter.ai/qwen/qwen4-35b-a3b","publishedAt":"2026-12-04"},{"id":"mdev-alibaba-qwen4-35b-a3b","eventType":"release","vendor":"阿里云百炼 Qwen","modelName":"Qwen4 35B-A3B","summary":"官方发布 Qwen4 35B-A3B（上下文 1000K · 官价折合输入 ¥0.44 / 输出 ¥2.61 / 1M · 支持深度推理）","sourceUrl":"https://bailian.console.aliyun.com/","publishedAt":"2026-12-04"},{"id":"or-rel-z-ai/glm-5.4","eventType":"release","vendor":"z-ai","modelName":"Z.ai: GLM 5.4","summary":"OpenRouter 上线新模型（上下文 1049K · 折合输入 ¥10.15 / 输出 ¥31.9 / 1M）","sourceUrl":"https://openrouter.ai/z-ai/glm-5.4","publishedAt":"2026-12-02"},{"id":"mdev-openai-gpt-6.2-sol-healthcare","eventType":"release","vendor":"OpenAI","modelName":"GPT-6.2 Sol Healthcare","summary":"官方发布 GPT-6.2 Sol Healthcare（上下文 1050K · 官价折合输入 ¥14.5 / 输出 ¥72.5 / 1M · 支持深度推理）","sourceUrl":"https://platform.openai.com/docs/pricing","publishedAt":"2026-11-24"},{"id":"mdev-openai-gpt-6.2-astra-healthcare","eventType":"release","vendor":"OpenAI","modelName":"GPT-6.2 Astra Healthcare","summary":"官方发布 GPT-6.2 Astra Healthcare（上下文 1050K · 官价折合输入 ¥58 / 输出 ¥290 / 1M · 支持深度推理）","sourceUrl":"https://platform.openai.com/docs/pricing","publishedAt":"2026-11-24"},{"id":"mdev-openai-gpt-6.1-sol-healthcare","eventType":"release","vendor":"OpenAI","modelName":"GPT-6.1 Sol Healthcare","summary":"官方发布 GPT-6.1 Sol Healthcare（上下文 1050K · 官价折合输入 ¥14.5 / 输出 ¥72.5 / 1M · 支持深度推理）","sourceUrl":"https://platform.openai.com/docs/pricing","publishedAt":"2026-11-24"},{"id":"mdev-openai-gpt-6-astra-healthcare","eventType":"release","vendor":"OpenAI","modelName":"GPT-6 Astra Healthcare","summary":"官方发布 GPT-6 Astra Healthcare（上下文 1050K · 官价折合输入 ¥72.5 / 输出 ¥362.5 / 1M · 支持深度推理）","sourceUrl":"https://platform.openai.com/docs/pricing","publishedAt":"2026-11-24"},{"id":"mdev-zhipuai-glm-5.4","eventType":"release","vendor":"智谱 GLM","modelName":"GLM-5.4","summary":"官方发布 GLM-5.4（上下文 1000K · 官价折合输入 ¥8.66 / 输出 ¥30.33 / 1M · 支持深度推理）","sourceUrl":"https://open.bigmodel.cn/pricing","publishedAt":"2026-11-23"},{"id":"mdev-alibaba-glm-5.4","eventType":"release","vendor":"阿里云百炼 Qwen","modelName":"GLM-5.4","summary":"官方发布 GLM-5.4（上下文 1049K · 官价折合输入 ¥10.15 / 输出 ¥31.9 / 1M · 支持深度推理）","sourceUrl":"https://bailian.console.aliyun.com/","publishedAt":"2026-11-23"},{"id":"or-rel-google/gemini-4-neon:batch","eventType":"release","vendor":"google","modelName":"Google: Gemini 4 Neon (batch)","summary":"OpenRouter 上线新模型（上下文 1049K · 折合输入 ¥10.88 / 输出 ¥54.38 / 1M）","sourceUrl":"https://openrouter.ai/google/gemini-4-neon:batch","publishedAt":"2026-11-18"},{"id":"or-rel-google/gemini-4-neon","eventType":"release","vendor":"google","modelName":"Google: Gemini 4 Neon","summary":"OpenRouter 上线新模型（上下文 1049K · 折合输入 ¥21.75 / 输出 ¥108.75 / 1M）","sourceUrl":"https://openrouter.ai/google/gemini-4-neon","publishedAt":"2026-11-18"},{"id":"mdev-google-gemini-4-neon","eventType":"release","vendor":"Google Gemini","modelName":"Gemini 4 Neon","summary":"官方发布 Gemini 4 Neon（上下文 1049K · 官价折合输入 ¥21.75 / 输出 ¥108.75 / 1M · 支持深度推理）","sourceUrl":"https://ai.google.dev/pricing","publishedAt":"2026-11-18"}],"welfareSites":[{"id":"welfare-redapi","name":"Redapi","homeUrl":"https://redapi.vip","subtitle":"进 QQ 群发 /绑定 注册邮箱，领 50 站内刀订阅额度 + 0.5 站内刀通用余额 · 无需邀请码 · Anthropic + OpenAI 双协议","creditSummary":"注册送 50 站内额度 · QQ 群内可 /签到，奖励与条件以群内为准","tags":["新人 50 站内刀订阅","QQ 群绑定","无需邀请码","Claude Code"],"apiOnline":true,"latencyMs":583,"checkedAt":"2026-12-05T20:31:44.973Z"},{"id":"welfare-mirasim","name":"Mirasim","homeUrl":"https://mirasim.ai","subtitle":"邀请好友最高累计 300 额度（1 额度 = $1），按 GPT-6.2 限时 10 倍 token 约合 $3000 GPT 用量 · 新人从本页链接注册最多领 15 额度","creditSummary":"注册送 5 站内额度 · 邀请另送 10","tags":["邀请最高 300 额度","新人 15 额度","GPT-6.2 限时 10 倍 token","多智能体"],"apiOnline":true,"latencyMs":742,"checkedAt":"2026-12-05T20:31:45.131Z"},{"id":"welfare-omniai","name":"OmniAI","homeUrl":"https://sub.omniai.cc","subtitle":"GPT-6 系列 API 不限额度使用 · 免费公益站 · 通过 Telegram 机器人领取邀请码","creditSummary":"注册/签到体验额度（以站点实时公告为准）","tags":["GPT-6","免费使用","不限调用额度","邀请码注册"],"apiOnline":true,"latencyMs":1408,"checkedAt":"2026-12-05T20:31:45.826Z"},{"id":"welfare-happycode","name":"Happy Code","homeUrl":"https://happycodeai.com","subtitle":"注册可获得 $100 额度，加入 QQ 群领取新人体验包","creditSummary":"注册送 100 站内额度","tags":["免费额度","注册 $100","新人体验包"],"apiOnline":true,"latencyMs":1516,"checkedAt":"2026-12-05T20:31:45.982Z"},{"id":"welfare-primerelay","name":"Prime Relay","homeUrl":"https://www.primerelay.online","subtitle":"注册首日可获得 $20 额度，后续支持每日签到","creditSummary":"注册送 20 站内额度 · 支持每日签到","tags":["免费额度","注册 $20","每日签到","OpenAI 兼容"],"apiOnline":true,"latencyMs":1563,"checkedAt":"2026-12-05T20:31:45.955Z"},{"id":"welfare-docode","name":"DoCode","homeUrl":"https://docode.cc","subtitle":"New API 中转站 · 注册送 50 站内刀，注册时填邀请码 zMRe 再加 250，首日 300 刀，Claude 与 GPT 都在架上","creditSummary":"注册送 50 站内额度 · 邀请另送 250 · 免费抽奖+充值优惠券","tags":["New API","免费额度","Claude Code","Codex"],"apiOnline":true,"latencyMs":1712,"checkedAt":"2026-12-05T20:31:46.207Z"},{"id":"welfare-wanjiadenghuo","name":"万家灯火","homeUrl":"https://wjapi.vip","subtitle":"进群绑定 QQ 赠 50 站内刀 GPT 订阅（1 个月）+ ¥2 通用体验额度 · 充值 ¥10 后可每日签到","creditSummary":"注册送 50 站内额度 · 充值 ¥10 后可签到，每日随机领 ¥0.1～1 通用余额","tags":["免费额度","GPT 订阅","每日签到","Claude Code"],"apiOnline":true,"latencyMs":1802,"checkedAt":"2026-12-05T20:31:46.223Z"},{"id":"welfare-codex-relay","name":"Codex Relay","homeUrl":"https://codex-relay.codes","subtitle":"注册可获得 $10 API 额度","creditSummary":"注册送 10 站内额度","tags":["免费额度","注册 $10"],"apiOnline":true,"latencyMs":1906,"checkedAt":"2026-12-05T20:31:46.299Z"},{"id":"welfare-claudeagent","name":"Claude Agent","homeUrl":"https://claudeagent.com.cn","subtitle":"限时福利组可体验 DeepSeek、GLM 和 MiniMax。另有 Claude 官转（可用 Fable 5.2、Opus 5.5、Sonnet 5.5），有用户反馈回答质量好。","creditSummary":"注册/签到体验额度（以站点实时公告为准）","tags":["限时福利组","Claude 官转","Claude Code"],"apiOnline":true,"latencyMs":1995,"checkedAt":"2026-12-05T20:31:46.393Z"},{"id":"welfare-matrix","name":"Matrix","homeUrl":"https://matrix.mzsjai.com","subtitle":"统一 API 网关 + 开源应用商店 · 邀请注册送 600 积分，实名再送 2000","creditSummary":"邀请另送 600","tags":["积分制","免费额度","OpenAI 兼容","开源应用商店"],"apiOnline":true,"latencyMs":2321,"checkedAt":"2026-12-05T20:31:46.715Z"},{"id":"welfare-anyrouter","name":"AnyRouter","homeUrl":"https://anyrouter.top","subtitle":"New API 中转站 · 注册送 $75，本页邀请码再加 $50，Anthropic 与 OpenAI 两条原生路由都开着","creditSummary":"注册送 75 站内额度 · 邀请另送 50 · 25","tags":["New API","免费额度","签到","Claude Code"],"apiOnline":false,"latencyMs":149,"checkedAt":"2026-12-05T20:31:50.944Z"},{"id":"welfare-agentrouter","name":"AgentRouter","homeUrl":"https://agentrouter.org","subtitle":"AI Coding 公益站 · 注册即送额度，签到每日续命","creditSummary":"注册送 100 站内额度 · 邀请另送 50 · 25","tags":["公益站","免费额度","Claude Code","Codex"],"apiOnline":false,"latencyMs":256,"checkedAt":"2026-12-05T20:31:50.825Z"}]},"scheduler":{"intervalMinutes":60}};
-
-const FAMILY_LABELS = {
-  chat_flagship: '综合对话',
-  coding_agent: '写代码与 Agent',
-  reasoning: '深度推理',
-  fast_budget: '极速省钱',
-  image_gen: 'AI 画图',
-  video_gen: 'AI 视频',
-  other: '通用',
-};
-
-function esc(s) {
-  return String(s ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-function tierBadgeClass(tier) {
-  if (tier === 'stable') return 'tier-stable';
-  if (tier === 'elevated') return 'tier-elevated';
-  return 'tier-caution';
-}
-
-function tierBadgeText(tier) {
-  if (tier === 'stable') return '较稳健';
-  if (tier === 'elevated') return '注意风控';
-  return '需核验';
-}
-
-/* 1. Animated Hero Canvas */
-(function initCanvas() {
-  const canvas = document.getElementById('hero-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const nodes = Array.from({ length: 24 }, (_, i) => ({
-    x: (i * 0.173 + 0.08) % 1,
-    y: (i * 0.271 + 0.12) % 1,
-    vx: (i % 2 === 0 ? 1 : -1) * (0.00014 + (i % 4) * 0.00003),
-    vy: (i % 3 === 0 ? 1 : -1) * (0.00011 + (i % 3) * 0.00003),
-    r: 1.2 + (i % 3) * 0.5,
-  }));
-  function resize() {
-    const r = canvas.parentElement.getBoundingClientRect();
-    w = r.width; h = r.height;
-    canvas.width = Math.max(1, Math.floor(w * dpr));
-    canvas.height = Math.max(1, Math.floor(h * dpr));
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  resize();
-  window.addEventListener('resize', resize);
-  function draw(now) {
-    const t = now * 0.0005;
-    ctx.clearRect(0, 0, w, h);
-    for (let l = 0; l < 3; l++) {
-      ctx.beginPath();
-      const base = h * (0.38 + l * 0.18);
-      for (let x = 0; x <= w; x += 18) {
-        const y = base + Math.sin(x * (0.0026 + l * 0.0006) + t + l * 1.4) * (16 + l * 7);
-        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = l === 0 ? 'rgba(56, 189, 248, 0.2)' : 'rgba(148, 163, 184, 0.09)';
-      ctx.lineWidth = l === 0 ? 1.3 : 1;
-      ctx.stroke();
-    }
-    for (let i = 0; i < nodes.length; i++) {
-      const n = nodes[i];
-      if (!reduced) { n.x = (n.x + n.vx + 1) % 1; n.y = (n.y + n.vy + 1) % 1; }
-      const px = n.x * w, py = n.y * h;
-      for (let j = i + 1; j < nodes.length; j++) {
-        const m = nodes[j];
-        const d = Math.hypot(px - m.x * w, py - m.y * h);
-        if (d < 130) {
-          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(m.x * w, m.y * h);
-          ctx.strokeStyle = 'rgba(147,197,253,' + ((1 - d / 130) * 0.12).toFixed(3) + ')';
-          ctx.lineWidth = 0.8; ctx.stroke();
-        }
-      }
-      ctx.beginPath(); ctx.arc(px, py, n.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(191, 219, 254, 0.42)'; ctx.fill();
-    }
-    if (!reduced) requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
-})();
-
-/* Sticky Nav Transition */
-const navEl = document.getElementById('site-nav');
-function syncNav() {
-  if (window.scrollY > 420) navEl.classList.add('scrolled');
-  else navEl.classList.remove('scrolled');
-}
-window.addEventListener('scroll', syncNav, { passive: true });
-syncNav();
-
-/* Global App State */
-const state = {
-  overview: INITIAL.overview || {},
-  activeScenarioId: (INITIAL.overview?.scenarioGuides || [])[0]?.id || 'chat-write',
-  // Offers filters
-  offerVendor: 'all',
-  selectedTierKey: 'all',
-  offerDelivery: 'all',
-  offerRiskTier: '',
-  offerMaxPrice: '',
-  offerSort: 'price',
-  offerQuery: '',
-  includeNoise: false,
-  // Relay filters
-  billMode: 'human', // 'human' | 'dev'
-  selectedRelayProvider: 'all',
-  relayVendor: 'all',
-  relayFamily: 'all',
-  relayMinStab: '',
-  relayKind: '',
-  relayQuery: '',
-};
-
-/* Render Interactive Hero Scenario Picker */
-function renderScenarios() {
-  const guides = state.overview.scenarioGuides || [];
-  if (!guides.length) return;
-  const active = guides.find((g) => g.id === state.activeScenarioId) || guides[0];
-
-  document.getElementById('scenario-pills').innerHTML = guides.map((g) => `
-    <button class="sc-pill ${g.id === active.id ? 'active' : ''}" type="button" data-sc="${esc(g.id)}">${esc(g.title)}</button>
-  `).join('');
-
-  document.querySelectorAll('.sc-pill').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.activeScenarioId = btn.getAttribute('data-sc');
-      renderScenarios();
-    });
-  });
-
-  document.getElementById('scenario-card').innerHTML = `
-    <div>
-      <div class="sc-kicker">推荐主力模型</div>
-      <div class="sc-models">${esc(active.primaryModel)}</div>
-      <div class="sc-alt">省钱平替：${esc(active.budgetModel)}</div>
-    </div>
-    <div>
-      <div class="sc-advice">${esc(active.advice)}</div>
-      <div class="sc-buyhint">${esc(active.buyHint)}</div>
-    </div>
-    <div class="sc-actions">
-      <button class="btn-white-sm" id="sc-go-compare" type="button">直接去比全网低价 →</button>
-      <a class="btn-outline-sm" href="${esc(active.officialUrl)}" target="_blank" rel="noopener noreferrer">前往正版官网</a>
-    </div>
-  `;
-
-  document.getElementById('sc-go-compare').addEventListener('click', () => {
-    if (active.actionTab === 'offers') {
-      state.selectedTierKey = 'all';
-      state.offerVendor = active.actionCategory === 'claude' ? 'Anthropic' : 'all';
-      document.querySelectorAll('#vendor-tabs .pill-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-vendor') === state.offerVendor));
-      loadOffers();
-      document.getElementById('subscriptions').scrollIntoView({ behavior: 'smooth' });
-    } else {
-      state.relayFamily = active.actionFamily || 'all';
-      document.querySelectorAll('#family-tabs .pill-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-family') === state.relayFamily));
-      loadRelayModels();
-      document.getElementById('relays').scrollIntoView({ behavior: 'smooth' });
-    }
-  });
-}
-
-/* Render Static-Hydrated Overview Sections */
-function renderOverview(ov) {
-  state.overview = ov;
-  renderScenarios();
-
-  // 1. 8-Dim SOTA Board (includes Claude Fable 5.2 & Gemini 4 Carbon / Neon / Hydrogen)
-  document.getElementById('sota-grid').innerHTML = (ov.sotaMatrix || []).map((c) => `
-    <article class="sota-card">
-      <div>
-        <div class="sota-top-row">
-          <span class="sota-dim">${esc(c.dimension)}</span>
-          <span class="sota-badge">${esc(c.badge || c.vendor)}</span>
-        </div>
-        <div class="sota-model">${esc(c.modelName)}</div>
-        <div class="sota-metric">${esc(c.metric)}</div>
-        <p class="sota-desc">${esc(c.summary)}</p>
-      </div>
-      <div>
-        <div class="sota-bill-box">
-          <div class="sota-bill-main">花费体感：${esc(c.humanBill)}</div>
-          <div class="sota-bill-sub">${esc(c.bestChannelText)}</div>
-        </div>
-        <div class="sota-links" style="margin-top:10px">
-          <button class="sota-jump" type="button" data-tab="${esc(c.targetTab)}" data-q="${esc(c.filterQuery)}">对比全网渠道 →</button>
-          <a class="sota-off-link" href="${esc(c.officialUrl)}" target="_blank" rel="noopener noreferrer">正版官网</a>
-        </div>
-      </div>
-    </article>
-  `).join('');
-
-  document.querySelectorAll('.sota-jump').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const tab = btn.getAttribute('data-tab');
-      const q = btn.getAttribute('data-q') || '';
-      if (tab === 'offers') {
-        document.getElementById('offer-search').value = q;
-        state.offerQuery = q;
-        loadOffers();
-        document.getElementById('subscriptions').scrollIntoView({ behavior: 'smooth' });
-      } else {
-        document.getElementById('relay-search').value = q;
-        state.relayQuery = q;
-        loadRelayModels();
-        document.getElementById('relays').scrollIntoView({ behavior: 'smooth' });
-      }
-    });
-  });
-
-  // 2. Official Subscriptions Quick Bar
-  document.getElementById('official-strip').innerHTML = (ov.officialQuickLinks || []).map((o) => `
-    <a class="off-card" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">
-      <div>
-        <div class="off-vendor">${esc(o.vendor)} 官方正版</div>
-        <div class="off-name">${esc(o.name)}</div>
-        <div class="off-price">${esc(o.priceText)}</div>
-      </div>
-      <div class="off-tip">${esc(o.tip)}</div>
-      <div class="off-cta">直达官网订阅 →</div>
-    </a>
-  `).join('');
-
-  // 3. Clean 3-Tier Spotlights
-  document.getElementById('spotlight-grid').innerHTML = (ov.spotlights || []).map((sp) => {
-    const sel = state.selectedTierKey === sp.tierKey ? 'selected' : '';
-    const dedPrice = sp.dedicatedLowestCny !== null ? `¥${sp.dedicatedLowestCny}` : '暂无现货';
-    const dedMeta = sp.dedicatedMerchant ? `${sp.dedicatedForm} · ${sp.dedicatedMerchant}` : '暂无独享现货';
-    const sharedLine = sp.sharedLowestCny !== null ? `合租拼车参考：¥${sp.sharedLowestCny} 起` : '仅独享档位，无拼车混排';
-    return `
-      <article class="spot-card ${sel}" data-tier="${esc(sp.tierKey)}">
-        <div class="spot-title">${esc(sp.label)}</div>
-        <div class="spot-price-row">
-          <span class="spot-price">${dedPrice}</span>
-          <span class="spot-ref">官价约 ¥${sp.officialRefCny}</span>
-        </div>
-        <div class="spot-sub" title="${esc(dedMeta)}">${esc(dedMeta)}</div>
-        <div class="spot-shared">${sharedLine}</div>
-      </article>
-    `;
-  }).join('');
-
-  document.querySelectorAll('.spot-card').forEach((el) => {
-    el.addEventListener('click', () => {
-      const tk = el.getAttribute('data-tier');
-      state.selectedTierKey = state.selectedTierKey === tk ? 'all' : tk;
-      document.querySelectorAll('.spot-card').forEach((c) => c.classList.toggle('selected', c.getAttribute('data-tier') === state.selectedTierKey));
-      loadOffers();
-    });
-  });
-
-  // 4. Region comparison
-  document.getElementById('region-table-wrap').innerHTML = (ov.officialRegionComparison || []).map((r) => `
-    <div style="padding:9px 0;border-bottom:1px solid var(--line);font-size:13px">
-      <strong>${esc(r.service)}</strong>（美区正价 ${esc(r.usOriginal)} ≈ ¥${r.usCny}）：
-      ${(r.lowRegions || []).map((lr) => `<span class="tag-pill" style="margin:2px 4px">${esc(lr.region)} 约 ¥${lr.approxCny}</span>`).join('')}
-    </div>
-  `).join('');
-
-  // 5. MIT Welfare free-credit stations
-  const welfareList = ov.welfareSites || [];
-  document.getElementById('welfare-grid').innerHTML = welfareList.length
-    ? welfareList.map((w) => `
-        <article class="welfare-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
-            <strong style="font-size:13.5px">${esc(w.name)}</strong>
-            <span class="score-badge ${w.apiOnline ? 'tier-stable' : 'tier-caution'}">${w.apiOnline ? '近期在线' : '状态波动'}</span>
-          </div>
-          <div style="font-size:12px;color:var(--teal);font-weight:600;margin-bottom:5px">${esc(w.creditSummary)}</div>
-          <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">${esc(w.subtitle || '社区公益体验站')}</div>
-          <a href="${esc(w.homeUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;font-weight:600">前往体验 →</a>
-        </article>
-      `).join('')
-    : '<div style="font-size:12.5px;color:var(--muted);margin-top:10px">暂无在线福利体验站数据。</div>';
-
-  // 6. Changelog
-  document.getElementById('changelog-list').innerHTML = (ov.changelog || []).slice(0, 10).map((ev) => `
-    <article class="cl-item">
-      <div class="cl-top">
-        <span class="cl-badge ${ev.eventType === 'price_drop' ? 'drop' : ''}">${ev.eventType === 'price_drop' ? '价格下调' : '新模型上线'} · ${esc(ev.vendor)}</span>
-        <span class="cl-date">${esc(ev.publishedAt)}</span>
-      </div>
-      <div class="cl-model">${esc(ev.modelName)}</div>
-      <p class="cl-sum">${esc(ev.summary)}</p>
-    </article>
-  `).join('');
-}
-
-function renderProbeBars(points) {
-  if (!points || !points.length) return '';
-  return '<div class="probe-bars" title="近期在线监测">' + points.slice(-10).map((p) => {
-    const h = p.ok ? Math.max(6, Math.min(14, 14 - Math.floor((p.latencyMs || 500) / 900))) : 12;
-    return `<span class="probe-bar ${p.ok ? '' : 'err'}" style="height:${h}px"></span>`;
-  }).join('') + '</div>';
-}
-
-async function loadMerchants() {
-  const [relayRes, cardRes] = await Promise.all([
-    fetch('/api/merchants?kind=relay').then((r) => r.json()),
-    fetch('/api/merchants?kind=cardshop').then((r) => r.json()),
-  ]);
-
-  document.getElementById('relay-merchant-grid').innerHTML = (relayRes.merchants || []).map((m) => {
-    const sel = state.selectedRelayProvider === m.id ? 'selected' : '';
-    const statusTxt = m.lastStatus === 'ok' ? '正常在线' : '通道波动';
-    return `
-      <article class="merchant-card ${sel}" data-provider="${esc(m.id)}">
-        <div class="mc-top">
+  <main>
+    <section class="home-banner">
+      <div class="container">
+        <div class="banner-card">
           <div>
-            <div class="mc-name">${esc(m.name)}</div>
-            <div class="mc-meta">${statusTxt} · ${esc((m.paymentMethods || []).join(' / '))}</div>
+            <div class="banner-kicker">
+              <span class="live-dot"></span>
+              <span>模探 MoTan · 公开透明 AI 渠道比价雷达</span>
+            </div>
+            <h1 class="banner-title">全网 AI 渠道底价，一眼探明。</h1>
+            <p class="banner-lead">定时直采全网发卡号商与 API 中转站公开报价，把订阅档位、计费倍率、缓存读单价与多维模型榜单摊开比对——不卖号、无竞价排名，帮你用更低预算选到更稳的 AI 服务。</p>
+            <div class="banner-actions">
+              <a class="btn btn-primary" href="#offers">浏览全网卡网报价</a>
+              <a class="btn" href="./relays.html">对比中转倍率与单价 →</a>
+            </div>
           </div>
-          <span class="score-badge ${tierBadgeClass(m.stabilityTier)}">${m.stabilityScore}分</span>
+          <div class="banner-metrics">
+            <div class="banner-metric">
+              <div class="banner-metric-val">265<span style="font-size:13px; color:var(--muted); font-weight:400;"> 家</span></div>
+              <div class="banner-metric-lbl">16688 / 链动 / 云猫 / 独立发卡</div>
+            </div>
+            <div class="banner-metric">
+              <div class="banner-metric-val">159<span style="font-size:13px; color:var(--muted); font-weight:400;"> 家</span></div>
+              <div class="banner-metric-lbl">公开查价与探活 API 中转站</div>
+            </div>
+            <div class="banner-metric">
+              <div class="banner-metric-val">4130<span style="font-size:13px; color:var(--muted); font-weight:400;"> 条</span></div>
+              <div class="banner-metric-lbl">覆盖独享、家庭组、接码与 KYC</div>
+            </div>
+            <div class="banner-metric">
+              <div class="banner-metric-val">3473<span style="font-size:13px; color:var(--muted); font-weight:400;"> 条</span></div>
+              <div class="banner-metric-lbl">实时模型输入 / 输出 / 倍率价目</div>
+            </div>
+          </div>
         </div>
-        <div class="mc-bottom">
-          <span>${m.activeItemCount} 个可用模型</span>
-          ${renderProbeBars(m.probePoints)}
-          <a href="${esc(m.homepage)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">官网 →</a>
-        </div>
-      </article>
-    `;
-  }).join('');
-
-  document.querySelectorAll('#relay-merchant-grid .merchant-card').forEach((el) => {
-    el.addEventListener('click', () => {
-      const pid = el.getAttribute('data-provider');
-      state.selectedRelayProvider = state.selectedRelayProvider === pid ? 'all' : pid;
-      document.querySelectorAll('#relay-merchant-grid .merchant-card').forEach((c) => c.classList.toggle('selected', c.getAttribute('data-provider') === state.selectedRelayProvider));
-      loadRelayModels();
-    });
-  });
-
-  document.getElementById('cardshop-merchant-grid').innerHTML = (cardRes.merchants || []).map((m) => `
-    <article class="merchant-card" onclick="window.open('${esc(m.homepage)}','_blank','noopener')">
-      <div class="mc-top">
-        <div>
-          <div class="mc-name">${esc(m.name)}</div>
-          <div class="mc-meta">${m.activeItemCount} 条清洗后在售 · ${esc((m.paymentMethods || []).join(' / '))}</div>
-        </div>
-        <span class="score-badge ${tierBadgeClass(m.stabilityTier)}">${m.stabilityScore}分</span>
       </div>
-      <div class="mc-bottom">
-        <span>${m.uptime7d !== null ? '近期在线 ' + m.uptime7d + '%' : '监测中'}</span>
-        ${renderProbeBars(m.probePoints)}
+    </section>
+
+    <section class="carousel-stage">
+      <div class="container">
+        <div class="carousel-top">
+          <div class="carousel-kicker">
+            <span class="live-dot"></span>
+            <span>今日稳健最低价</span>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" class="btn btn-sm btn-soft hidden" id="clear-tier-btn">查看全部档位</button>
+            <button type="button" class="icon-circle-btn" id="carousel-prev" aria-label="上一组">‹</button>
+            <button type="button" class="icon-circle-btn" id="carousel-next" aria-label="下一组">›</button>
+          </div>
+        </div>
+
+        <div class="carousel-viewport" id="carousel-viewport">
+          <div class="carousel-track" id="carousel-track">
+            <div class="carousel-slide">
+            <article class="deal-card" data-tier-key="chatgpt-plus">
+              <div>
+                <div class="deal-eyebrow">
+                  <span>OpenAI</span>
+                  <span class="deal-save">省 55%</span>
+                </div>
+                <h3 class="deal-title">ChatGPT Plus</h3>
+              </div>
+              <div class="deal-price-row">
+                <span class="deal-price">¥65</span>
+                <span class="deal-official">官价 ¥145</span>
+              </div>
+              <div class="deal-foot">
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">星空AI · 链动小铺 · 独享代充</span>
+                <span style="display:inline-flex; align-items:center; gap:5px; flex-shrink:0; color:var(--ok);">
+                  <span class="dot dot-ok"></span>66分
+                </span>
+              </div>
+            </article>
+            <article class="deal-card" data-tier-key="chatgpt-pro-5x">
+              <div>
+                <div class="deal-eyebrow">
+                  <span>OpenAI</span>
+                  <span class="deal-save">省 20%</span>
+                </div>
+                <h3 class="deal-title">ChatGPT Pro 5x ($100)</h3>
+              </div>
+              <div class="deal-price-row">
+                <span class="deal-price">¥579.98</span>
+                <span class="deal-official">官价 ¥725</span>
+              </div>
+              <div class="deal-foot">
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">16688 店铺 S624028 · 卡密 CDK</span>
+                <span style="display:inline-flex; align-items:center; gap:5px; flex-shrink:0; color:var(--ok);">
+                  <span class="dot dot-ok"></span>81分
+                </span>
+              </div>
+            </article>
+            <article class="deal-card" data-tier-key="chatgpt-pro-20x">
+              <div>
+                <div class="deal-eyebrow">
+                  <span>OpenAI</span>
+                  <span class="deal-save">省 33%</span>
+                </div>
+                <h3 class="deal-title">ChatGPT Pro 20x ($200)</h3>
+              </div>
+              <div class="deal-price-row">
+                <span class="deal-price">¥965</span>
+                <span class="deal-official">官价 ¥1450</span>
+              </div>
+              <div class="deal-foot">
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">奥特曼小铺 · 16688 · 卡密 CDK</span>
+                <span style="display:inline-flex; align-items:center; gap:5px; flex-shrink:0; color:var(--ok);">
+                  <span class="dot dot-ok"></span>80分
+                </span>
+              </div>
+            </article></div><div class="carousel-slide">
+            <article class="deal-card" data-tier-key="claude-pro">
+              <div>
+                <div class="deal-eyebrow">
+                  <span>Anthropic</span>
+                  <span class="deal-save">省 12%</span>
+                </div>
+                <h3 class="deal-title">Claude Pro</h3>
+              </div>
+              <div class="deal-price-row">
+                <span class="deal-price">¥128</span>
+                <span class="deal-official">官价 ¥145</span>
+              </div>
+              <div class="deal-foot">
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Claude-Pro.ai (claude-pro.ai) · 独享成品</span>
+                <span style="display:inline-flex; align-items:center; gap:5px; flex-shrink:0; color:var(--ok);">
+                  <span class="dot dot-ok"></span>75分
+                </span>
+              </div>
+            </article>
+            <article class="deal-card" data-tier-key="claude-max-5x">
+              <div>
+                <div class="deal-eyebrow">
+                  <span>Anthropic</span>
+                  <span class="deal-save">省 49%</span>
+                </div>
+                <h3 class="deal-title">Claude Max 5x ($100)</h3>
+              </div>
+              <div class="deal-price-row">
+                <span class="deal-price">¥370</span>
+                <span class="deal-official">官价 ¥725</span>
+              </div>
+              <div class="deal-foot">
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">AI成品号网 (aiacct.top) · 独享成品</span>
+                <span style="display:inline-flex; align-items:center; gap:5px; flex-shrink:0; color:var(--ok);">
+                  <span class="dot dot-ok"></span>75分
+                </span>
+              </div>
+            </article>
+            <article class="deal-card" data-tier-key="claude-max-20x">
+              <div>
+                <div class="deal-eyebrow">
+                  <span>Anthropic</span>
+                  <span class="tag tag-muted">独享代充</span>
+                </div>
+                <h3 class="deal-title">Claude Max 20x ($200)</h3>
+              </div>
+              <div class="deal-price-row">
+                <span class="deal-price">¥1628</span>
+                <span class="deal-official">官价 ¥1450</span>
+              </div>
+              <div class="deal-foot">
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">16688 店铺 S401613 · 独享代充</span>
+                <span style="display:inline-flex; align-items:center; gap:5px; flex-shrink:0; color:var(--ok);">
+                  <span class="dot dot-ok"></span>87分
+                </span>
+              </div>
+            </article></div><div class="carousel-slide">
+            <article class="deal-card" data-tier-key="gemini-pro">
+              <div>
+                <div class="deal-eyebrow">
+                  <span>Google</span>
+                  <span class="deal-save">省 79%</span>
+                </div>
+                <h3 class="deal-title">Gemini Pro / Google One</h3>
+              </div>
+              <div class="deal-price-row">
+                <span class="deal-price">¥30</span>
+                <span class="deal-official">官价 ¥145</span>
+              </div>
+              <div class="deal-foot">
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">16688 店铺 S916577 · 独享成品</span>
+                <span style="display:inline-flex; align-items:center; gap:5px; flex-shrink:0; color:var(--ok);">
+                  <span class="dot dot-ok"></span>61分
+                </span>
+              </div>
+            </article>
+            <article class="deal-card" data-tier-key="gemini-ultra">
+              <div>
+                <div class="deal-eyebrow">
+                  <span>Google</span>
+                  <span class="deal-save">省 89%</span>
+                </div>
+                <h3 class="deal-title">Gemini Ultra ($100–$250)</h3>
+              </div>
+              <div class="deal-price-row">
+                <span class="deal-price">¥199</span>
+                <span class="deal-official">官价 ¥1812</span>
+              </div>
+              <div class="deal-foot">
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">充AI 订阅代充 (chongai.pro) · 独享代充</span>
+                <span style="display:inline-flex; align-items:center; gap:5px; flex-shrink:0; color:var(--ok);">
+                  <span class="dot dot-ok"></span>63分
+                </span>
+              </div>
+            </article>
+            <article class="deal-card" data-tier-key="cursor-pro">
+              <div>
+                <div class="deal-eyebrow">
+                  <span>Cursor</span>
+                  <span class="tag tag-muted">独享成品</span>
+                </div>
+                <h3 class="deal-title">Cursor Pro</h3>
+              </div>
+              <div class="deal-price-row">
+                <span class="deal-price">¥187</span>
+                <span class="deal-official">官价 ¥145</span>
+              </div>
+              <div class="deal-foot">
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">AI成品号网 (aiacct.top) · 独享成品</span>
+                <span style="display:inline-flex; align-items:center; gap:5px; flex-shrink:0; color:var(--ok);">
+                  <span class="dot dot-ok"></span>82分
+                </span>
+              </div>
+            </article></div><div class="carousel-slide">
+            <article class="deal-card" data-tier-key="supergrok">
+              <div>
+                <div class="deal-eyebrow">
+                  <span>xAI</span>
+                  <span class="deal-save">省 68%</span>
+                </div>
+                <h3 class="deal-title">SuperGrok</h3>
+              </div>
+              <div class="deal-price-row">
+                <span class="deal-price">¥70</span>
+                <span class="deal-official">官价 ¥217.5</span>
+              </div>
+              <div class="deal-foot">
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">瑶瑶 AI 商城 (yaoyao.chat) · 独享成品</span>
+                <span style="display:inline-flex; align-items:center; gap:5px; flex-shrink:0; color:var(--ok);">
+                  <span class="dot dot-ok"></span>62分
+                </span>
+              </div>
+            </article></div>
+          </div>
+        </div>
+        <div class="carousel-dots" id="carousel-dots"><button type="button" class="carousel-dot active" data-slide="0" aria-label="第 1 组"></button><button type="button" class="carousel-dot" data-slide="1" aria-label="第 2 组"></button><button type="button" class="carousel-dot" data-slide="2" aria-label="第 3 组"></button><button type="button" class="carousel-dot" data-slide="3" aria-label="第 4 组"></button></div>
       </div>
-    </article>
-  `).join('');
-}
+    </section>
 
-async function loadOffers() {
-  const qs = new URLSearchParams({
-    vendor: state.offerVendor,
-    tier_key: state.selectedTierKey,
-    delivery_tier: state.offerDelivery,
-    risk_tier: state.offerRiskTier,
-    max_price: state.offerMaxPrice,
-    sort: state.offerSort,
-    q: state.offerQuery,
-    include_noise: state.includeNoise ? '1' : '0',
-    in_stock: '1',
-  });
-  const data = await fetch('/api/offers?' + qs.toString()).then((r) => r.json());
-  const tbody = document.getElementById('offers-tbody');
-  if (!data.offers || !data.offers.length) {
-    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:32px">当前筛选条件下暂无在售商品，可放宽价格上限或切换买法。</td></tr>';
-    return;
-  }
-  tbody.innerHTML = data.offers.slice(0, 100).map((o) => {
-    const dCls =
-      o.deliveryTier === 'official_direct'
-        ? 'tag-official'
-        : o.deliveryTier === 'dedicated_topup'
-          ? 'tag-topup'
-          : o.deliveryTier === 'shared_pool'
-            ? 'tag-shared'
-            : !o.isCleanComparable
-              ? 'tag-noise'
-              : '';
-    const devStr =
-      o.priceDeviationPct !== null
-        ? `<div class="dev-note ${o.priceDeviationPct <= -45 && o.deliveryTier !== 'shared_pool' ? 'dev-warn' : ''}">比官价 ${o.priceDeviationPct > 0 ? '+' : ''}${o.priceDeviationPct}%</div>`
-        : '';
-    const reason = (o.riskReasons || [])[0] || o.warranty || '';
-    return `
-      <tr>
-        <td>
-          <div style="font-weight:650;color:var(--ink)">${esc(o.product)}</div>
-          <div style="font-size:11.5px;color:var(--muted);max-width:300px">${esc(o.title)}</div>
-        </td>
-        <td>
-          <span class="tag-pill ${dCls}">${esc(o.deliveryLabel)}</span>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px">${esc(o.billingCycle)}${o.region ? ' · ' + esc(o.region) : ''}</div>
-        </td>
-        <td>
-          <div class="price-strong">¥${o.priceCny}</div>
-          ${devStr}
-        </td>
-        <td>
-          <span class="score-badge ${tierBadgeClass(o.riskTier)}">${o.riskScore}分 · ${tierBadgeText(o.riskTier)}</span>
-          <div style="font-size:11.5px;color:var(--muted);max-width:230px;margin-top:4px">${esc(reason)}</div>
-        </td>
-        <td>
-          <div style="font-weight:600;font-size:12.5px">${esc(o.merchantName)}</div>
-          <div style="font-size:11.5px;color:var(--muted)">${esc(o.payment)}</div>
-        </td>
-        <td>
-          <div style="font-size:12px;color:var(--teal);font-weight:600">${esc(o.stockText || '有货')}</div>
-          ${o.url ? `<a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;font-weight:650">去原站查看 →</a>` : ''}
-        </td>
-      </tr>
-    `;
-  }).join('');
-}
+    <section class="section" id="offers">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" style="font-size:26px;">卡网与号商比价</h2>
+          </div>
+          <div class="segmented" role="tablist">
+            <button type="button" class="seg-btn active" data-view="table">比价列表</button>
+            <button type="button" class="seg-btn" data-view="merchants">号商目录 (<span id="merchant-count-badge">265</span>)</button>
+          </div>
+        </div>
 
-async function loadRelayModels() {
-  const qs = new URLSearchParams({
-    family: state.relayFamily,
-    provider: state.selectedRelayProvider,
-    vendor: state.relayVendor,
-    min_stability: state.relayMinStab,
-    provider_kind: state.relayKind,
-    q: state.relayQuery,
-  });
-  const data = await fetch('/api/relays/models?' + qs.toString()).then((r) => r.json());
-  const isHuman = state.billMode === 'human';
-  document.getElementById('th-bill-main').textContent = isHuman ? '普通人日常花费参考' : '综合单价 / 按次价 (CNY)';
-  document.getElementById('th-bill-sub').textContent = isHuman ? '长文档 / 计费说明' : '输入 / 输出 (CNY / 1M)';
+        <div id="offers-controls">
+          <div class="pill-strip" id="cat-pills" style="margin-bottom:16px;">
+            <button type="button" class="pill active" data-cat="all">全部</button>
+            <button type="button" class="pill" data-cat="chatgpt">OpenAI (ChatGPT / Codex)</button>
+            <button type="button" class="pill" data-cat="claude">Claude</button>
+            <button type="button" class="pill" data-cat="gemini">Gemini</button>
+            <button type="button" class="pill" data-cat="cursor">Cursor</button>
+            <button type="button" class="pill" data-cat="grok">Grok</button>
+            <button type="button" class="pill" data-cat="muse">Muse</button>
+            <button type="button" class="pill" data-cat="domestic">国模 (DeepSeek / GLM / Kimi / MiniMax)</button>
+            <button type="button" class="pill" data-cat="creative">创作与工具</button>
+          </div>
 
-  const tbody = document.getElementById('relay-tbody');
-  if (!data.models || !data.models.length) {
-    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:32px">当前筛选条件下暂无匹配模型，可点「重置筛选」查看全部。</td></tr>';
-    return;
-  }
-  tbody.innerHTML = data.models.slice(0, 100).map((m) => {
-    const isReq = m.perRequestCny !== null && m.blendedCnyPer1M === null;
-    const devMain = isReq ? `¥${m.perRequestCny} / ${esc(m.unit)}` : `¥${m.blendedCnyPer1M} / 1M`;
-    const devSub = isReq ? `按${esc(m.unit)}计费` : `输入 ¥${m.inputCnyPer1M} / 输出 ¥${m.outputCnyPer1M}`;
-    const mainCell = isHuman ? `<div style="font-weight:700;color:var(--ink)">${esc(m.humanBillShort)}</div>` : `<span class="price-strong">${devMain}</span>`;
-    const subCell = isHuman
-      ? `<div style="font-size:12px;color:var(--muted)">${esc(m.humanBillDetail || m.note)}</div>`
-      : `<div class="mono" style="font-size:12px;color:var(--ink-soft)">${devSub}</div>`;
-    const ctxLabel = m.contextWindow
-      ? (m.contextWindow >= 1000000 ? '约 100 万字+' : `约 ${Math.round(m.contextWindow / 1000)}K`)
-      : '标准长度';
+          <div class="toolbar">
+            <select id="f-tier" class="ctrl-select" aria-label="订阅档位">
+              <option value="all">全部订阅档位</option>
+            </select>
+            <select id="f-delivery" class="ctrl-select" aria-label="交付形态">
+              <option value="all">全部形态</option>
+              <option value="dedicated_topup">官网代充</option>
+              <option value="dedicated_account">独享成品</option>
+              <option value="cdk_code">卡密 CDK</option>
+              <option value="shared_pool">家庭组 / 拼车</option>
+              <option value="aux_tool">接码 / 过 KYC</option>
+              <option value="trial_short">短期体验</option>
+              <option value="official_direct">官方直购</option>
+            </select>
+            <select id="f-merchant" class="ctrl-select" aria-label="商家">
+              <option value="all">全部号商</option>
+            </select>
+            <select id="f-risk" class="ctrl-select" aria-label="稳健度">
+              <option value="all">全部稳健度</option>
+              <option value="stable">稳健 82+</option>
+              <option value="safe_or_caution">一般及以上 65+</option>
+            </select>
+            <select id="f-sort" class="ctrl-select" aria-label="排序">
+              <option value="price">价格最低</option>
+              <option value="risk">稳健优先</option>
+              <option value="price_desc">价格最高</option>
+            </select>
+            <input type="search" id="f-q" class="ctrl-input" placeholder="搜产品、档位或商家..." />
+            <label class="ctrl-check"><input type="checkbox" id="f-instock" checked /> 仅看有货</label>
+          </div>
+        </div>
 
-    return `
-      <tr>
-        <td>
-          <div style="font-weight:650;color:var(--ink)">${esc(m.model)}</div>
-          <span class="tag-pill" style="margin-top:4px">${esc(FAMILY_LABELS[m.modelFamily] || m.modelFamily)}</span>
-        </td>
-        <td>
-          <div style="font-weight:600">${esc(m.providerName)}</div>
-          <span class="score-badge ${tierBadgeClass(m.providerStabilityTier)}" style="margin-top:4px;font-size:11px">${m.providerKind === 'official' ? '官方直连' : m.providerStability + '分 · ' + tierBadgeText(m.providerStabilityTier)}</span>
-        </td>
-        <td>${mainCell}</td>
-        <td>${subCell}</td>
-        <td style="font-size:12px;color:var(--muted)">${ctxLabel}</td>
-        <td>${m.homepage ? `<a href="${esc(m.homepage)}" target="_blank" rel="noopener noreferrer" style="font-size:12.5px;font-weight:650">去官网 →</a>` : '-'}</td>
-      </tr>
-    `;
-  }).join('');
-}
+        <div id="offers-table-view">
+          <div class="table-card">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>商品</th>
+                  <th>渠道与形态</th>
+                  <th class="num-right">价格</th>
+                  <th>稳健度</th>
+                  <th class="num-right">直达</th>
+                </tr>
+              </thead>
+              <tbody id="offers-tbody">
+                <tr><td colspan="5" class="empty-state">加载中...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="expand-bar" id="offers-expand-bar"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:12.5px; color:var(--muted);">
+            <span>共 <strong id="offer-result-count" style="color:var(--ink);">—</strong> 条在售报价（含家庭组、接码、过 KYC 与各档位）</span>
+            <div style="display:flex; align-items:center; gap:14px;">
+              <label class="ctrl-check" style="font-size:12px; color:var(--muted);"><input type="checkbox" id="f-clean-only" /> 仅看标准月卡</label>
+              <button type="button" class="btn btn-sm btn-soft" id="reset-offers-btn">重置</button>
+            </div>
+          </div>
+        </div>
 
-async function loadSubmissions() {
-  const data = await fetch('/api/submissions').then((r) => r.json());
-  const box = document.getElementById('submissions-queue');
-  if (!data.submissions || !data.submissions.length) {
-    box.innerHTML = '<div style="font-size:12px;color:var(--muted)">暂无待审核申请，提交右侧表单后可在此查看实时受理进度。</div>';
-    return;
-  }
-  box.innerHTML = data.submissions.slice(0, 6).map((s) => `
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px">
-      <div><strong>#${s.id} ${esc(s.name)}</strong> <span class="tag-pill" style="margin-left:4px">${s.kind === 'relay' ? '中转站' : '号商'}</span></div>
-      <span class="score-badge ${s.status === 'approved' ? 'tier-stable' : 'tier-caution'}">${s.status === 'approved' ? '已收录' : '审核中'}</span>
+        <div id="offers-merchants-view" class="hidden">
+          <div class="pill-strip" id="shop-plat-pills" style="margin-bottom:20px;">
+            <button type="button" class="pill active" data-splat="all">全部号商</button>
+            <button type="button" class="pill" data-splat="catfk-shop">云猫寄售</button>
+            <button type="button" class="pill" data-splat="shop-16688">16688</button>
+            <button type="button" class="pill" data-splat="ldxp-shop">链动小铺</button>
+            <button type="button" class="pill" data-splat="acg-faka">异次元发卡</button>
+            <button type="button" class="pill" data-splat="indie">独立站 / 独角数卡</button>
+          </div>
+          <div class="grid-3" id="cardshop-merchants-grid"></div>
+          <div class="expand-bar" id="shops-expand-bar"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <div>模探 MoTan · 更新于 12-08 02:09 · 汇率 1 USD = ¥6.674 · 公开数据定时抓取，无竞价排名</div>
+        <div class="footer-links">
+          <a href="./">卡网比价</a>
+          <a href="./relays.html">中转站</a>
+          <a href="./models.html">模型榜单</a>
+          <a href="./learn.html">每日精选</a>
+          <a href="./submit.html">商家收录</a>
+        </div>
+      </div>
+      <div class="footer-contact-bar">
+        <div class="contact-row">
+          <span style="color:var(--muted);">渠道收录 / 报错反馈 / 联系站长：</span>
+          <a class="contact-chip" href="https://t.me/lucious21" target="_blank" rel="noopener noreferrer" title="Telegram 联系站长">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Telegram @lucious21
+          </a>
+          <button type="button" class="contact-chip copy-qq-btn" data-qq="2065591258" title="点击复制 QQ 号">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="qq-label">QQ 2065591258</span>
+          </button>
+        </div>
+        <div class="contact-row">
+          <a class="contact-chip" href="https://github.com/misty1999sd/motan-ai-radar" target="_blank" rel="noopener noreferrer" title="访问 GitHub 开源仓库">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            GitHub 开源
+          </a>
+        </div>
+      </div>
     </div>
-  `).join('');
-}
+  </footer>
 
-/* Filter Wiring */
-document.getElementById('vendor-tabs').addEventListener('click', (e) => {
-  const btn = e.target.closest('.pill-btn'); if (!btn) return;
-  document.querySelectorAll('#vendor-tabs .pill-btn').forEach((b) => b.classList.remove('active'));
-  btn.classList.add('active');
-  state.offerVendor = btn.getAttribute('data-vendor');
-  state.selectedTierKey = 'all';
-  document.querySelectorAll('.spot-card').forEach((c) => c.classList.remove('selected'));
-  loadOffers();
-});
-document.getElementById('delivery-filter').addEventListener('change', (e) => { state.offerDelivery = e.target.value; loadOffers(); });
-document.getElementById('risk-filter').addEventListener('change', (e) => { state.offerRiskTier = e.target.value; loadOffers(); });
-document.getElementById('budget-filter').addEventListener('change', (e) => { state.offerMaxPrice = e.target.value; loadOffers(); });
-document.getElementById('offer-sort').addEventListener('change', (e) => { state.offerSort = e.target.value; loadOffers(); });
-document.getElementById('offer-search').addEventListener('input', (e) => { state.offerQuery = e.target.value; loadOffers(); });
-document.getElementById('show-noise').addEventListener('change', (e) => { state.includeNoise = e.target.checked; loadOffers(); });
+  <script>(function(){var btn=document.getElementById('theme-toggle');if(btn){btn.addEventListener('click',function(){var cur=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem('motan_theme',next);}catch(e){}});}document.querySelectorAll('.copy-qq-btn').forEach(function(b){b.addEventListener('click',function(){var qq=b.getAttribute('data-qq')||'';var lbl=b.querySelector('.qq-label');if(navigator.clipboard&&qq){navigator.clipboard.writeText(qq).then(function(){if(lbl){lbl.textContent='已复制 QQ '+qq;setTimeout(function(){lbl.textContent='QQ '+qq;},1800);}}).catch(function(){});}});});})();</script>
+  <script>
+  (function(){
+    const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const $ = (id) => document.getElementById(id);
 
-document.getElementById('bill-mode-switch').addEventListener('click', (e) => {
-  const btn = e.target.closest('.mode-btn'); if (!btn) return;
-  document.querySelectorAll('#bill-mode-switch .mode-btn').forEach((b) => b.classList.remove('active'));
-  btn.classList.add('active');
-  state.billMode = btn.getAttribute('data-mode');
-  loadRelayModels();
-});
-document.getElementById('relay-vendor-tabs').addEventListener('click', (e) => {
-  const btn = e.target.closest('.pill-btn'); if (!btn) return;
-  document.querySelectorAll('#relay-vendor-tabs .pill-btn').forEach((b) => b.classList.remove('active'));
-  btn.classList.add('active');
-  state.relayVendor = btn.getAttribute('data-rv');
-  loadRelayModels();
-});
-document.getElementById('family-tabs').addEventListener('click', (e) => {
-  const btn = e.target.closest('.pill-btn'); if (!btn) return;
-  document.querySelectorAll('#family-tabs .pill-btn').forEach((b) => b.classList.remove('active'));
-  btn.classList.add('active');
-  state.relayFamily = btn.getAttribute('data-family');
-  loadRelayModels();
-});
-document.getElementById('relay-stab-filter').addEventListener('change', (e) => { state.relayMinStab = e.target.value; loadRelayModels(); });
-document.getElementById('relay-kind-filter').addEventListener('change', (e) => { state.relayKind = e.target.value; loadRelayModels(); });
-document.getElementById('relay-search').addEventListener('input', (e) => { state.relayQuery = e.target.value; loadRelayModels(); });
-document.getElementById('relay-reset-btn').addEventListener('click', () => {
-  state.selectedRelayProvider = 'all'; state.relayVendor = 'all'; state.relayFamily = 'all';
-  state.relayMinStab = ''; state.relayKind = ''; state.relayQuery = '';
-  document.getElementById('relay-search').value = '';
-  document.getElementById('relay-stab-filter').value = '';
-  document.getElementById('relay-kind-filter').value = '';
-  document.querySelectorAll('#relay-merchant-grid .merchant-card').forEach((c) => c.classList.remove('selected'));
-  document.querySelectorAll('#relay-vendor-tabs .pill-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-rv') === 'all'));
-  document.querySelectorAll('#family-tabs .pill-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-family') === 'all'));
-  loadRelayModels();
-});
+    // Carousel Engine
+    const track = $('carousel-track');
+    const slideCount = track ? track.children.length : 0;
+    let slideIdx = 0;
+    let autoTimer = null;
 
-document.getElementById('btn-sync-now').addEventListener('click', async () => {
-  const btn = document.getElementById('btn-sync-now');
-  btn.disabled = true; btn.textContent = '正在刷新全网最新报价...';
-  try {
-    await fetch('/api/sync', { method: 'POST' });
-    const ov = await fetch('/api/overview').then((r) => r.json());
-    renderOverview(ov);
-    await Promise.all([loadMerchants(), loadOffers(), loadRelayModels()]);
-  } finally {
-    btn.disabled = false; btn.textContent = '刷新全网最新报价';
-  }
-});
-
-document.getElementById('submission-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const btn = document.getElementById('btn-submit-form');
-  const fb = document.getElementById('form-feedback');
-  btn.disabled = true; fb.className = 'form-feedback';
-  try {
-    const res = await fetch('/api/submissions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        kind: document.getElementById('sub-kind').value,
-        name: document.getElementById('sub-name').value,
-        homepage: document.getElementById('sub-homepage').value,
-        pricingEndpoint: document.getElementById('sub-endpoint').value,
-        paymentMethods: document.getElementById('sub-payment').value,
-        warrantyPolicy: document.getElementById('sub-warranty').value,
-        contact: document.getElementById('sub-contact').value,
-        notes: document.getElementById('sub-notes').value,
-      }),
-    });
-    const out = await res.json();
-    if (!res.ok || !out.ok) {
-      fb.className = 'form-feedback err';
-      fb.textContent = out.error || '提交失败，请检查填写内容。';
-    } else {
-      fb.className = 'form-feedback ok';
-      fb.textContent = `已受理申请 #${out.id}！${out.message}`;
-      e.target.reset();
-      loadSubmissions();
+    function goSlide(idx) {
+      if (!slideCount) return;
+      slideIdx = (idx + slideCount) % slideCount;
+      track.style.transform = 'translateX(-' + (slideIdx * 100) + '%)';
+      document.querySelectorAll('#carousel-dots .carousel-dot').forEach((d, i) => d.classList.toggle('active', i === slideIdx));
     }
-  } catch (err) {
-    fb.className = 'form-feedback err';
-    fb.textContent = '提交出错：' + (err.message || err);
-  } finally {
-    btn.disabled = false;
-  }
-});
+    function startAuto() {
+      if (slideCount <= 1) return;
+      clearInterval(autoTimer);
+      autoTimer = setInterval(() => goSlide(slideIdx + 1), 5200);
+    }
+    if ($('carousel-prev')) $('carousel-prev').addEventListener('click', () => { goSlide(slideIdx - 1); startAuto(); });
+    if ($('carousel-next')) $('carousel-next').addEventListener('click', () => { goSlide(slideIdx + 1); startAuto(); });
+    if ($('carousel-dots')) $('carousel-dots').addEventListener('click', (e) => {
+      const dot = e.target.closest('.carousel-dot');
+      if (dot) { goSlide(Number(dot.dataset.slide)); startAuto(); }
+    });
+    if ($('carousel-viewport')) {
+      $('carousel-viewport').addEventListener('mouseenter', () => clearInterval(autoTimer));
+      $('carousel-viewport').addEventListener('mouseleave', startAuto);
+    }
+    startAuto();
 
-/* Initial Hydrate */
-renderOverview(state.overview);
-Promise.all([loadMerchants(), loadOffers(), loadRelayModels(), loadSubmissions()]);
-</script>
+    // Offers Filter State
+    const TIER_GROUPS = [
+      {
+        cat: 'chatgpt',
+        label: 'OpenAI (ChatGPT / Codex)',
+        tiers: [
+          ['chatgpt-plus', 'ChatGPT Plus ($20)'],
+          ['chatgpt-go', 'ChatGPT Go ($8)'],
+          ['chatgpt-pro-5x', 'ChatGPT Pro 5x ($100)'],
+          ['chatgpt-pro-20x', 'ChatGPT Pro 20x ($200)'],
+          ['chatgpt-team', 'ChatGPT Team / Business'],
+          ['openai-codex', 'Codex 接码 / 额度'],
+        ],
+      },
+      {
+        cat: 'claude',
+        label: 'Claude',
+        tiers: [
+          ['claude-pro', 'Claude Pro ($20)'],
+          ['claude-max-5x', 'Claude Max 5x ($100)'],
+          ['claude-max-20x', 'Claude Max 20x ($200)'],
+          ['claude-kyc', 'Claude KYC 认证'],
+        ],
+      },
+      {
+        cat: 'gemini',
+        label: 'Gemini',
+        tiers: [
+          ['gemini-pro', 'Gemini Pro / Google One'],
+          ['gemini-ultra', 'Gemini Ultra ($100–$250)'],
+        ],
+      },
+      {
+        cat: 'cursor',
+        label: 'Cursor',
+        tiers: [
+          ['cursor-pro', 'Cursor Pro / Pro+'],
+          ['cursor-ultra', 'Cursor Ultra ($200)'],
+        ],
+      },
+      {
+        cat: 'grok',
+        label: 'Grok',
+        tiers: [
+          ['supergrok', 'SuperGrok / Plus'],
+          ['supergrok-heavy', 'SuperGrok Heavy'],
+        ],
+      },
+      {
+        cat: 'muse',
+        label: 'Muse',
+        tiers: [['muse-plan', 'Muse 会员 / 成品 / 助力']],
+      },
+      {
+        cat: 'domestic',
+        label: '国模',
+        tiers: [
+          ['domestic-deepseek', 'DeepSeek'],
+          ['domestic-glm', '智谱 GLM Coding Plan'],
+          ['domestic-kimi', 'Kimi 会员'],
+          ['domestic-minimax', 'MiniMax 会员'],
+        ],
+      },
+      {
+        cat: 'creative',
+        label: '创作与辅助',
+        tiers: [
+          ['midjourney', 'Midjourney / 生图视频'],
+          ['aux-tool', '短信接码 / 过 KYC / 邮箱'],
+        ],
+      },
+    ];
+
+    const urlParams = new URLSearchParams(location.search);
+    const state = {
+      view: 'table',
+      category: urlParams.get('category') || 'all',
+      vendor: urlParams.get('vendor') || 'all',
+      tierKey: urlParams.get('tier') || 'all',
+      delivery: urlParams.get('delivery') || 'all',
+      merchantId: urlParams.get('merchant') || 'all',
+      risk: 'all',
+      sort: 'price',
+      q: urlParams.get('q') || '',
+      inStock: true,
+      includeNoise: true,
+    };
+    if (state.q) $('f-q').value = state.q;
+    if (state.delivery !== 'all') $('f-delivery').value = state.delivery;
+
+    function rebuildTierSelect() {
+      const sel = $('f-tier');
+      if (!sel) return;
+      const groups = state.category === 'all' ? TIER_GROUPS : TIER_GROUPS.filter((g) => g.cat === state.category);
+      let html = '<option value="all">全部订阅档位</option>';
+      if (groups.length === 1) {
+        html += groups[0].tiers.map(([k, lbl]) => '<option value="' + esc(k) + '">' + esc(lbl) + '</option>').join('');
+      } else {
+        html += groups.map((g) => '<optgroup label="' + esc(g.label) + '">' + g.tiers.map(([k, lbl]) => '<option value="' + esc(k) + '">' + esc(lbl) + '</option>').join('') + '</optgroup>').join('');
+      }
+      sel.innerHTML = html;
+      const valid = Array.from(sel.options).some((o) => o.value === state.tierKey);
+      sel.value = valid ? state.tierKey : 'all';
+    }
+
+    function syncVisualState() {
+      document.querySelectorAll('#cat-pills .pill').forEach((b) => b.classList.toggle('active', b.dataset.cat === state.category));
+      document.querySelectorAll('.deal-card').forEach((c) => c.classList.toggle('active', c.dataset.tierKey === state.tierKey));
+      $('clear-tier-btn').classList.toggle('hidden', state.tierKey === 'all');
+      rebuildTierSelect();
+    }
+
+    function scoreTag(score, tier) {
+      const s = Number.isFinite(Number(score)) ? Number(score) : 70;
+      if (tier === 'stable' || s >= 82) return '<span class="tag tag-ok"><span class="dot dot-ok"></span>' + s + '</span>';
+      if (tier === 'elevated' || s < 65) return '<span class="tag tag-danger"><span class="dot dot-danger"></span>' + s + '</span>';
+      return '<span class="tag tag-warn"><span class="dot dot-warn"></span>' + s + '</span>';
+    }
+
+    function probeStrip(points) {
+      const list = Array.isArray(points) && points.length ? points.slice(-16) : [];
+      if (!list.length) return '';
+      return '<div class="probe-strip">' + list.map((p) => '<span class="probe-pip ' + (p.ok ? '' : 'fail') + '"></span>').join('') + '</div>';
+    }
+
+    const PAGE_SIZE = 20;
+    let currentOffers = [];
+    let offerLimit = PAGE_SIZE;
+    let staticOffersCache = null;
+    let staticMerchantsCache = null;
+
+    function renderExpandBar(el, shown, total, unit, onMore, onAll, onCollapse) {
+      if (!el) return;
+      if (total <= PAGE_SIZE) { el.innerHTML = ''; return; }
+      const rem = Math.max(0, total - shown);
+      const nextStep = Math.min(PAGE_SIZE, rem);
+      let html = '<span class="expand-meta">已展示 ' + shown + ' / ' + total + ' ' + unit + '</span>';
+      if (rem > 0) {
+        html += '<button type="button" class="btn btn-sm btn-soft" data-exp="more">展开更多 (+' + nextStep + ')</button>';
+        if (rem > PAGE_SIZE) html += '<button type="button" class="btn btn-sm" data-exp="all">展开全部 (' + total + ')</button>';
+      }
+      if (shown > PAGE_SIZE) {
+        html += '<button type="button" class="btn btn-sm" data-exp="collapse">收起至前 ' + PAGE_SIZE + ' ' + unit + '</button>';
+      }
+      el.innerHTML = html;
+      el.onclick = (e) => {
+        const b = e.target.closest('button[data-exp]');
+        if (!b) return;
+        const act = b.dataset.exp;
+        if (act === 'more') onMore();
+        else if (act === 'all') onAll();
+        else if (act === 'collapse') onCollapse();
+      };
+    }
+
+    function filterStaticOffers(all) {
+      const qLow = state.q.trim().toLowerCase();
+      let list = all.filter((o) => {
+        if (state.inStock && !o.inStock) return false;
+        if (!state.includeNoise && !o.isCleanComparable) return false;
+        if (state.category !== 'all') {
+          if (state.category === 'chatgpt') {
+            if (!(o.category === 'chatgpt' || o.category === 'codex' || String(o.vendor || '').toLowerCase() === 'openai')) return false;
+          } else if (state.category === 'cn_model') {
+            const hay = (String(o.vendor || '') + ' ' + String(o.title || '') + ' ' + String(o.product || '')).toLowerCase();
+            if (!(o.category === 'cn_model' || /deepseek|glm|zhipu|智谱|kimi|moonshot|minimax|qwen|千问/.test(hay))) return false;
+          } else if (state.category === 'muse') {
+            const hay = (String(o.vendor || '') + ' ' + String(o.title || '') + ' ' + String(o.product || '')).toLowerCase();
+            if (!(o.category === 'muse' || /muse/.test(hay))) return false;
+          } else if (o.category !== state.category) {
+            return false;
+          }
+        }
+        if (state.vendor !== 'all' && String(o.vendor || '').toLowerCase() !== state.vendor.toLowerCase()) return false;
+        if (state.tierKey !== 'all' && o.tierKey !== state.tierKey) return false;
+        if (state.delivery !== 'all') {
+          if (state.delivery === 'dedicated') {
+            if (!['dedicated_topup', 'dedicated_account', 'cdk_code'].includes(o.deliveryTier)) return false;
+          } else if (o.deliveryTier !== state.delivery) {
+            return false;
+          }
+        }
+        if (state.merchantId !== 'all' && o.merchantId !== state.merchantId) return false;
+        if (state.risk !== 'all' && o.riskTier !== state.risk) return false;
+        if (qLow) {
+          const hay = (String(o.title || '') + ' ' + String(o.merchantName || '') + ' ' + String(o.product || '') + ' ' + String(o.vendor || '')).toLowerCase();
+          if (!hay.includes(qLow)) return false;
+        }
+        return true;
+      });
+      if (state.sort === 'risk') {
+        list = list.slice().sort((a, b) => (Number(b.riskScore) || 0) - (Number(a.riskScore) || 0) || (Number(a.priceCny) || 99999) - (Number(b.priceCny) || 99999));
+      } else if (state.sort === 'price_desc') {
+        list = list.slice().sort((a, b) => (Number(b.priceCny) || 0) - (Number(a.priceCny) || 0));
+      } else {
+        list = list.slice().sort((a, b) => (Number(a.priceCny) || 99999) - (Number(b.priceCny) || 99999));
+      }
+      return list;
+    }
+
+    function renderOfferRows() {
+      const tbody = $('offers-tbody');
+      if (!currentOffers.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-state">暂无符合条件的报价</td></tr>';
+        renderExpandBar($('offers-expand-bar'), 0, 0, '条');
+        return;
+      }
+      const slice = currentOffers.slice(0, offerLimit);
+      tbody.innerHTML = slice.map((o) => {
+        const refText = o.officialRefCny
+          ? '官价 ¥' + esc(o.officialRefCny) + (o.priceDeviationPct !== null && o.priceDeviationPct !== undefined ? ' · ' + (o.priceDeviationPct > 0 ? '+' : '') + esc(o.priceDeviationPct) + '%' : '')
+          : (o.billingCycle || '');
+        const formCls = o.deliveryTier === 'shared_pool' ? 'tag-warn' : 'tag-muted';
+        return '<tr>' +
+          '<td><div class="row-title">' + esc(o.title) + '</div><div class="sub-text">' + esc(o.vendor) + ' · ' + esc(o.product) + (o.inStock ? '' : ' · 缺货') + '</div></td>' +
+          '<td><div style="font-weight:500;">' + esc(o.merchantName) + '</div><div style="margin-top:4px;"><span class="tag ' + formCls + '">' + esc(o.deliveryLabel || '独享') + '</span></div></td>' +
+          '<td class="num-right"><div class="price-val">¥' + esc(o.priceCny) + '</div>' + (refText ? '<div class="sub-text mono">' + esc(refText) + '</div>' : '') + '</td>' +
+          '<td>' + scoreTag(o.riskScore, o.riskTier) + (o.warranty ? '<div class="sub-text">' + esc(o.warranty.slice(0, 22)) + '</div>' : '') + '</td>' +
+          '<td class="num-right">' + (o.url ? '<a class="row-link" href="' + esc(o.url) + '" target="_blank" rel="noopener noreferrer">去看看</a>' : '—') + '</td>' +
+        '</tr>';
+      }).join('');
+      renderExpandBar(
+        $('offers-expand-bar'),
+        slice.length,
+        currentOffers.length,
+        '条',
+        () => { offerLimit += PAGE_SIZE; renderOfferRows(); },
+        () => { offerLimit = currentOffers.length; renderOfferRows(); },
+        () => { offerLimit = PAGE_SIZE; renderOfferRows(); $('offers').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      );
+    }
+
+    async function loadOffers() {
+      offerLimit = PAGE_SIZE;
+      const tbody = $('offers-tbody');
+      try {
+        if (!window.__MOTAN_STATIC__) {
+          const params = new URLSearchParams();
+          if (state.category !== 'all') params.set('category', state.category);
+          if (state.vendor !== 'all') params.set('vendor', state.vendor);
+          if (state.tierKey !== 'all') params.set('tier_key', state.tierKey);
+          if (state.delivery !== 'all') params.set('delivery_tier', state.delivery);
+          if (state.merchantId !== 'all') params.set('merchant_id', state.merchantId);
+          if (state.risk !== 'all') params.set('risk_tier', state.risk);
+          if (state.q.trim()) params.set('q', state.q.trim());
+          params.set('sort', state.sort);
+          params.set('in_stock', state.inStock ? '1' : '0');
+          params.set('include_noise', state.includeNoise ? '1' : '0');
+          const res = await fetch('/api/offers?' + params.toString());
+          if (res.ok) {
+            const data = await res.json();
+            currentOffers = data.offers || [];
+            $('offer-result-count').textContent = data.count || currentOffers.length;
+            renderOfferRows();
+            return;
+          }
+        }
+        if (!staticOffersCache) {
+          const sr = await fetch('./data/offers.json');
+          const sj = await sr.json();
+          staticOffersCache = sj.offers || [];
+        }
+        currentOffers = filterStaticOffers(staticOffersCache);
+        $('offer-result-count').textContent = currentOffers.length;
+        renderOfferRows();
+      } catch (e) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-state">加载失败：' + esc(e.message) + '</td></tr>';
+      }
+    }
+
+    let allCardShops = [];
+    let shopPlatFilter = 'all';
+    let shopLimit = PAGE_SIZE;
+
+    function platLabel(eng) {
+      if (eng === 'catfk-shop') return '云猫寄售';
+      if (eng === 'ldxp-shop') return '链动小铺';
+      if (eng === 'shop-16688') return '16688';
+      if (eng === 'acg-faka') return '异次元发卡';
+      if (String(eng || '').startsWith('dujiaoka')) return '独角数卡';
+      return '独立站';
+    }
+
+    function updatePlatPillCounts() {
+      const counts = {
+        all: allCardShops.length,
+        'catfk-shop': allCardShops.filter((m) => m.engine === 'catfk-shop').length,
+        'shop-16688': allCardShops.filter((m) => m.engine === 'shop-16688').length,
+        'ldxp-shop': allCardShops.filter((m) => m.engine === 'ldxp-shop').length,
+        'acg-faka': allCardShops.filter((m) => m.engine === 'acg-faka').length,
+        indie: allCardShops.filter((m) => !['catfk-shop', 'ldxp-shop', 'shop-16688', 'acg-faka'].includes(m.engine)).length,
+      };
+      const labels = { all: '全部号商', 'catfk-shop': '云猫寄售', 'shop-16688': '16688', 'ldxp-shop': '链动小铺', 'acg-faka': '异次元发卡', indie: '独立站 / 独角数卡' };
+      document.querySelectorAll('#shop-plat-pills .pill').forEach((b) => {
+        const k = b.dataset.splat;
+        if (labels[k]) b.textContent = labels[k] + ' (' + (counts[k] || 0) + ')';
+      });
+    }
+
+    function renderShopCards() {
+      const list = allCardShops.filter((m) => {
+        if (shopPlatFilter === 'all') return true;
+        if (shopPlatFilter === 'indie') return !['catfk-shop', 'ldxp-shop', 'shop-16688', 'acg-faka'].includes(m.engine);
+        return m.engine === shopPlatFilter;
+      });
+      if (!list.length) {
+        $('cardshop-merchants-grid').innerHTML = '<div class="empty-state" style="grid-column:1/-1;">暂无该平台号商</div>';
+        renderExpandBar($('shops-expand-bar'), 0, 0, '家');
+        return;
+      }
+      const slice = list.slice(0, shopLimit);
+      $('cardshop-merchants-grid').innerHTML = slice.map((m) =>
+        '<article class="site-card">' +
+          '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">' +
+            '<div><div class="row-title" style="font-size:15px;">' + esc(m.name) + '</div><div class="sub-text">' + esc(platLabel(m.engine)) + ' · ' + esc(m.activeItemCount) + ' 条在售 · 7日 ' + esc(m.uptime7d ?? 100) + '%</div></div>' +
+            scoreTag(m.stabilityScore, m.stabilityTier) +
+          '</div>' +
+          probeStrip(m.probePoints) +
+          '<div class="sub-text">' + esc((m.paymentMethods || []).join(' / ') || '在线支付') + (m.avgLatencyMs ? ' · ' + esc(m.avgLatencyMs) + 'ms' : '') + '</div>' +
+          '<div style="display:flex; gap:8px; margin-top:auto; padding-top:6px;">' +
+            '<button type="button" class="btn btn-sm btn-primary pick-shop" data-mid="' + esc(m.id) + '">看报价</button>' +
+            (m.homepage ? '<a class="btn btn-sm" href="' + esc(m.homepage) + '" target="_blank" rel="noopener noreferrer">官网</a>' : '') +
+          '</div>' +
+        '</article>'
+      ).join('');
+      renderExpandBar(
+        $('shops-expand-bar'),
+        slice.length,
+        list.length,
+        '家',
+        () => { shopLimit += PAGE_SIZE; renderShopCards(); },
+        () => { shopLimit = list.length; renderShopCards(); },
+        () => { shopLimit = PAGE_SIZE; renderShopCards(); }
+      );
+    }
+
+    async function loadMerchants() {
+      try {
+        let merchants = null;
+        if (!window.__MOTAN_STATIC__) {
+          const res = await fetch('/api/merchants?kind=cardshop&sort=stability');
+          if (res.ok) {
+            const data = await res.json();
+            merchants = data.merchants || [];
+          }
+        }
+        if (!merchants) {
+          if (!staticMerchantsCache) {
+            const sr = await fetch('./data/merchants.json');
+            staticMerchantsCache = await sr.json();
+          }
+          merchants = staticMerchantsCache.cardshops || [];
+        }
+        allCardShops = merchants;
+        $('merchant-count-badge').textContent = allCardShops.length;
+        updatePlatPillCounts();
+        const sel = $('f-merchant');
+        sel.innerHTML = '<option value="all">全部号商 (' + allCardShops.length + ')</option>' +
+          allCardShops.map((m) => '<option value="' + esc(m.id) + '">' + esc(m.name) + ' (' + esc(m.activeItemCount) + ')</option>').join('');
+        if (state.merchantId !== 'all') sel.value = state.merchantId;
+        renderShopCards();
+      } catch {}
+    }
+
+    $('shop-plat-pills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      shopPlatFilter = btn.dataset.splat;
+      shopLimit = PAGE_SIZE;
+      document.querySelectorAll('#shop-plat-pills .pill').forEach((b) => b.classList.toggle('active', b === btn));
+      renderShopCards();
+    });
+
+    function switchView(v) {
+      state.view = v;
+      document.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === v));
+      $('offers-table-view').classList.toggle('hidden', v !== 'table');
+      $('offers-controls').classList.toggle('hidden', v !== 'table');
+      $('offers-merchants-view').classList.toggle('hidden', v !== 'merchants');
+    }
+
+    document.querySelectorAll('.seg-btn').forEach((b) => b.addEventListener('click', () => switchView(b.dataset.view)));
+
+    $('carousel-track').addEventListener('click', (e) => {
+      const card = e.target.closest('.deal-card');
+      if (!card) return;
+      state.tierKey = state.tierKey === card.dataset.tierKey ? 'all' : card.dataset.tierKey;
+      state.category = 'all';
+      state.vendor = 'all';
+      switchView('table');
+      syncVisualState();
+      loadOffers();
+      $('offers').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    $('clear-tier-btn').addEventListener('click', () => { state.tierKey = 'all'; syncVisualState(); loadOffers(); });
+
+    $('cat-pills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      state.category = btn.dataset.cat;
+      state.vendor = 'all';
+      state.tierKey = 'all';
+      syncVisualState();
+      loadOffers();
+    });
+
+    $('cardshop-merchants-grid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pick-shop');
+      if (!btn) return;
+      state.merchantId = btn.dataset.mid;
+      state.tierKey = 'all';
+      state.category = 'all';
+      $('f-merchant').value = state.merchantId;
+      switchView('table');
+      syncVisualState();
+      loadOffers();
+    });
+
+    $('f-tier').addEventListener('change', (e) => { state.tierKey = e.target.value; syncVisualState(); loadOffers(); });
+    $('f-delivery').addEventListener('change', (e) => { state.delivery = e.target.value; loadOffers(); });
+    $('f-merchant').addEventListener('change', (e) => { state.merchantId = e.target.value; loadOffers(); });
+    $('f-risk').addEventListener('change', (e) => { state.risk = e.target.value; loadOffers(); });
+    $('f-sort').addEventListener('change', (e) => { state.sort = e.target.value; loadOffers(); });
+    $('f-instock').addEventListener('change', (e) => { state.inStock = e.target.checked; loadOffers(); });
+    $('f-clean-only').addEventListener('change', (e) => { state.includeNoise = !e.target.checked; loadOffers(); });
+
+    let qTimer = null;
+    $('f-q').addEventListener('input', (e) => {
+      state.q = e.target.value;
+      clearTimeout(qTimer);
+      qTimer = setTimeout(loadOffers, 180);
+    });
+
+    $('reset-offers-btn').addEventListener('click', () => {
+      Object.assign(state, { category: 'all', vendor: 'all', tierKey: 'all', delivery: 'all', merchantId: 'all', risk: 'all', sort: 'price', q: '', inStock: true, includeNoise: true });
+      $('f-tier').value = 'all'; $('f-delivery').value = 'all'; $('f-merchant').value = 'all'; $('f-risk').value = 'all'; $('f-sort').value = 'price'; $('f-q').value = '';
+      $('f-instock').checked = true; $('f-clean-only').checked = false;
+      syncVisualState();
+      loadOffers();
+    });
+
+    syncVisualState();
+    loadMerchants();
+    loadOffers();
+  })();
+  </script>
 </body>
 </html>

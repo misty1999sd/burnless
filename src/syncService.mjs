@@ -8,6 +8,8 @@ import {
   collectArtificialAnalysisMit,
   collectWelfareMitDirectory,
 } from './collectors/externalBenchAndWelfareCollector.mjs'
+import { collectOfficialGuides } from './collectors/officialGuideCollector.mjs'
+import { collectDailyCuratedContent } from './collectors/dailyCuratedCollector.mjs'
 import {
   cleanAndClassifyOffer,
   canonicalizeModelMeta,
@@ -55,9 +57,14 @@ export async function runFullSyncToDb({
   if (aaMit.ok) {
     setMeta(db, 'aaBenchSnapshot', {
       snapshotDate: aaMit.snapshotDate,
-      imageTop: aaMit.imageTop,
-      videoTop: aaMit.videoTop,
-      llmTop: aaMit.llmMetrics.slice(0, 20),
+      totalCatalogModels: aaMit.totalCatalogModels || aaMit.llmMetrics.length,
+      sweBench: aaMit.sweBench || { verified: [], multilingual: [], multimodal: [] },
+      imageTop: aaMit.imageTop || [],
+      imageEditTop: aaMit.imageEditTop || [],
+      videoTop: aaMit.videoTop || [],
+      imageToVideoTop: aaMit.imageToVideoTop || [],
+      ttsTop: aaMit.ttsTop || [],
+      llmTop: aaMit.llmMetrics.slice(0, 160),
     })
   }
   if (welfareMit.ok && welfareMit.items.length > 0) {
@@ -209,16 +216,17 @@ export async function runFullSyncToDb({
     }
 
     const activeCount = db.prepare('SELECT COUNT(*) AS c FROM relay_models WHERE provider_id = ?').get(src.id)?.c || 0
+    const isTransparent = src.type !== 'relay-probe'
     const stats = getMerchant7dStats(db, src.id)
     const stab = computeMerchantStability({
       kind: 'relay',
       uptime7d: stats.uptime7d,
       avgLatencyMs: stats.avgLatencyMs,
       lastStatus: log.status,
-      pricingTransparent: true,
+      pricingTransparent: isTransparent,
       activeItemCount: activeCount,
       paymentMethods: src.paymentMethods,
-      warrantyPolicy: src.regionNote || '公开价目按量计费',
+      warrantyPolicy: src.regionNote || (isTransparent ? '公开价目按量计费' : '需登录后查看价目'),
     })
 
     upsertMerchant(db, {
@@ -227,12 +235,12 @@ export async function runFullSyncToDb({
       name: src.name,
       homepage: src.homepage,
       engine: src.type,
-      endpointUrl: src.pricingUrl,
+      endpointUrl: src.pricingUrl || src.statusUrl || src.homepage,
       statusUrl: src.statusUrl || src.healthUrl || '',
       paymentMethods: src.paymentMethods || [],
-      warrantyPolicy: '按量计费 · 公开接口价目',
+      warrantyPolicy: isTransparent ? '按量计费 · 公开接口价目' : '在线探测正常 · 需登录查看具体分组价目',
       regionNote: src.regionNote || '',
-      pricingTransparent: true,
+      pricingTransparent: isTransparent,
       stabilityScore: stab.score,
       stabilityTier: stab.tier,
       stabilityReasons: stab.reasons,
@@ -310,7 +318,7 @@ export async function runFullSyncToDb({
       stabilityReasons: stab.reasons,
       uptime7d: stats.uptime7d,
       avgLatencyMs: stats.avgLatencyMs,
-      activeItemCount: cleanedRaw.filter((o) => o.inStock && o.isCleanComparable).length,
+      activeItemCount: cleanedRaw.filter((o) => o.inStock).length,
       lastStatus: log.status,
       lastError: log.error || '',
       lastProbedAt: syncedAt,
@@ -378,9 +386,19 @@ export async function runFullSyncToDb({
   appendPriceHistoryPoints(db, historyPoints)
   upsertChangelogEvents(db, changelogEvents)
 
-  // Save officialRegionComparison + sync metadata
+  // 5. Auto-update official membership guides & daily curated AIHOT / YouTube / GitHub / Agent / X content
+  const prevDailyCurated = safeParseJson(
+    db.prepare("SELECT value FROM meta_kv WHERE key = 'dailyCurated'").get()?.value,
+    null
+  )
+  const [guidesOut, dailyCurated] = await Promise.all([
+    collectOfficialGuides(db, Number(config.usdToCny) || 7.25, fetchImpl),
+    collectDailyCuratedContent(fetchImpl, prevDailyCurated),
+  ])
+  setMeta(db, 'officialGuides', guidesOut)
+  setMeta(db, 'dailyCurated', dailyCurated)
   setMeta(db, 'officialRegionComparison', config.officialRegionComparison || [])
-  setMeta(db, 'usdToCny', Number(config.usdToCny) || 7.25)
+  setMeta(db, 'usdToCny', guidesOut.usdToCny || Number(config.usdToCny) || 7.25)
   setMeta(db, 'lastSyncedAt', syncedAt)
 
   return buildOverviewPayload(db, benchJsonPath)
@@ -499,9 +517,10 @@ export function buildOverviewPayload(db, benchJsonPath = '') {
       welfareOnlineCount: welfareSites.filter((w) => w.apiOnline).length,
     },
     sotaMatrix: sotaBundle.sotaMatrix,
-    scenarioGuides: sotaBundle.scenarioGuides,
     officialQuickLinks: sotaBundle.officialQuickLinks,
-    aaSnapshotDate: sotaBundle.aaSnapshotDate,
+    aaBenchSnapshot: safeParseJson(db.prepare("SELECT value FROM meta_kv WHERE key = 'aaBenchSnapshot'").get()?.value, null),
+    officialGuides: safeParseJson(db.prepare("SELECT value FROM meta_kv WHERE key = 'officialGuides'").get()?.value, null),
+    dailyCurated: safeParseJson(db.prepare("SELECT value FROM meta_kv WHERE key = 'dailyCurated'").get()?.value, null),
     spotlights: buildCleanSpotlights(db),
     officialRegionComparison: safeParseJson(
       db.prepare("SELECT value FROM meta_kv WHERE key = 'officialRegionComparison'").get()?.value,

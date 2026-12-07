@@ -13,13 +13,14 @@ export const DELIVERY_TIERS = {
   dedicated_topup: { label: '独享代充', short: '代充', baseScore: 22 },
   dedicated_account: { label: '独享成品', short: '成品', baseScore: 16 },
   cdk_code: { label: '卡密 CDK', short: 'CDK', baseScore: 15 },
-  shared_pool: { label: '合租拼车', short: '拼车', baseScore: 10 },
+  shared_pool: { label: '家庭组 / 拼车', short: '家庭组', baseScore: 10 },
   trial_short: { label: '短期体验', short: '体验', baseScore: 4 },
-  aux_tool: { label: '辅助 / 接码', short: '辅助', baseScore: 12 },
+  aux_tool: { label: '接码 / 过 KYC', short: '接码/KYC', baseScore: 12 },
 }
 
 export const OFFICIAL_TIER_REFS_CNY = {
   'chatgpt-plus': { label: 'ChatGPT Plus', refCny: 145, minSaneDedicated: 65, minSaneShared: 15, category: 'chatgpt', vendor: 'OpenAI' },
+  'chatgpt-go': { label: 'ChatGPT Go ($8)', refCny: 58, minSaneDedicated: 20, minSaneShared: 8, category: 'chatgpt', vendor: 'OpenAI' },
   'chatgpt-pro-5x': { label: 'ChatGPT Pro 5x ($100)', refCny: 725, minSaneDedicated: 280, minSaneShared: 80, category: 'chatgpt', vendor: 'OpenAI' },
   'chatgpt-pro-20x': { label: 'ChatGPT Pro 20x ($200)', refCny: 1450, minSaneDedicated: 550, minSaneShared: 150, category: 'chatgpt', vendor: 'OpenAI' },
   'chatgpt-team': { label: 'ChatGPT Team / Business', refCny: 180, minSaneDedicated: 35, minSaneShared: 15, category: 'chatgpt', vendor: 'OpenAI' },
@@ -30,15 +31,20 @@ export const OFFICIAL_TIER_REFS_CNY = {
   'gemini-ultra': { label: 'Gemini Ultra ($100–$250)', refCny: 1812, minSaneDedicated: 180, minSaneShared: 45, category: 'gemini', vendor: 'Google' },
   'cursor-pro': { label: 'Cursor Pro', refCny: 145, minSaneDedicated: 65, minSaneShared: 25, category: 'cursor', vendor: 'Cursor' },
   'supergrok': { label: 'SuperGrok', refCny: 217.5, minSaneDedicated: 70, minSaneShared: 25, category: 'grok', vendor: 'xAI' },
+  'muse-plan': { label: 'Muse 会员', refCny: 145, minSaneDedicated: 15, minSaneShared: 8, category: 'muse', vendor: 'Muse' },
+  'domestic-glm': { label: '智谱 GLM Coding Plan', refCny: 20, minSaneDedicated: 10, minSaneShared: 5, category: 'domestic', vendor: '智谱 GLM' },
+  'domestic-kimi': { label: 'Kimi 会员', refCny: 49, minSaneDedicated: 15, minSaneShared: 5, category: 'domestic', vendor: 'Kimi' },
+  'domestic-minimax': { label: 'MiniMax 会员', refCny: 29, minSaneDedicated: 10, minSaneShared: 5, category: 'domestic', vendor: 'MiniMax' },
+  'domestic-deepseek': { label: 'DeepSeek 官网 / API', refCny: 20, minSaneDedicated: 5, minSaneShared: 5, category: 'domestic', vendor: 'DeepSeek' },
   'midjourney': { label: 'Midjourney', refCny: 72.5, minSaneDedicated: 45, minSaneShared: 12, category: 'creative', vendor: 'Midjourney' },
 }
 
 const NOISE_AUX_RE =
-  /接码|短信验证|sms|验证码|空白号|白号|普号|普通号|普通成品|纯手工注册|谷歌邮箱|gmail|outlook|hotmail|proton|apple\s*id|苹果\s*id|google\s*voice|\bgv号\b|保号|解封|教程|代注册|学生认证工具|代过认证/i
+  /接码|接马|短信验证|sms|验证码|kyc|过审|空白号|白号|普号|普通号|普通成品|纯手工注册|谷歌邮箱|gmail|outlook|hotmail|proton|apple\s*id|苹果\s*id|google\s*voice|\bgv号\b|保号|解封|教程|代注册|学生认证工具|代过认证|学生资格|解决.*资格|成功率/i
 
 const TRIAL_SHORT_RE = /日抛|单日|1天|一天|3天|三天|7天|七天|周卡|试用|体验|首登|临时|次卡|体验卡/i
 
-const SHARED_RE = /合租|拼车|共享|家庭组|车位|母号|拼单|多人|镜像/i
+const SHARED_RE = /合租|拼车|共享|家庭组|车位|母号|拼单|多人|镜像|三合一|多合一|(?:^|[\s【(\[])[2-9]\s*人(?:\s*(?:google|gpt|claude|gemini|ultra|pro|plus|共享|拼|合租|组|车))?/i
 
 const DEDICATED_TOPUP_RE = /代充|直充|原号|续费|升级|代付|代开|代订阅|官充/i
 
@@ -49,7 +55,11 @@ const CDK_RE = /\bcdk\b|激活码|卡密|兑换码|自助充值|礼品卡/i
  * and determines whether it belongs in the primary comparable price pool.
  */
 export function cleanAndClassifyOffer(raw) {
-  const title = String(raw.title || raw.product || '').trim()
+  const rawTitle = String(raw.title || '').trim()
+  const rawProduct = String(raw.product || '').trim()
+  const title = raw.sourceType === 'official' && rawProduct && !rawTitle.toLowerCase().includes(rawProduct.toLowerCase())
+    ? `${rawProduct}（${rawTitle || '官方基准'}）`
+    : rawTitle || rawProduct
   const desc = String(raw.notes || '').trim()
   const combined = `${title} ${desc}`
   const priceCny = Number.isFinite(Number(raw.priceCny)) ? Math.round(Number(raw.priceCny) * 100) / 100 : null
@@ -87,12 +97,54 @@ export function cleanAndClassifyOffer(raw) {
   let vendor = raw.vendor || 'Other'
 
   if (deliveryTier === 'aux_tool') {
-    tierKey = 'aux-tool'
-    category = /codex/i.test(title) ? 'aux' : category === 'other' ? 'aux' : category
+    if (/claude/i.test(title)) {
+      category = 'claude'
+      vendor = 'Anthropic'
+      tierKey = /kyc|认证|过审/i.test(title) ? 'claude-kyc' : 'aux-tool'
+    } else if (/codex|chatgpt|openai|\bgpt\b|\bg\s*free/i.test(title)) {
+      category = 'chatgpt'
+      vendor = 'OpenAI'
+      tierKey = /codex/i.test(title) ? 'openai-codex' : 'aux-tool'
+    } else if (/gemini|google/i.test(title)) {
+      category = 'gemini'
+      vendor = 'Google'
+      tierKey = 'aux-tool'
+    } else {
+      tierKey = 'aux-tool'
+      category = category === 'other' || category === 'codex' ? 'aux' : category
+    }
+  } else if (/deepseek/i.test(title)) {
+    category = 'domestic'
+    vendor = 'DeepSeek'
+    tierKey = 'domestic-deepseek'
+    product = 'DeepSeek'
+  } else if (/\bglm\b|智谱|bigmodel/i.test(title)) {
+    category = 'domestic'
+    vendor = '智谱 GLM'
+    tierKey = 'domestic-glm'
+    product = '智谱 GLM Coding Plan'
+  } else if (/\bkimi\b|月之暗面|moonshot/i.test(title)) {
+    category = 'domestic'
+    vendor = 'Kimi'
+    tierKey = 'domestic-kimi'
+    product = 'Kimi 会员'
+  } else if (/minimax|海螺|hailuo/i.test(title)) {
+    category = 'domestic'
+    vendor = 'MiniMax'
+    tierKey = 'domestic-minimax'
+    product = 'MiniMax 会员'
+  } else if (/\bmuse\b/i.test(title)) {
+    category = 'muse'
+    vendor = 'Muse'
+    tierKey = 'muse-plan'
+    product = /助力|邀请/i.test(title) ? 'Muse 助力 / 邀请' : 'Muse 会员'
   } else if (/claude/i.test(title)) {
     category = 'claude'
     vendor = 'Anthropic'
-    if (/20x|ultra|\b200\b/i.test(title)) {
+    if (/kyc|过审|认证/i.test(title)) {
+      tierKey = 'claude-kyc'
+      product = 'Claude KYC 认证'
+    } else if (/20x|ultra|\b200\b/i.test(title)) {
       tierKey = 'claude-max-20x'
       product = 'Claude Max 20x ($200)'
     } else if (/max|5x|\b100\b/i.test(title)) {
@@ -119,43 +171,56 @@ export function cleanAndClassifyOffer(raw) {
   } else if (/cursor/i.test(title)) {
     category = 'cursor'
     vendor = 'Cursor'
-    if (/pro|会员|订阅|套餐|ultra/i.test(title)) {
+    if (/ultra|200/i.test(title)) {
+      tierKey = 'cursor-ultra'
+      product = 'Cursor Ultra ($200)'
+    } else if (/pro\+|pro\s*plus/i.test(title)) {
       tierKey = 'cursor-pro'
-      product = /ultra|200/i.test(title) ? 'Cursor Ultra ($200)' : /pro\+/i.test(title) ? 'Cursor Pro+' : 'Cursor Pro'
+      product = 'Cursor Pro+'
+    } else if (/pro|会员|订阅|套餐/i.test(title)) {
+      tierKey = 'cursor-pro'
+      product = 'Cursor Pro'
     } else {
       tierKey = 'cursor-other'
     }
   } else if (/grok|supergrok/i.test(title)) {
     category = 'grok'
     vendor = 'xAI'
-    tierKey = 'supergrok'
+    tierKey = /heavy|ultra/i.test(title) ? 'supergrok-heavy' : 'supergrok'
     product = /heavy|ultra/i.test(title) ? 'SuperGrok Heavy' : 'SuperGrok'
-  } else if (/chatgpt|openai|\bgpt\b/i.test(title) || (category === 'chatgpt' && /plus|pro|team/i.test(title))) {
+  } else if (
+    /chatgpt|openai|codex|\bgpt\b|\bg\s*(?:plus|pro|go)\b|plus\s*(?:会员|成品|独享|代充|月卡|订阅|官充)|team\s*(?:5x|10x)/i.test(title) ||
+    ((category === 'chatgpt' || category === 'codex') && /plus|pro|team|codex/i.test(title))
+  ) {
     category = 'chatgpt'
     vendor = 'OpenAI'
-    if (/pro.*(20x|200)|pro20x|pro\s*200/i.test(title)) {
+    const cleanTier = title.replace(/(?:不支持|不含|非|勿拍|不是)[^)）\]】]*/g, '')
+    if (/pro\s*[-·]?\s*(?:20x|200)|pro20x|\b20x\b|\b200\s*刀/i.test(cleanTier) && !/pro\s*[-·]?\s*(?:5x|10x|100)\b/i.test(cleanTier)) {
       tierKey = 'chatgpt-pro-20x'
       product = 'ChatGPT Pro 20x ($200)'
-    } else if (/pro.*(5x|10x|100)|pro5x|pro\s*100/i.test(title)) {
+    } else if (/pro\s*[-·]?\s*(?:5x|10x|100)|pro5x|pro10x|pro100/i.test(cleanTier)) {
       tierKey = 'chatgpt-pro-5x'
       product = 'ChatGPT Pro 5x ($100)'
-    } else if (/team|business|企业/i.test(title)) {
+    } else if (/team|business|企业/i.test(cleanTier)) {
       tierKey = 'chatgpt-team'
       product = 'ChatGPT Team'
-    } else if (/plus/i.test(title)) {
+    } else if (/plus/i.test(cleanTier)) {
       tierKey = 'chatgpt-plus'
       product = 'ChatGPT Plus'
-    } else if (/go\b/i.test(title)) {
+    } else if (/\bgo\b/i.test(cleanTier)) {
       tierKey = 'chatgpt-go'
       product = 'ChatGPT Go'
+    } else if (/codex/i.test(cleanTier)) {
+      tierKey = 'openai-codex'
+      product = 'OpenAI Codex'
     } else {
       tierKey = 'chatgpt-other'
     }
-  } else if (/midjourney/i.test(title)) {
+  } else if (/midjourney|suno|sora|runway|veo|kling|可灵|即梦/i.test(title)) {
     category = 'creative'
-    vendor = 'Midjourney'
+    vendor = /midjourney|\bmj\b/i.test(title) ? 'Midjourney' : /suno/i.test(title) ? 'Suno' : 'Creative AI'
     tierKey = 'midjourney'
-    product = 'Midjourney'
+    product = /midjourney|\bmj\b/i.test(title) ? 'Midjourney' : raw.product || title.slice(0, 28)
   }
 
   // 3. Sanity-check price against official reference to isolate dirty / misclassified listings!

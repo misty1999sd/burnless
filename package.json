@@ -4,9 +4,9 @@
   "description": "Real-time AI subscription account, card-shop, Telegram/X deal & API relay price comparison radar with pluggable collectors and objective cost calculator.",
   "type": "module",
   "scripts": {
-    "sync": "node ./bin/sync-prices.mjs",
+    "sync": "node --use-env-proxy ./bin/sync-prices.mjs",
     "build:web": "node ./bin/build-web.mjs",
-    "serve": "node ./bin/serve.mjs",
+    "serve": "node --use-env-proxy ./bin/serve.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "keywords": [

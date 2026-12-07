@@ -1,0 +1,3038 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>每日精选 · 模探 MoTan</title>
+  <meta name="description" content="每日自动更新的海外 AI 会员开通教程、YouTube 精选视频、Agent 技巧、GitHub 热门仓库与社区实战案例。" />
+  <script>window.__MOTAN_STATIC__=true;(function(){try{var t=localStorage.getItem('motan_theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+  <style>
+/* Default Dark Mode (Obsidian & Warm Ivory Editorial) */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0C0D10;
+  --surface: #14161C;
+  --surface-tint: #1B1E27;
+  --surface-tint-hover: #242834;
+  --surface-warm: #19181C;
+  --surface-table-head: rgba(255, 255, 255, 0.025);
+  --surface-row-hover: rgba(255, 255, 255, 0.032);
+  --topbar-bg: rgba(12, 13, 16, 0.84);
+  --guide-body-bg: #101218;
+  --ink: #F2F1EC;
+  --ink-2: #B6BAC4;
+  --muted: #7C8291;
+  --btn-primary-bg: #F2F1EC;
+  --btn-primary-ink: #0C0D10;
+  --nav-hover-bg: rgba(242, 241, 236, 0.07);
+  --dot-track: rgba(242, 241, 236, 0.18);
+  --line: rgba(242, 241, 236, 0.085);
+  --line-strong: rgba(242, 241, 236, 0.17);
+  --accent: #EA7A52;
+  --accent-soft: rgba(234, 122, 82, 0.15);
+  --accent-glow: rgba(234, 122, 82, 0.13);
+  --ok: #34D399;
+  --ok-soft: rgba(52, 211, 153, 0.13);
+  --warn: #FBBF24;
+  --warn-soft: rgba(251, 191, 36, 0.13);
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 40px -24px rgba(0, 0, 0, 0.65);
+  --shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 24px 52px -22px rgba(0, 0, 0, 0.82);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Optional Warm Ivory Light Mode */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F6F4EF;
+  --surface: #FFFFFF;
+  --surface-tint: #F1EEE7;
+  --surface-tint-hover: #E7E2D8;
+  --surface-warm: #FAF6F0;
+  --surface-table-head: rgba(246, 244, 239, 0.55);
+  --surface-row-hover: rgba(246, 244, 239, 0.65);
+  --topbar-bg: rgba(246, 244, 239, 0.86);
+  --guide-body-bg: #FCFAF6;
+  --ink: #141413;
+  --ink-2: #524E49;
+  --muted: #8C867D;
+  --btn-primary-bg: #141413;
+  --btn-primary-ink: #FAF8F5;
+  --nav-hover-bg: rgba(20, 20, 19, 0.05);
+  --dot-track: rgba(20, 20, 19, 0.14);
+  --line: rgba(20, 20, 19, 0.08);
+  --line-strong: rgba(20, 20, 19, 0.16);
+  --accent: #C85532;
+  --accent-soft: rgba(200, 85, 50, 0.09);
+  --accent-glow: rgba(200, 85, 50, 0.08);
+  --ok: #1B6B52;
+  --ok-soft: rgba(27, 107, 82, 0.09);
+  --warn: #A16207;
+  --warn-soft: rgba(161, 98, 7, 0.09);
+  --danger: #B42318;
+  --danger-soft: rgba(180, 35, 24, 0.08);
+  --shadow-card: 0 1px 2px rgba(20, 20, 19, 0.03), 0 16px 36px -24px rgba(20, 20, 19, 0.14);
+  --shadow-hover: 0 4px 12px rgba(20, 20, 19, 0.05), 0 24px 48px -24px rgba(20, 20, 19, 0.18);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse 78% 460px at 50% -90px, var(--accent-glow), transparent 72%);
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; }
+select option, select optgroup { background-color: var(--surface); color: var(--ink); }
+
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Minimalist Airy Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--topbar-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.brand-mark {
+  width: 31px;
+  height: 31px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--accent) 0%, #D95E38 100%);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: 0 6px 16px -6px rgba(234, 122, 82, 0.55);
+}
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.brand-en {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  margin-left: 2px;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-link {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.nav-link:hover { color: var(--ink); background: var(--nav-hover-bg); }
+.nav-link.active { background: var(--btn-primary-bg); color: var(--btn-primary-ink); }
+
+.topbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.nav-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.theme-toggle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+  padding: 0;
+}
+.theme-toggle:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+.theme-toggle svg { width: 15px; height: 15px; display: block; }
+[data-theme="dark"] .icon-moon { display: none; }
+[data-theme="light"] .icon-sun { display: none; }
+
+/* Home Editorial Mission Banner */
+.home-banner {
+  padding: 36px 0 8px;
+}
+.banner-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 60% 120% at 92% 0%, var(--accent-soft), transparent 65%),
+    linear-gradient(145deg, var(--surface) 0%, var(--surface-warm) 100%);
+  padding: 38px 42px;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.9fr);
+  gap: 32px;
+  align-items: center;
+}
+@media (max-width: 860px) {
+  .banner-card { grid-template-columns: 1fr; padding: 28px 24px; gap: 22px; }
+}
+.banner-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 16px;
+}
+.banner-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.banner-lead {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  max-width: 580px;
+}
+.banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.banner-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.banner-metric {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.banner-metric-val {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.banner-metric-lbl {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 3px var(--ok-soft);
+  display: inline-block;
+}
+
+/* Spacious Editorial Page Header */
+.page-header {
+  padding: 52px 0 32px;
+}
+.page-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 28px;
+}
+.page-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.page-lead {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: var(--ink-2);
+  max-width: 580px;
+}
+
+/* Section Rhythm */
+.section {
+  padding: 36px 0 56px;
+  scroll-margin-top: 84px;
+}
+.section-tight { padding: 12px 0 48px; }
+.section-divider { border-top: 1px solid var(--line); }
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 24px;
+}
+.section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.section-meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Hero Carousel (Home Top Lowest Deals) */
+.carousel-stage {
+  position: relative;
+  padding: 28px 0 12px;
+}
+.carousel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.carousel-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+.carousel-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.icon-circle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  transition: all 0.2s var(--ease);
+}
+.icon-circle-btn:hover { background: var(--btn-primary-bg); color: var(--btn-primary-ink); border-color: var(--btn-primary-bg); }
+.carousel-viewport {
+  overflow: hidden;
+  margin: -10px 0 -18px;
+  padding: 10px 0 18px;
+}
+.carousel-track {
+  display: flex;
+  transition: transform 0.65s var(--ease);
+  will-change: transform;
+}
+.carousel-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  padding: 0 2px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.deal-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease);
+}
+.deal-card:hover, .deal-card.active {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(200, 85, 50, 0.35);
+}
+.deal-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.deal-save {
+  color: var(--ok);
+  background: var(--ok-soft);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.deal-title {
+  margin: 6px 0 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.deal-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.deal-price {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+.deal-official {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.deal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+.carousel-dot {
+  width: 22px;
+  height: 4px;
+  border-radius: 999px;
+  border: none;
+  background: var(--dot-track);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.25s var(--ease);
+}
+.carousel-dot.active { width: 42px; background: var(--ink); }
+
+/* Surfaces, Buttons, Pills & Controls */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s var(--ease);
+}
+.btn:hover { border-color: var(--ink); }
+.btn-primary {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+}
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.btn-soft {
+  background: var(--surface-tint);
+  border-color: transparent;
+  color: var(--ink);
+}
+.btn-soft:hover { background: var(--surface-tint-hover); }
+.btn-sm { height: 32px; padding: 0 12px; font-size: 12.5px; border-radius: 8px; }
+
+.segmented {
+  display: inline-flex;
+  background: var(--surface-tint);
+  padding: 4px;
+  border-radius: 12px;
+  gap: 2px;
+}
+.seg-btn {
+  padding: 7px 16px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+  white-space: nowrap;
+}
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+}
+
+.pill-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pill {
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s var(--ease);
+  white-space: nowrap;
+}
+.pill:hover { border-color: var(--line-strong); color: var(--ink); }
+.pill.active { background: var(--btn-primary-bg); border-color: var(--btn-primary-bg); color: var(--btn-primary-ink); }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.ctrl-select, .ctrl-input {
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.18s var(--ease);
+}
+.ctrl-select:focus, .ctrl-input:focus { border-color: var(--ink); }
+.ctrl-input { min-width: 220px; flex: 1 1 220px; max-width: 320px; }
+.ctrl-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--ink-2);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Clean Quiet Status Tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.tag-ok { background: var(--ok-soft); color: var(--ok); }
+.tag-warn { background: var(--warn-soft); color: var(--warn); }
+.tag-danger { background: var(--danger-soft); color: var(--danger); }
+.tag-accent { background: var(--accent-soft); color: var(--accent); }
+.tag-muted { background: var(--surface-tint); color: var(--ink-2); }
+.dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+.dot-ok { background: var(--ok); }
+.dot-warn { background: var(--warn); }
+.dot-danger { background: var(--danger); }
+
+/* Airy Editorial Tables */
+.table-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+  box-shadow: var(--shadow-card);
+}
+table.clean-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+table.clean-table th {
+  text-align: left;
+  padding: 15px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  background: var(--surface-table-head);
+}
+table.clean-table td {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+table.clean-table tbody tr:last-child td { border-bottom: none; }
+table.clean-table tbody tr { transition: background 0.15s ease; }
+table.clean-table tbody tr:hover { background: var(--surface-row-hover); }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.num-right { text-align: right; white-space: nowrap; }
+.price-val { font-family: var(--font-mono); font-size: 16px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.sub-text { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+.row-title { font-weight: 600; color: var(--ink); line-height: 1.45; }
+.row-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: all 0.16s var(--ease);
+  white-space: nowrap;
+}
+.row-link:hover { background: var(--btn-primary-bg); border-color: var(--btn-primary-bg); color: var(--btn-primary-ink); }
+
+/* Responsive Grids */
+.grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+
+@media (max-width: 1040px) {
+  .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .carousel-slide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 740px) {
+  .container, .topbar-inner { padding: 0 18px; }
+  .grid-6, .grid-4, .grid-3, .grid-2, .carousel-slide { grid-template-columns: 1fr; }
+  .nav-status { display: none; }
+}
+
+/* Merchant Directory Cards */
+.site-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+.site-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.probe-strip { display: flex; align-items: flex-end; gap: 3px; height: 14px; }
+.probe-pip { width: 4px; height: 12px; border-radius: 2px; background: var(--ok); opacity: 0.78; }
+.probe-pip.fail { height: 7px; background: var(--danger); opacity: 0.82; }
+
+/* Calculator Drawer */
+.calc-drawer {
+  background: var(--surface-warm);
+  border: 1px solid rgba(200, 85, 50, 0.18);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  margin-bottom: 22px;
+}
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+  align-items: end;
+}
+@media (max-width: 780px) { .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.calc-field label { display: block; font-size: 12px; color: var(--ink-2); margin-bottom: 6px; }
+.calc-field input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+}
+.calc-summary {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Official Quick Cards on /models */
+.off-mini {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.off-mini:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+
+/* Frontier Intelligence Visualizations (/models) */
+.viz-deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.92fr);
+  gap: 20px;
+  margin-bottom: 30px;
+  align-items: stretch;
+}
+@media (max-width: 980px) {
+  .viz-deck { grid-template-columns: 1fr; }
+}
+.viz-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px 20px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+}
+.viz-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(460px 200px at 95% 0%, var(--accent-soft), transparent 72%);
+  pointer-events: none;
+}
+.viz-card > * { position: relative; z-index: 1; }
+.viz-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+.viz-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.viz-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.viz-stage {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.viz-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.viz-node {
+  cursor: pointer;
+  transition: transform 0.16s var(--ease), opacity 0.16s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.viz-node:hover { transform: scale(1.38); }
+.viz-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 20;
+  min-width: 210px;
+  max-width: 270px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 11px 13px;
+  box-shadow: var(--shadow-hover);
+  font-size: 12px;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+.viz-tooltip.show { opacity: 1; transform: translateY(0); }
+.radar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.radar-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-tint);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.radar-chip:hover { border-color: var(--accent); }
+.radar-chip .swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.vendor-emblem {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  background: var(--surface-tint);
+}
+.vendor-emblem svg { width: 16px; height: 16px; display: block; }
+.board-tab-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.board-tab-pill svg { width: 13px; height: 13px; flex-shrink: 0; opacity: 0.85; }
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 7px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface-tint);
+}
+.rank-badge.r1 { background: rgba(234, 179, 8, 0.18); color: #FACC15; border: 1px solid rgba(234, 179, 8, 0.34); }
+.rank-badge.r2 { background: rgba(148, 163, 184, 0.18); color: #CBD5E1; border: 1px solid rgba(148, 163, 184, 0.34); }
+.rank-badge.r3 { background: rgba(234, 122, 82, 0.18); color: #EA7A52; border: 1px solid rgba(234, 122, 82, 0.34); }
+[data-theme="light"] .rank-badge.r1 { color: #A16207; }
+[data-theme="light"] .rank-badge.r2 { color: #475569; }
+[data-theme="light"] .rank-badge.r3 { color: #C85532; }
+
+/* Score Bar */
+.score-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.score-track {
+  width: 82px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-tint);
+  overflow: hidden;
+}
+.score-fill { height: 100%; border-radius: 999px; background: var(--ink); transition: width 0.35s var(--ease); }
+.score-fill.accent { background: linear-gradient(90deg, #D95F38, #F59E0B); }
+.score-fill.ok { background: linear-gradient(90deg, #10B981, #34D399); }
+.score-fill.blue { background: linear-gradient(90deg, #3B82F6, #06B6D4); }
+.score-fill.violet { background: linear-gradient(90deg, #8B5CF6, #EC4899); }
+
+/* Curated Magazine Cards (/learn) */
+.video-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.video-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.video-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #1C1B1A;
+  overflow: hidden;
+}
+.video-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s var(--ease);
+}
+.video-card:hover .video-thumb img { transform: scale(1.03); }
+.video-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.video-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* AIHOT Daily Digest & Hot Topics (/learn) */
+.aihot-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 20px;
+  margin-bottom: 28px;
+  align-items: stretch;
+}
+@media (max-width: 920px) {
+  .aihot-top-grid { grid-template-columns: 1fr; }
+}
+.aihot-daily-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.aihot-daily-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(480px 220px at 100% 0%, var(--accent-soft), transparent 72%);
+  pointer-events: none;
+}
+.aihot-daily-card > * { position: relative; z-index: 1; }
+.hot-rank-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+.hot-rank-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+.hot-rank-item {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.16s var(--ease);
+}
+.hot-rank-item:last-child { border-bottom: none; }
+.hot-rank-item:hover { background: var(--row-hover); }
+.hot-rank-num {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  min-width: 22px;
+  flex-shrink: 0;
+}
+.hot-rank-num.top3 { color: var(--accent); }
+.hot-rank-title {
+  flex: 1;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.hot-rank-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.guide-accordion {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+.guide-item + .guide-item { border-top: 1px solid var(--line); }
+.guide-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 22px 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: background 0.16s ease;
+}
+.guide-summary::-webkit-details-marker { display: none; }
+.guide-summary:hover { background: var(--surface-row-hover); }
+.guide-body {
+  padding: 0 26px 26px;
+  border-top: 1px solid var(--line);
+  background: var(--guide-body-bg);
+}
+.guide-steps {
+  margin: 16px 0 0;
+  padding-left: 20px;
+  color: var(--ink-2);
+  line-height: 1.8;
+}
+.guide-steps li + li { margin-top: 8px; }
+
+/* Form (/submit) */
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-field.full { grid-column: 1 / -1; }
+.form-field label { font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+.form-field input, .form-field select, .form-field textarea {
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  outline: none;
+}
+.form-field input, .form-field select { height: 42px; }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--ink); }
+.notice {
+  margin-top: 16px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  display: none;
+}
+.notice.ok { display: block; background: var(--ok-soft); color: var(--ok); }
+.notice.err { display: block; background: var(--danger-soft); color: var(--danger); }
+
+/* Expand / Pagination Footer Bar */
+.expand-bar {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.expand-meta {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Contact Pills */
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.contact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: all 0.16s var(--ease);
+}
+.contact-chip:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+.contact-chip svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+/* Minimal Footer */
+.site-footer {
+  margin-top: 72px;
+  border-top: 1px solid var(--line);
+  padding: 36px 0 48px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 32px;
+}
+.footer-contact-bar {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+.footer-links a:hover { color: var(--ink); }
+.empty-state { padding: 48px 20px; text-align: center; color: var(--muted); }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">探</span>
+        <span class="brand-name">模探</span>
+        <span class="brand-en">MoTan</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a class="nav-link" href="./">卡网比价</a><a class="nav-link" href="./relays.html">中转站</a><a class="nav-link" href="./models.html">模型榜单</a><a class="nav-link active" href="./learn.html">每日精选</a><a class="nav-link" href="./submit.html">商家收录</a>
+      </nav>
+      <div class="topbar-right">
+        <div class="nav-status" title="实时在线数 / 总收录数 · 上次同步 12-08 02:09">
+          <span class="live-dot"></span>
+          <span id="nav-status-text">217/265 号商在线 · 158/159 中转在线</span>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换深色/浅色主题" title="切换深色 / 浅色模式">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container page-header-row">
+        <div>
+          <h1 class="page-title">每日精选</h1>
+          <p class="page-lead">实时同步 AIHOT 热点日报、各厂商会员开通教程、YouTube 实战视频、Agent 工作流技巧与 GitHub 开源项目。</p>
+        </div>
+        <span class="section-meta">实时汇率 1 USD = ¥6.674 · 更新于 12-08 02:09</span>
+      </div>
+      <div class="container" style="margin-top:24px;">
+        <div class="pill-strip" id="learn-tabs">
+          <button type="button" class="pill active" data-ltab="all">全部精选</button>
+          <button type="button" class="pill" data-ltab="aihot">AIHOT 热讯 (44)</button>
+          <button type="button" class="pill" data-ltab="guides">开通教程 (6)</button>
+          <button type="button" class="pill" data-ltab="youtube">YouTube 视频 (9)</button>
+          <button type="button" class="pill" data-ltab="agent">Agent 技巧 (6)</button>
+          <button type="button" class="pill" data-ltab="github">GitHub 热门 (38)</button>
+          <button type="button" class="pill" data-ltab="cases">X 与社区案例 (12)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight learn-block" data-lsec="aihot" id="sec-aihot">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">AIHOT 今日热榜与精选资讯</h2>
+          <span class="section-meta">仅保留模型更新 / 模型价格 / Agent 动态 / 实战案例 / 模型测评 · 数据源 <a href="https://aihot.news" target="_blank" rel="noopener noreferrer" style="color:var(--accent); text-decoration:underline;">AIHOT API v2</a></span>
+        </div>
+        <div class="aihot-top-grid">
+          <article class="aihot-daily-card">
+         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+           <span class="tag tag-accent"><span class="live-dot" style="background:var(--accent); box-shadow:none;"></span>AIHOT 每日日报 · 2026-12-07</span>
+           <span class="sub-text mono">每日 08:00 自动出刊</span>
+         </div>
+         <h3 style="margin:0; font-family:var(--font-serif); font-size:21px; font-weight:600; line-height:1.38; color:var(--ink);">Anthropic 员工实测 Claude Code /goal：Stop hook 驱动目标检查直到条件达成</h3>
+         <p style="margin:0; font-size:14px; color:var(--ink-2); line-height:1.7;">Ado Kukic 演示 Claude Code 的 /goal 底层是会话级 Stop prompt hook，检查器读取目标和对话，每次拒绝继续都附带引导下一轮的理由。</p>
+         <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
+                  <span class="tag tag-muted">Agent 动态 · 3</span><span class="tag tag-muted">模型价格 · 6</span><span class="tag tag-muted">模型更新 · 14</span><span class="tag tag-muted">实战案例 · 5</span><span class="tag tag-muted">模型测评 · 8</span>
+                </div>
+         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:auto; padding-top:8px;">
+           <a class="btn btn-sm btn-primary" href="https://aihot.news/daily/2026-12-07" target="_blank" rel="noopener noreferrer">阅读完整 AIHOT 日报 →</a>
+           <a class="btn btn-sm" href="https://aihot.news" target="_blank" rel="noopener noreferrer">访问 aihot.news</a>
+         </div>
+       </article>
+          <div class="hot-rank-card">
+         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:0 10px 6px;">
+           <div style="font-family:var(--font-serif); font-size:16px; font-weight:600;">当前热点榜 Top 8</div>
+           <span class="sub-text">多信源聚合热度</span>
+         </div>
+         <div class="hot-rank-list">
+           
+             <a class="hot-rank-item" href="https://aihot.news/story/f1405ab5-c5b4-4152-ad3b-b369c7e786a4" target="_blank" rel="noopener noreferrer">
+               <span class="hot-rank-num top3">01</span>
+               <span class="hot-rank-title">Meta 旗下 Muse 智能体登陆欧盟及瑞士</span>
+               <span class="hot-rank-meta">2 源 · 9 讨论</span>
+             </a>
+             <a class="hot-rank-item" href="https://aihot.news/story/00823491-6786-4ea8-9d3c-11d3cc4fad6a" target="_blank" rel="noopener noreferrer">
+               <span class="hot-rank-num top3">02</span>
+               <span class="hot-rank-title">MiniMax开源MFlashKV：KV缓存卸载SSD，吞吐提升39%</span>
+               <span class="hot-rank-meta">2 源 · 8 讨论</span>
+             </a>
+             <a class="hot-rank-item" href="https://aihot.news/items/qstci8ya2akqdfr6xtc3nynqa" target="_blank" rel="noopener noreferrer">
+               <span class="hot-rank-num top3">03</span>
+               <span class="hot-rank-title">千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文</span>
+               <span class="hot-rank-meta">1 源</span>
+             </a>
+             <a class="hot-rank-item" href="https://aihot.news/items/ggjutsnq1o0mtfu2i441hgt6i" target="_blank" rel="noopener noreferrer">
+               <span class="hot-rank-num">04</span>
+               <span class="hot-rank-title">MiniMax 发布 M4：2.74T 总参数、66B 激活、100 万 token 上下文</span>
+               <span class="hot-rank-meta">1 源</span>
+             </a>
+             <a class="hot-rank-item" href="https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh" target="_blank" rel="noopener noreferrer">
+               <span class="hot-rank-num">05</span>
+               <span class="hot-rank-title">GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一</span>
+               <span class="hot-rank-meta">1 源</span>
+             </a>
+             <a class="hot-rank-item" href="https://aihot.news/items/uepa6z2ds4czrd90eom9kg1c1" target="_blank" rel="noopener noreferrer">
+               <span class="hot-rank-num">06</span>
+               <span class="hot-rank-title">实测 MiniMax M4：2.74 万亿参数 MoE 模型在算力约束下的表现</span>
+               <span class="hot-rank-meta">1 源</span>
+             </a>
+             <a class="hot-rank-item" href="https://aihot.news/items/l4dyurt3s2ni3h3vszs01mw78" target="_blank" rel="noopener noreferrer">
+               <span class="hot-rank-num">07</span>
+               <span class="hot-rank-title">Artificial Analysis 评测 MiniMax M4：Intelligence Index 得 47 分，追平 Kimi K3.1 Pro 且成本不到一半</span>
+               <span class="hot-rank-meta">1 源</span>
+             </a>
+             <a class="hot-rank-item" href="https://aihot.news/items/bqy7fgy3szg6ibqtwh6df2eap" target="_blank" rel="noopener noreferrer">
+               <span class="hot-rank-num">08</span>
+               <span class="hot-rank-title">Qwen4-35B-A3B 发布，vLLM 实现 Day-0 支持</span>
+               <span class="hot-rank-meta">1 源</span>
+             </a>
+         </div>
+       </div>
+        </div>
+        <div class="pill-strip" id="aihot-cat-pills" style="margin-bottom:20px;"><button type="button" class="pill active" data-aihotcat="all">全部精选 (36)</button><button type="button" class="pill" data-aihotcat="model">模型更新 (14)</button><button type="button" class="pill" data-aihotcat="pricing">模型价格 (6)</button><button type="button" class="pill" data-aihotcat="agent">Agent 动态 (3)</button><button type="button" class="pill" data-aihotcat="case">实战案例 (5)</button><button type="button" class="pill" data-aihotcat="benchmark">模型测评 (8)</button></div>
+        <div class="grid-2" id="aihot-items-grid">
+        <article class="site-card aihot-item-card" data-aihotcat="agent" data-idx="0">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-muted">Agent 动态</span>
+            <span class="sub-text mono">AIHOT 65分 · 2026-12-07</span>
+          </div>
+          <a href="https://x.com/adocomplete/status/2129993310014222790" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Claude Code 推出 advisor 功能，可在关键节点引入另一个模型提供建议</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Anthropic 的 Ado Kukic 介绍 Claude Code 新的 advisor 功能：用户指定顾问模型，Claude 在选择方案前、同一错误反复出现时、说 done 之前等时机调用它，顾问能看到完整对话和工具调用结果并返回建议；若建议与证据冲突，Claude 会说明而不盲从。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/kxef0jx6pfcpc567rswg6ftfh" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://x.com/adocomplete/status/2129993310014222790" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card" data-aihotcat="pricing" data-idx="1">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-ok">模型价格</span>
+            <span class="sub-text mono">AIHOT 78分 · 2026-12-07</span>
+          </div>
+          <a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">GitHub 宣布 Copilot Fusion 正式可用，面向所有 Copilot 计划开放，提供 Standard、High、Max 三档努力等级。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">GitHub Blog</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card" data-aihotcat="model" data-idx="2">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型更新</span>
+            <span class="sub-text mono">AIHOT 71分 · 2026-12-07</span>
+          </div>
+          <a href="https://x.com/AntLingAGI/status/2129983905034100982" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">蚂蚁开源百灵 Ling-3.2-flash 多模态 MoE 模型</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">蚂蚁百灵开源 Ling-3.2-flash，原生多模态 MoE 模型，总参数 560B，每 token 激活 25B，支持 1M token 上下文窗口。该模型在 Artificial Analysis Intelligence Index v5.0.2 得分 33，较 Ling-3.1-flash-1019 的 30 分提升 3 分。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">X：蚂蚁百灵 (@AntLingAGI)</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/z2t73byvtylpl830uom6uk14p" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://x.com/AntLingAGI/status/2129983905034100982" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card" data-aihotcat="case" data-idx="3">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-ok">实战案例</span>
+            <span class="sub-text mono">AIHOT 64分 · 2026-12-07</span>
+          </div>
+          <a href="https://claude.com/blog/how-anthropics-engineers-turn-ideas-into-ai-agents" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Anthropic 前向部署团队详解企业智能体从想法到生产的五阶段 13 步方法</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Anthropic 的前向部署工程师团队分享企业级智能体从想法到生产的完整方法论，分为五个阶段共 13 步，覆盖用例优先级、发现与设计、构建与评估、上线和持续维护。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Claude：Blog（网页）</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/txllhzwnsay4lsbmta5mk1f3t" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://claude.com/blog/how-anthropics-engineers-turn-ideas-into-ai-agents" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card" data-aihotcat="pricing" data-idx="4">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-ok">模型价格</span>
+            <span class="sub-text mono">AIHOT 75分 · 2026-12-07</span>
+          </div>
+          <a href="https://openrouter.ai/blog/insights/deepseek-vs-claude/" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">OpenRouter 实测对比 DeepSeek V4.1 Flash 与 Claude 5.5 的编码成本与质量</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">OpenRouter 基于 Claude Code 真实会话和一项账本编码任务对比 DeepSeek 与 Claude。10 到 49 轮会话的中位成本为 DeepSeek V4.1 Flash 1017 $0.027、Claude Haiku 5.5 $0.043、Sonnet 5.5 $0.53、Opus 5.5 $1.33；五个模型均通过全部 10 个隐藏测试。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">OpenRouter：Announcements（RSS）</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/xia13y0ms9jadbm3mq2zyy0rp" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://openrouter.ai/blog/insights/deepseek-vs-claude/" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card" data-aihotcat="case" data-idx="5">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-ok">实战案例</span>
+            <span class="sub-text mono">AIHOT 66分 · 2026-12-06</span>
+          </div>
+          <a href="https://x.com/adocomplete/status/2129687810810724826" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Anthropic 员工讲解 Claude 聊天内交互式可视化的用法</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Anthropic 开发者关系的 Ado Kukic 讲解 Claude 在聊天中生成的交互式 HTML 可视化：由 Claude 根据问题从零生成、非模板套用，可点击图内元素触发下一步提示，也可直接要求“画成图”“加个滑块”或上传 CSV 让 Claude 出图。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/meyifrvongrxyvq6jmpjyxhtx" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://x.com/adocomplete/status/2129687810810724826" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card" data-aihotcat="benchmark" data-idx="6">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型测评</span>
+            <span class="sub-text mono">AIHOT 68分 · 2026-12-06</span>
+          </div>
+          <a href="https://x.com/adocomplete/status/2129653467438624817" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Anthropic 员工实测 Claude Code /goal：Stop hook 驱动目标检查直到条件达成</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Ado Kukic 演示 Claude Code 的 /goal 底层是会话级 Stop prompt hook，检查器读取目标和对话，每次拒绝继续都附带引导下一轮的理由。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/esdmdcb323qh4itvayb0zzlpp" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://x.com/adocomplete/status/2129653467438624817" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card" data-aihotcat="case" data-idx="7">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-ok">实战案例</span>
+            <span class="sub-text mono">AIHOT 68分 · 2026-12-06</span>
+          </div>
+          <a href="https://x.com/adocomplete/status/2129365260142551501" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Anthropic 演示 Advent of Claude 第5天：让 Artifacts 直接调用 Claude</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Anthropic 开发者关系员工 Ado Kukic 在 Advent of Claude 2026 第5天的视频中演示，一个 Artifact 可以直接调用 Claude 本身。用户只要要求一个游戏、导师或教练，生成的页面就能回应用户输入并动态调整，全程无需接触 API key，也不需要任何托管。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/ld81vvm5nmclj5b1cr9tebahi" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://x.com/adocomplete/status/2129365260142551501" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card" data-aihotcat="pricing" data-idx="8">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-ok">模型价格</span>
+            <span class="sub-text mono">AIHOT 68分 · 2026-12-04</span>
+          </div>
+          <a href="https://x.com/adocomplete/status/2128985231051120656" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Claude Code 用 tool_search_tool_bm25 将多 server MCP 定义开销削减 85% 以上</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Ado Kukic 介绍 Claude 上下文管理的两行改动：添加 tool_search_tool_bm25_20251119（自然语言查询）或其 regex 变体，并对很少用的工具设置 defer_loading: true。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/ylb7j6indgsy8gdhk42eb28qu" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://x.com/adocomplete/status/2128985231051120656" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card" data-aihotcat="benchmark" data-idx="9">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型测评</span>
+            <span class="sub-text mono">AIHOT 64分 · 2026-12-03</span>
+          </div>
+          <a href="https://rdi.berkeley.edu/blog/fantasticml" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">UC Berkeley 团队发布 FantasticML 基准，专家验证 48 项任务评测智能体 ML 研究能力</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Berkeley RDI 团队发布 FantasticML 基准，包含 48 个专家验证的 ML 研究任务，覆盖预训练、机器人、AI for Science 等 7 个方向，每个任务中位复现 10 个参考方法，并用独立验证器隔离评分规则以防作弊。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Berkeley RDI：Blog（AI 安全与评测）</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/chy1pqqfkaza4gi6mqhzrbuaj" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://rdi.berkeley.edu/blog/fantasticml" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card" data-aihotcat="model" data-idx="10">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型更新</span>
+            <span class="sub-text mono">AIHOT 66分 · 2026-12-04</span>
+          </div>
+          <a href="https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Amazon 发布 Chronos-3：用自然语言引导时间序列预测</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Amazon 发布 Chronos-3 时间序列基础模型，首次支持用自然语言上下文引导预测。Chronos-3 (Large) 在 fev-bench、GIFT-Eval 和 TIME 三个基准上排名第一，Base 版在 90% 任务上比 Chronos-2 更准，提供 Tiny 到 Large 五个尺寸。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Amazon Science（RSS）</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/arkg6payphdrjnlot6nq4h5bp" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card" data-aihotcat="pricing" data-idx="11">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-ok">模型价格</span>
+            <span class="sub-text mono">AIHOT 77分 · 2026-12-04</span>
+          </div>
+          <a href="https://x.com/ArtificialAnlys/status/2128949346867843393" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Artificial Analysis 评测 MiniMax M4：Intelligence Index 得 47 分，追平 Kimi K3.1 Pro 且成本不到一半</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Artificial Analysis 评测显示 MiniMax M4 在 Intelligence Index 得 47 分，较 M3 的 19 分提升 28 分，追平 Kimi K3.1 Pro (max)，为两家中国实验室模型中的最高分。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">X：Artificial Analysis (@ArtificialAnlys)</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/l4dyurt3s2ni3h3vszs01mw78" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://x.com/ArtificialAnlys/status/2128949346867843393" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card" data-aihotcat="benchmark" data-idx="12">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型测评</span>
+            <span class="sub-text mono">AIHOT 60分 · 2026-12-04</span>
+          </div>
+          <a href="https://www.recraft.ai/blog/flux-3-1-image" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Recraft 实测 FLUX 3.1 Image：与 FLUX 3 Image 和 Recraft V4.1 Pro 对比</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Black Forest Labs 的 FLUX 3.1 Image 已上线 Recraft Studio，Recraft 用八个新提示词将其与 FLUX 3 Image 和 Recraft V4.1 Pro 并排对比，并测试了官方主打的编辑功能。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Recraft 自有模型与设计产品</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/oc3bmsuf0nogeb0ov3mvxmhha" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://www.recraft.ai/blog/flux-3-1-image" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card" data-aihotcat="case" data-idx="13">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-ok">实战案例</span>
+            <span class="sub-text mono">AIHOT 66分 · 2026-12-04</span>
+          </div>
+          <a href="https://x.com/adocomplete/status/2128928384361394413" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Anthropic 员工讲解 Claude Code prompt hook 的配置与用法</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Anthropic 开发者关系的 Ado 分享 Claude Code 的 prompt hook 用法：当规则不是机械判断时，hook 输入加一句描述会发给一个小型 Claude 后台模型，返回 { ok, reason }。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/lthd6hlvvmt4m5lwj248kgdrk" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://x.com/adocomplete/status/2128928384361394413" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card" data-aihotcat="benchmark" data-idx="14">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型测评</span>
+            <span class="sub-text mono">AIHOT 67分 · 2026-12-04</span>
+          </div>
+          <a href="https://x.com/satyanadella/status/2128913324612219128" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">纳德拉宣布 Copilot Fusion 登顶 Artificial Analysis 编码智能体指数</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Satya Nadella 宣布 Copilot Fusion 登顶 Artificial Analysis 编码智能体指数，在受测编码智能体中质量最高，单任务成本最多低 67%。引用的评测显示其在 Claude Code CLI 中得分 60、每任务成本 $4.13，Token 用量 7.7M 约为 Claude Opus 5.5（max）15.9M 的一半，并通过多模型家族编排请求。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">X：Satya Nadella (@satyanadella)</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/irucqeu1dgjaxbuaz8s7hfq9c" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://x.com/satyanadella/status/2128913324612219128" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card" data-aihotcat="agent" data-idx="15">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-muted">Agent 动态</span>
+            <span class="sub-text mono">AIHOT 70分 · 2026-12-04</span>
+          </div>
+          <a href="https://blog.comfy.org/p/comfy-agent-is-now-available-in-desktop" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Comfy Agent 现已在本地 ComfyUI Desktop 可用</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Comfy 官方宣布 Comfy Agent 正式登陆本地 ComfyUI Desktop，与 Comfy Cloud 版一致，可用自己的 GPU、模型和自定义节点，本地运行工作流免费，聊天经 Comfy 在线模型计积分。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Comfy Blog</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/xt73x4j0koi73h7h0za1i4rah" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://blog.comfy.org/p/comfy-agent-is-now-available-in-desktop" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card" data-aihotcat="benchmark" data-idx="16">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型测评</span>
+            <span class="sub-text mono">AIHOT 67分 · 2026-12-04</span>
+          </div>
+          <a href="https://mp.weixin.qq.com/s/mq5YPTNp-1oMskL-aufG8A" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">腾讯混元开放 Hy4 数学模型权重，发布 HYM140 开放问题评测并开源 HyProver</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">腾讯混元发布 Hy4，开放模型权重，并公开 140 道数学开放问题评测集 HYM140 中 52 道解出题目的全部原始思维链轨迹，同时开源多智能体证明系统 HyProver。评测中 GPT-6.1 Sol 以 59.3% 的单次通过率和每题 1.55 美元成本领先，Hy4 通过率 26.4%、幻觉率 9.5%，并解决了 Hammer 1961 年提出的两点源定向 X 射线凸体确定问题等开放难题。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">公众号：腾讯混元</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/m9d6jt4ft6bvmh6x21eopef12" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://mp.weixin.qq.com/s/mq5YPTNp-1oMskL-aufG8A" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card" data-aihotcat="model" data-idx="17">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型更新</span>
+            <span class="sub-text mono">AIHOT 67分 · 2026-12-04</span>
+          </div>
+          <a href="https://x.com/Alibaba_Qwen/status/2128684188610261276" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Qwen4-35B-A3B 支持 SGLang 本地运行，RTX 5090 解码速度达 512.1 tok/s</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">千问官方转发 SGLang 的支持公告，确认 Qwen4-35B-A3B 继承 Qwen3.8-Flash-Next 的 QSA + HC + PLE 架构，可本地运行。SGLang 在 cc=1 下实测解码速度为 RTX 5090 512.1 tok/s、RTX PRO 6000 435.7 tok/s、DGX Spark 104.1 tok/s；另通过 Paged Experts 让 16 GB NVIDIA GPU 也能运行，16 GB Blackwell 上达 102 tok/s，建议搭配 64 GB 主机内存。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">X：通义千问 / Qwen (@Alibaba_Qwen)</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/kpfau9nz82dhl4016wab9t01u" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://x.com/Alibaba_Qwen/status/2128684188610261276" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card" data-aihotcat="benchmark" data-idx="18">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型测评</span>
+            <span class="sub-text mono">AIHOT 73分 · 2026-12-04</span>
+          </div>
+          <a href="https://x.com/Alibaba_Qwen/status/2128689014370918506" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Artificial Analysis 评测：Qwen4-35B-A3B 成为 150B 参数以下最智能模型</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Qwen 官方转发 Artificial Analysis 对 Qwen4-35B-A3B 的评测，称其为 150B 参数以下最智能的模型。该模型是 Qwen4 家族首个小尺寸开放权重 MoE 模型，Apache 2.0 协议，35B 总参数、3B 激活，含 20B n-gram embedding 和 2B MTP，总计 57B。Intelligence Index 得分 25，领先同尺寸的 Inkling 2 Mini（20）5 分；每任务成本 $0.55，约为 Qwen3.8 27B（$3.53）的 1/6；上下文窗口 1M tokens，定价 $0.06/$0.36 per 1M input/output tokens，缓存命中 $0.003。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">X：通义千问 / Qwen (@Alibaba_Qwen)</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/nd9c2jktrnbqzcybrwsp9wqhz" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://x.com/Alibaba_Qwen/status/2128689014370918506" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card" data-aihotcat="model" data-idx="19">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型更新</span>
+            <span class="sub-text mono">AIHOT 73分 · 2026-12-04</span>
+          </div>
+          <a href="https://x.com/UnslothAI/status/2128672937003917660" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Unsloth 发布 Qwen4-35B-A3B 动态 GGUF 量化，18GB 内存即可本地运行</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Unsloth 宣布 Qwen4-35B-A3B 可通过 Unsloth Dynamic GGUF 在 18GB 内存上本地运行，并上传了 MLX 量化，支持经 Unsloth Desktop 自动 offload。引用的 Qwen 官方内容称该模型为 35B 总参数、3B 激活的原生多模态 MoE，1M token 原生上下文，Apache 2.0 开源。图中列出 UD-IQ1_S 9.3GB 到 UD-Q8_K_XL 38.8GB 的硬件需求档位，并给出 DeepSWE v1.3 得分 61.8、Terminal Bench 4.1 得分 21.2 的对比。GGUF 与指南链接见原文。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">X：Unsloth (@UnslothAI)</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/r5lkdmfkd21ij28hz1grhotyu" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://x.com/UnslothAI/status/2128672937003917660" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card hidden aihot-extra" data-aihotcat="model" data-idx="20">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型更新</span>
+            <span class="sub-text mono">AIHOT 76分 · 2026-12-04</span>
+          </div>
+          <a href="https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Qwen4-35B-A3B 发布，vLLM 实现 Day-0 支持</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Qwen 发布 Qwen4 系列首个开源模型 Qwen4-35B-A3B，vLLM 实现 Day-0 支持，覆盖 NVIDIA Blackwell/Hopper、AMD MI350X/MI355X 和阿里 T-Head 众武 PPU。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">vLLM 官方博客（RSS）</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/bqy7fgy3szg6ibqtwh6df2eap" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card hidden aihot-extra" data-aihotcat="model" data-idx="21">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型更新</span>
+            <span class="sub-text mono">AIHOT 84分 · 2026-12-04</span>
+          </div>
+          <a href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">阿里千问团队发布 Qwen4-35B-A3B，Hugging Face 提供 day-0 支持。模型为原生多模态 MoE，约 35B 主参数、每 token 约 3.8B 激活，另有约 20.5B PLE 参数，支持文本、图像、视频输入和 1M token 上下文窗口，采用 Apache-2.0 许可。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Hugging Face 官方团队博客</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/qstci8ya2akqdfr6xtc3nynqa" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card hidden aihot-extra" data-aihotcat="pricing" data-idx="22">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-ok">模型价格</span>
+            <span class="sub-text mono">AIHOT 71分 · 2026-12-04</span>
+          </div>
+          <a href="https://openrouter.ai/blog/insights/ai-coding-agents/" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">OpenRouter 按真实用量和成本排名 AI 编码智能体：Claude Code 居首，换模型比换智能体更省</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">OpenRouter 依据 2026 年 10 月 4 日至 11 月 2 日的 token 用量排名其平台上的 CLI 编码智能体，Claude Code 以 44.69T token（占 22.3%，环比 +74%）居专用编码智能体首位，通用智能体 Hermes Agent 以 52.54T 总量最多。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">OpenRouter：Announcements（RSS）</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/ih2qaor2jm39ytx1whcloy0cc" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://openrouter.ai/blog/insights/ai-coding-agents/" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card hidden aihot-extra" data-aihotcat="pricing" data-idx="23">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-ok">模型价格</span>
+            <span class="sub-text mono">AIHOT 70分 · 2026-12-04</span>
+          </div>
+          <a href="https://openrouter.ai/blog/tutorials/agent-memory/" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">OpenRouter 实测 4 种 Agent 跨会话记忆设计：摘要笔记以不到 1% 的 token 追平全量历史</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">OpenRouter 用 12 个合成会话、8 个精确问答和 Claude Haiku 5.5、GPT-6 Luna、DeepSeek V4.1 Flash 三款模型，对比全量历史、摘要笔记、检索、笔记加检索四种记忆设计。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">OpenRouter：Announcements（RSS）</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/g7wvhko57mnad1e9ywaio0he8" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://openrouter.ai/blog/tutorials/agent-memory/" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card hidden aihot-extra" data-aihotcat="benchmark" data-idx="24">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型测评</span>
+            <span class="sub-text mono">AIHOT 78分 · 2026-12-03</span>
+          </div>
+          <a href="https://mp.weixin.qq.com/s/qhlHNcKoivcWHxsMpLOyzA" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">实测 MiniMax M4：2.74 万亿参数 MoE 模型在算力约束下的表现</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">作者实测 MiniMax 新发布的旗舰大模型 M4，总参数 2.74T、激活参数 66B、上下文 100 万 Token，并将开源。其技术报告《MiniMax M4: 算力约束下的智能前沿》披露用华为昇腾 950DT 跑 2.74T 模型实现单芯片每秒 1589 Token 吞吐，依赖 MSA2 稀疏注意力和 MFlashKV 把部分显存需求转化为 SSD 存储。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">公众号：数字生命卡兹克</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/uepa6z2ds4czrd90eom9kg1c1" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://mp.weixin.qq.com/s/qhlHNcKoivcWHxsMpLOyzA" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card hidden aihot-extra" data-aihotcat="case" data-idx="25">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-ok">实战案例</span>
+            <span class="sub-text mono">AIHOT 71分 · 2026-12-03</span>
+          </div>
+          <a href="https://x.com/poteto/status/2128595523787431957" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Grok Bot 工程负责人分享仓库智能体文本审计提示词</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Lauren Tan 分享一个可复用提示词，用于审计仓库中面向智能体的非结构化文本（AGENTS.md、skills、cursor rules 等），将其尽可能替换为可执行代码、类型、lint 和测试。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">X：Lauren Tan（SpaceXSI，Grok Bot 工程负责人） (@poteto)</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/f6a8lbw8efzb36x3cnqzbpvz5" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://x.com/poteto/status/2128595523787431957" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card hidden aihot-extra" data-aihotcat="model" data-idx="26">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型更新</span>
+            <span class="sub-text mono">AIHOT 69分 · 2026-12-03</span>
+          </div>
+          <a href="https://machinelearning.apple.com/research/fastframes-video-generation" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Apple 发布 FastFrames 自回归视频扩散模型，实现交互级延迟</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Apple 机器学习研究团队发布 FastFrames，一系列自回归视频扩散模型，在不牺牲质量的前提下实现交互级延迟。研究发现 VAE 解码和 KV cache 更新等常被视为固定实现的环节占端到端推理延迟一半以上，作者用轻量替代方案替换它们。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Apple Machine Learning Research（RSS）</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/l1hqmz7nuxxq8l3uj5v269hbx" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://machinelearning.apple.com/research/fastframes-video-generation" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card hidden aihot-extra" data-aihotcat="model" data-idx="27">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型更新</span>
+            <span class="sub-text mono">AIHOT 67分 · 2026-12-03</span>
+          </div>
+          <a href="https://x.com/MiniMax_AI/status/2128587377556013236" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">MiniMax M4 上线 OpenRouter 并支持视频输入</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">MiniMax 官方宣布 MiniMax M4 已上线 OpenRouter，并支持视频输入。作者补充说明视觉编码器每次对最多八帧采样帧做 cross-frame attention。引用的 OpenRouter 内容称该模型为旗舰开源权重多模态推理模型，总参数 2.74T、激活 66B，支持文本、图像和视频输入，上下文 1M，面向复杂软件工程、长程任务、computer use 和专业知识工作等智能体场景。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">X：MiniMax (@MiniMax_AI)</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/sa7x3ajy0luf53t3idq928zru" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://x.com/MiniMax_AI/status/2128587377556013236" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card hidden aihot-extra" data-aihotcat="model" data-idx="28">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型更新</span>
+            <span class="sub-text mono">AIHOT 71分 · 2026-12-03</span>
+          </div>
+          <a href="https://bfl.ai/blog/flux-3-1" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Black Forest Labs 发布 FLUX 3.1 Image 图像生成与编辑模型</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Black Forest Labs 发布 FLUX 3.1 Image，1 MP 生成仅需 3 秒、16 MP 不到 15 秒，第三方 Elo 排名较 FLUX 3 Image 上升 14 位并超过 Nano Banana 2.1。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Black Forest Labs：Blog（网页）</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/tjd9bbn0m2du6kv0uu4lx4hcs" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://bfl.ai/blog/flux-3-1" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card hidden aihot-extra" data-aihotcat="benchmark" data-idx="29">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型测评</span>
+            <span class="sub-text mono">AIHOT 72分 · 2026-12-02</span>
+          </div>
+          <a href="https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work/" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Fireworks AI 扩展 Specialized Intelligence Index：87 家伙伴、134 个基准展示开源模型在真实工作中的表现</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Fireworks AI 宣布 Specialized Intelligence Index 扩展，Zoom、ServiceNow、HubSpot、You.com 等 45 家伙伴新增 68 个基准，使 Index 达到 87 家伙伴、20 个领域、134 项评测。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Fireworks AI（网页）</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/se5rte1whdam0v3yy699kskjz" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work/" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card hidden aihot-extra" data-aihotcat="model" data-idx="30">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型更新</span>
+            <span class="sub-text mono">AIHOT 64分 · 2026-12-03</span>
+          </div>
+          <a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Google 发布 MedGemma 2 开源医疗模型，基于 Gemma 4 原生支持工具调用</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Google 宣布面向医疗 AI 开发者的开源模型 MedGemma 2 正式可用，基于 Gemma 4，将链式推理与结构化函数调用结合，可作为临床智能体的推理与编排骨干。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Google Research：Blog（网页）</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/naglf45177cbsywvvtc98aeq8" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card hidden aihot-extra" data-aihotcat="model" data-idx="31">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型更新</span>
+            <span class="sub-text mono">AIHOT 64分 · 2026-12-03</span>
+          </div>
+          <a href="https://microsoft.ai/news/mai-transcribe-2-5/" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Microsoft 发布语音识别模型 MAI Transcribe 2.5，覆盖 65 种语言</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Microsoft 发布语音识别模型 MAI Transcribe 2.5，支持 65 种语言、最多 10,000 个关键词偏置，价格 $0.10 每小时音频，一小时音频可在 6 秒内转写完成。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Microsoft AI：官方博客（RSS）</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/p9wcv8c5kykn1w3ua1xu01ij0" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://microsoft.ai/news/mai-transcribe-2-5/" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card hidden aihot-extra" data-aihotcat="model" data-idx="32">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型更新</span>
+            <span class="sub-text mono">AIHOT 68分 · 2026-12-03</span>
+          </div>
+          <a href="https://allenai.org/blog/molmo3" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">Ai2 发布开源视觉语言模型 Molmo 3，带来 3D 理解与空间定位能力</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">Ai2 发布 Molmo 3，一个开放权重、数据和代码的视觉语言模型家族，包含 4B 和 8B 两个规格，将场景几何理解、3D 定位与空间和具身推理结合，同时保留 Molmo 2 的图像与视频理解能力。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Ai2 / Allen Institute for AI（RSS）</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/dkcn21py7fowx9fcu7elnyfor" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://allenai.org/blog/molmo3" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card hidden aihot-extra" data-aihotcat="model" data-idx="33">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型更新</span>
+            <span class="sub-text mono">AIHOT 79分 · 2026-12-04</span>
+          </div>
+          <a href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">MiniMax 发布 M4：2.74T 总参数、66B 激活、100 万 token 上下文</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">MiniMax 发布 MiniMax M4，总参数 2.74 万亿、每 token 激活 660 亿、上下文窗口 100 万 token，官方称其在编码、领域知识、RSI、芯片设计等多个任务上处于中国和开源模型的智能前沿。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">MiniMax：Blog（网页）</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/ggjutsnq1o0mtfu2i441hgt6i" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card hidden aihot-extra" data-aihotcat="agent" data-idx="34">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-muted">Agent 动态</span>
+            <span class="sub-text mono">AIHOT 65分 · 2026-12-03</span>
+          </div>
+          <a href="https://x.com/OpenBMB/status/2128481966773452987" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">面壁智能开源 MiniCPM5-15B-A2.5B 端侧 Agent 基础模型</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">面壁智能 OpenBMB 发布开源基础模型 MiniCPM5-15B-A2.5B，面向端侧智能体，总参数 15B、激活参数仅 2.5B。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">X：面壁智能 OpenBMB (@OpenBMB)</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/uoe9i1e84aptoxgf8nhk6zp68" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://x.com/OpenBMB/status/2128481966773452987" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article>
+        <article class="site-card aihot-item-card hidden aihot-extra" data-aihotcat="model" data-idx="35">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-accent">模型更新</span>
+            <span class="sub-text mono">AIHOT 71分 · 2026-12-01</span>
+          </div>
+          <a href="https://www.lmsys.org/blog/2026-12-02-paged-experts" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.42; color:var(--ink);">SGLang 合入 Paged Experts：让 MoE 模型超出单卡显存也能推理</a>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">SGLang 团队宣布 Paged Experts 已合入主干，通过 --enable-paged-experts 让 MoE 模型的专家权重只在 GPU 保留一部分、其余放在主机内存或 NVMe，计算仍在 GPU 上完成。</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">LMSYS Blog</span>
+            <span style="display:inline-flex; gap:10px; flex-shrink:0;">
+              <a class="row-link" href="https://aihot.news/items/chrgc1dl45ystu00s2tfrddnj" target="_blank" rel="noopener noreferrer">摘要</a>
+              <a class="row-link" href="https://www.lmsys.org/blog/2026-12-02-paged-experts" target="_blank" rel="noopener noreferrer">原文 →</a>
+            </span>
+          </div>
+        </article></div>
+        <div class="expand-bar">
+                 <span class="expand-meta" id="aihot-expand-meta">已展示 20 / 36 条精选</span>
+                 <button type="button" class="btn btn-sm btn-soft" id="aihot-more-btn">展开全部 (36)</button>
+               </div>
+      </div>
+    </section>
+
+    <section class="section section-divider learn-block" data-lsec="guides" id="sec-guides">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">各厂商会员多路径开通教程</h2>
+          <span class="section-meta">按当前实时汇率自动折算人民币</span>
+        </div>
+        <div class="guide-accordion">
+        <details class="guide-item" id="guide-chatgpt" open>
+          <summary class="guide-summary">
+            <div>
+              <div style="font-size:11.5px; font-weight:600; color:var(--muted); letter-spacing:0.05em; text-transform:uppercase;">OpenAI</div>
+              <div style="font-family:var(--font-serif); font-size:19px; font-weight:600; margin-top:2px;">ChatGPT Plus / Pro</div>
+              <div class="sub-text mono" style="margin-top:4px;">ChatGPT Plus $20 (≈¥133) · ChatGPT Pro 5x / 10x $100 (≈¥667) · ChatGPT Pro 20x $200 (≈¥1335)</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="tag tag-ok"><span class="dot dot-ok"></span>官网连通</span>
+              <span class="btn btn-sm btn-soft">展开步骤</span>
+            </div>
+          </summary>
+          <div class="guide-body">
+            <div style="margin-top:16px; padding:12px 16px; border-radius:10px; background:var(--ok-soft); color:var(--ok); font-size:13px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
+             <span>站内独享渠道最低 ¥65（星空AI · 链动小铺 · 独享代充）</span>
+             <a href="./?vendor=OpenAI" style="font-weight:600; text-decoration:underline;">去卡网对比 →</a>
+           </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:16px;">
+              <span class="tag tag-muted">国际 Visa / Mastercard / Amex 实体外币卡</span><span class="tag tag-muted">Apple App Store（美区/港区等支持区 iOS 内购）</span><span class="tag tag-muted">Google Play 官方内购</span><span class="tag tag-muted">Apple Pay</span>
+            </div>
+            <ol class="guide-steps"><li>准备一个自己长期可控的邮箱（推荐 Gmail / Outlook / Apple ID）注册并登录 chatgpt.com，务必开启两步验证（2FA）。</li><li>【网页端直购】点击左下角「Upgrade / 升级套餐」，在 Stripe 官方收银台填入合规海外外币卡信息与对应账单地址完成订阅。</li><li>【iOS 端省心方案】若网页 Stripe 触发拒付，可在 iPhone 登录对应支持区的 Apple ID，通过正规渠道为 Apple 账户充值官方礼品卡，在 ChatGPT 官方 iOS App 内点击订阅，成功率最高且账单独立可随时在「系统设置 → 订阅」取消。</li><li>【取消自动续费】如只想试用 1 个月，开通后立即到 Settings → Subscription → Manage 或 Apple 订阅管理中点「取消续订」，当月剩余天数依然可正常使用。</li></ol>
+            <div style="margin-top:16px; padding:14px 16px; border-radius:10px; background:var(--warn-soft); color:var(--warn); font-size:12.5px;">
+                     <strong>避坑提示</strong>
+                     <ul style="margin:6px 0 0; padding-left:18px;"><li>网页端若提示 “Your card has been declined”，不要短时间连续反复重试（容易触发 Stripe 风控锁定卡片），建议等待 24 小时或改走官方 iOS App Store 内购。</li><li>切勿购买来历不明的极低价成品号或把账号密码交给陌生人，容易遭遇找回、隐私泄露或连带封号。</li></ul>
+                   </div>
+            <div style="display:flex; gap:10px; margin-top:18px;">
+              <a class="btn btn-sm btn-primary" href="https://chatgpt.com/pricing" target="_blank" rel="noopener noreferrer">官网订阅页</a>
+              <a class="btn btn-sm" href="https://help.openai.com/en/collections/3943089-billing" target="_blank" rel="noopener noreferrer">官方账单帮助</a>
+            </div>
+          </div>
+        </details>
+        <details class="guide-item" id="guide-claude">
+          <summary class="guide-summary">
+            <div>
+              <div style="font-size:11.5px; font-weight:600; color:var(--muted); letter-spacing:0.05em; text-transform:uppercase;">Anthropic</div>
+              <div style="font-family:var(--font-serif); font-size:19px; font-weight:600; margin-top:2px;">Claude Pro / Max</div>
+              <div class="sub-text mono" style="margin-top:4px;">Claude Pro $20 (≈¥133) · Claude Max 5x $100 (≈¥667) · Claude Max 20x $200 (≈¥1335)</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="tag tag-ok"><span class="dot dot-ok"></span>官网连通</span>
+              <span class="btn btn-sm btn-soft">展开步骤</span>
+            </div>
+          </summary>
+          <div class="guide-body">
+            <div style="margin-top:16px; padding:12px 16px; border-radius:10px; background:var(--ok-soft); color:var(--ok); font-size:13px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
+             <span>站内独享渠道最低 ¥128（Aisou智充 (aisou.pro) · 独享代充）</span>
+             <a href="./?vendor=Anthropic" style="font-weight:600; text-decoration:underline;">去卡网对比 →</a>
+           </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:16px;">
+              <span class="tag tag-muted">国际实体外币信用卡（Visa / Mastercard）</span><span class="tag tag-muted">Apple App Store 官方内购（Claude iOS 客户端）</span><span class="tag tag-muted">Google Play 官方内购</span>
+            </div>
+            <ol class="guide-steps"><li>访问 claude.ai 使用个人邮箱登录，建议新账号先正常免费对话使用 1–2 天再升级，避免注册后秒绑卡触发风控。</li><li>【优先推荐 App Store / Google Play 内购】Anthropic 官网对支付卡段与网络波动风控明显严于 OpenAI；在官方 iOS/Android 客户端内通过合规礼品卡余额订阅往往更稳。</li><li>【网页端升级】点击左下角头像 → Settings → Billing → Upgrade Plan，使用本人合规外币卡完成支付并保存官方账单收据。</li><li>【用量与降本技巧】如果主要在 IDE / 命令行里用 Claude Code 且并非每天满载，也可先用按量 API（见「AI 中转站导航」）按真实消耗付费，灵活控制支出。</li></ol>
+            <div style="margin-top:16px; padding:14px 16px; border-radius:10px; background:var(--warn-soft); color:var(--warn); font-size:12.5px;">
+                     <strong>避坑提示</strong>
+                     <ul style="margin:6px 0 0; padding-left:18px;"><li>Anthropic 风控对频繁切换地区、共享多人登录极为敏感，强烈不建议买多人合租拼车号用于 Claude。</li><li>遇到绑卡失败时不要频繁换卡连刷，先核查发卡行是否拦截海外 SaaS 扣款或改走官方移动端内购。</li></ul>
+                   </div>
+            <div style="display:flex; gap:10px; margin-top:18px;">
+              <a class="btn btn-sm btn-primary" href="https://claude.ai/pricing" target="_blank" rel="noopener noreferrer">官网订阅页</a>
+              <a class="btn btn-sm" href="https://support.anthropic.com/" target="_blank" rel="noopener noreferrer">官方账单帮助</a>
+            </div>
+          </div>
+        </details>
+        <details class="guide-item" id="guide-gemini">
+          <summary class="guide-summary">
+            <div>
+              <div style="font-size:11.5px; font-weight:600; color:var(--muted); letter-spacing:0.05em; text-transform:uppercase;">Google</div>
+              <div style="font-family:var(--font-serif); font-size:19px; font-weight:600; margin-top:2px;">Google AI Pro / Ultra (Gemini 4)</div>
+              <div class="sub-text mono" style="margin-top:4px;">Google AI Pro (含 2TB 云盘) $19.99 (≈¥133) · Google AI Ultra $249.99 (≈¥1668)</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="tag tag-ok"><span class="dot dot-ok"></span>官网连通</span>
+              <span class="btn btn-sm btn-soft">展开步骤</span>
+            </div>
+          </summary>
+          <div class="guide-body">
+            <div style="margin-top:16px; padding:12px 16px; border-radius:10px; background:var(--ok-soft); color:var(--ok); font-size:13px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
+             <span>站内独享渠道最低 ¥33（土豆AI小铺 · 16688 · 独享成品）</span>
+             <a href="./?vendor=Google" style="font-weight:600; text-decoration:underline;">去卡网对比 →</a>
+           </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:16px;">
+              <span class="tag tag-muted">双币/全币 Visa / Mastercard 信用卡（Google Pay 兼容性最好）</span><span class="tag tag-muted">Google Play 官方余额 / 礼品卡</span><span class="tag tag-muted">Apple App Store（Google One iOS 端）</span>
+            </div>
+            <ol class="guide-steps"><li>登录常用 Google 账号，打开 one.google.com/about/google-ai-plans/ 查看当前账号所在支付区的官方套餐与首月优惠。</li><li>在 Google Pay 中绑定支持的国际信用卡（部分国内发行的全币种 Visa/Mastercard 可直接通过 Google Pay 扣款）或 Google Play 账户余额。</li><li>确认订阅 Google AI Pro 后，Gemini 网页端、移动端及 Google Workspace 侧边栏与 2TB 云盘会立即生效。</li><li>【家庭组省钱玩法】Google One 支持最多与 5 位家人共享存储与对应权益（以 Google 官方家庭组政策为准），合规分摊成本显著低于单买。</li></ol>
+            <div style="margin-top:16px; padding:14px 16px; border-radius:10px; background:var(--warn-soft); color:var(--warn); font-size:12.5px;">
+                     <strong>避坑提示</strong>
+                     <ul style="margin:6px 0 0; padding-left:18px;"><li>注意核对账号归属地区与支付资料一致性，频繁更换 Google 付款资料国家可能触发 12 个月冷却限制。</li><li>市面上十几块钱的“Ultra 卡密”多为极短期体验或非正规渠道，务必和正版月付区分开。</li></ul>
+                   </div>
+            <div style="display:flex; gap:10px; margin-top:18px;">
+              <a class="btn btn-sm btn-primary" href="https://one.google.com/about/google-ai-plans/" target="_blank" rel="noopener noreferrer">官网订阅页</a>
+              <a class="btn btn-sm" href="https://support.google.com/googleone/" target="_blank" rel="noopener noreferrer">官方账单帮助</a>
+            </div>
+          </div>
+        </details>
+        <details class="guide-item" id="guide-cursor">
+          <summary class="guide-summary">
+            <div>
+              <div style="font-size:11.5px; font-weight:600; color:var(--muted); letter-spacing:0.05em; text-transform:uppercase;">Cursor</div>
+              <div style="font-family:var(--font-serif); font-size:19px; font-weight:600; margin-top:2px;">Cursor Pro / Pro+ / Ultra</div>
+              <div class="sub-text mono" style="margin-top:4px;">Cursor Pro $20 (≈¥133) · Cursor Pro+ $60 (≈¥400) · Cursor Ultra $200 (≈¥1335)</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="tag tag-ok"><span class="dot dot-ok"></span>官网连通</span>
+              <span class="btn btn-sm btn-soft">展开步骤</span>
+            </div>
+          </summary>
+          <div class="guide-body">
+            <div style="margin-top:16px; padding:12px 16px; border-radius:10px; background:var(--ok-soft); color:var(--ok); font-size:13px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
+             <span>站内独享渠道最低 ¥187（AI成品号网 (aiacct.top) · 独享成品）</span>
+             <a href="./?vendor=Cursor" style="font-weight:600; text-decoration:underline;">去卡网对比 →</a>
+           </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:16px;">
+              <span class="tag tag-muted">官方网页 Stripe（部分账号/地区原生支持支付宝 Alipay）</span><span class="tag tag-muted">国际 Visa / Mastercard / Apple Pay</span>
+            </div>
+            <ol class="guide-steps"><li>前往 cursor.com 下载官方客户端并用个人邮箱或 GitHub 账号登录。</li><li>点击右上角设置 → Manage Account → Upgrade to Pro 进入官方 Stripe 结账页。</li><li>先查看收银台是否直接出现「Alipay / 支付宝」选项——若支持则可直接用人民币汇率自动结算（最省心、零中间商差价）；不支持时使用外币卡完成付款。</li><li>【额度控制】在 Cursor 后台 Billing 页面可手动关闭或设置「Usage-Based Pricing（超额按量）」消费上限，防止月底意外产生高额超支账单。</li></ol>
+            <div style="margin-top:16px; padding:14px 16px; border-radius:10px; background:var(--warn-soft); color:var(--warn); font-size:12.5px;">
+                     <strong>避坑提示</strong>
+                     <ul style="margin:6px 0 0; padding-left:18px;"><li>务必在官方设置里留意是否默认开启了超额按量计费，建议先设定月度消费封顶。</li><li>若选择年付虽然便宜 20%，但建议先按月体验 1 个月确认契合自己工作流再转年付。</li></ul>
+                   </div>
+            <div style="display:flex; gap:10px; margin-top:18px;">
+              <a class="btn btn-sm btn-primary" href="https://www.cursor.com/pricing" target="_blank" rel="noopener noreferrer">官网订阅页</a>
+              <a class="btn btn-sm" href="https://docs.cursor.com/account/pricing" target="_blank" rel="noopener noreferrer">官方账单帮助</a>
+            </div>
+          </div>
+        </details>
+        <details class="guide-item" id="guide-grok">
+          <summary class="guide-summary">
+            <div>
+              <div style="font-size:11.5px; font-weight:600; color:var(--muted); letter-spacing:0.05em; text-transform:uppercase;">xAI</div>
+              <div style="font-family:var(--font-serif); font-size:19px; font-weight:600; margin-top:2px;">SuperGrok / X Premium+</div>
+              <div class="sub-text mono" style="margin-top:4px;">SuperGrok 独立订阅 $30 (≈¥200) · X Premium+ 捆绑 $40 (≈¥267)</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="tag tag-ok"><span class="dot dot-ok"></span>官网连通</span>
+              <span class="btn btn-sm btn-soft">展开步骤</span>
+            </div>
+          </summary>
+          <div class="guide-body">
+            <div style="margin-top:16px; padding:12px 16px; border-radius:10px; background:var(--ok-soft); color:var(--ok); font-size:13px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
+             <span>站内独享渠道最低 ¥70（瑶瑶 AI 商城 (yaoyao.chat) · 独享成品）</span>
+             <a href="./?vendor=xAI" style="font-weight:600; text-decoration:underline;">去卡网对比 →</a>
+           </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:16px;">
+              <span class="tag tag-muted">Stripe 国际外币卡</span><span class="tag tag-muted">Apple App Store（Grok / X iOS 客户端内购）</span><span class="tag tag-muted">Google Play 官方内购</span>
+            </div>
+            <ol class="guide-steps"><li>访问 grok.com（或在 X 官方客户端内）使用个人账号登录。</li><li>对比「SuperGrok 独立订阅」与「X Premium+」价格：如果不重度刷 X，单独订阅 SuperGrok 或走 iOS App Store 官方内购更划算。</li><li>完成支付后，可在 Grok 界面直接切换深度推理、实时 X 检索与图像/视频生成功能。</li></ol>
+            <div style="margin-top:16px; padding:14px 16px; border-radius:10px; background:var(--warn-soft); color:var(--warn); font-size:12.5px;">
+                     <strong>避坑提示</strong>
+                     <ul style="margin:6px 0 0; padding-left:18px;"><li>注意 App Store 与网页端偶尔存在抽成价差，下单前先对比两端实时标价。</li></ul>
+                   </div>
+            <div style="display:flex; gap:10px; margin-top:18px;">
+              <a class="btn btn-sm btn-primary" href="https://grok.com" target="_blank" rel="noopener noreferrer">官网订阅页</a>
+              <a class="btn btn-sm" href="https://help.x.com/en/using-x/x-premium" target="_blank" rel="noopener noreferrer">官方账单帮助</a>
+            </div>
+          </div>
+        </details>
+        <details class="guide-item" id="guide-midjourney">
+          <summary class="guide-summary">
+            <div>
+              <div style="font-size:11.5px; font-weight:600; color:var(--muted); letter-spacing:0.05em; text-transform:uppercase;">Midjourney</div>
+              <div style="font-family:var(--font-serif); font-size:19px; font-weight:600; margin-top:2px;">Midjourney Basic / Standard / Pro</div>
+              <div class="sub-text mono" style="margin-top:4px;">Basic Plan $10 (≈¥67) · Standard Plan $30 (≈¥200) · Pro Plan $60 (≈¥400)</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              
+              <span class="btn btn-sm btn-soft">展开步骤</span>
+            </div>
+          </summary>
+          <div class="guide-body">
+            <div style="margin-top:16px; padding:12px 16px; border-radius:10px; background:var(--ok-soft); color:var(--ok); font-size:13px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
+             <span>站内独享渠道最低 ¥99（DGT Store (dgtsell.com) · 独享成品）</span>
+             <a href="./?vendor=Midjourney" style="font-weight:600; text-decoration:underline;">去卡网对比 →</a>
+           </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:16px;">
+              <span class="tag tag-muted">Stripe 国际外币卡（Visa / Mastercard）</span><span class="tag tag-muted">部分地区支持 Apple Pay / Cash App Pay</span>
+            </div>
+            <ol class="guide-steps"><li>打开 midjourney.com 用 Google 或 Discord 账号登录（现在已完全支持网页端直接画图，无需折腾 Discord 指令）。</li><li>进入 Manage Subscription 选择 Basic 或 Standard 档位（年付享 8 折），在 Stripe 完成付款。</li><li>【省钱对照】如果每月只需画几十张配图，不一定非要包月 ¥72.5；也可在「AI 中转站导航」按张调用 GPT Image / Nano Banana / Flux 等生图 API，按需花几块钱即可。</li></ol>
+            <div style="margin-top:16px; padding:14px 16px; border-radius:10px; background:var(--warn-soft); color:var(--warn); font-size:12.5px;">
+                     <strong>避坑提示</strong>
+                     <ul style="margin:6px 0 0; padding-left:18px;"><li>Midjourney 订阅后若已开始消耗 Fast GPU 算力通常不支持全额退款，首次建议选月付而非直接年付。</li></ul>
+                   </div>
+            <div style="display:flex; gap:10px; margin-top:18px;">
+              <a class="btn btn-sm btn-primary" href="https://www.midjourney.com/account" target="_blank" rel="noopener noreferrer">官网订阅页</a>
+              <a class="btn btn-sm" href="https://docs.midjourney.com/docs/plans" target="_blank" rel="noopener noreferrer">官方账单帮助</a>
+            </div>
+          </div>
+        </details></div>
+      </div>
+    </section>
+
+    <section class="section section-divider learn-block" data-lsec="youtube" id="sec-youtube">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">YouTube 精选实战与官方频道</h2>
+          <span class="section-meta">自动追踪 Anthropic / OpenAI / DeepMind / Karpathy / Fireship</span>
+        </div>
+        <div class="grid-3">
+        <a class="video-card" href="https://www.youtube.com/watch?v=9HhUKEDurlc" target="_blank" rel="noopener noreferrer">
+          <div class="video-thumb">
+            <img src="https://i.ytimg.com/vi/9HhUKEDurlc/hqdefault.jpg" alt="Groktimus Tried to Buy a $90 Expansion While Playing Diablo" loading="lazy" />
+          </div>
+          <div class="video-body">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; color:var(--muted);">
+              <span style="font-weight:600; color:var(--ink-2);">Matthew Berman</span>
+              <span class="mono">2026-12-06</span>
+            </div>
+            <div class="video-title">Groktimus Tried to Buy a $90 Expansion While Playing Diablo</div>
+          </div>
+        </a>
+        <a class="video-card" href="https://www.youtube.com/watch?v=nWHyXioJVzQ" target="_blank" rel="noopener noreferrer">
+          <div class="video-thumb">
+            <img src="https://i.ytimg.com/vi/nWHyXioJVzQ/hqdefault.jpg" alt="AI News: One of the Wildest Weeks of the Year" loading="lazy" />
+          </div>
+          <div class="video-body">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; color:var(--muted);">
+              <span style="font-weight:600; color:var(--ink-2);">Matthew Berman</span>
+              <span class="mono">2026-12-05</span>
+            </div>
+            <div class="video-title">AI News: One of the Wildest Weeks of the Year</div>
+          </div>
+        </a>
+        <a class="video-card" href="https://www.youtube.com/watch?v=v_8JKG3rwQc" target="_blank" rel="noopener noreferrer">
+          <div class="video-thumb">
+            <img src="https://i.ytimg.com/vi/v_8JKG3rwQc/hqdefault.jpg" alt="How GoDaddy scales security with OpenAI Daybreak" loading="lazy" />
+          </div>
+          <div class="video-body">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; color:var(--muted);">
+              <span style="font-weight:600; color:var(--ink-2);">OpenAI</span>
+              <span class="mono">2026-12-04</span>
+            </div>
+            <div class="video-title">How GoDaddy scales security with OpenAI Daybreak</div>
+          </div>
+        </a>
+        <a class="video-card" href="https://www.youtube.com/watch?v=HyOg_PdrvGg" target="_blank" rel="noopener noreferrer">
+          <div class="video-thumb">
+            <img src="https://i.ytimg.com/vi/HyOg_PdrvGg/hqdefault.jpg" alt="Getting started with dots" loading="lazy" />
+          </div>
+          <div class="video-body">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; color:var(--muted);">
+              <span style="font-weight:600; color:var(--ink-2);">OpenAI</span>
+              <span class="mono">2026-12-04</span>
+            </div>
+            <div class="video-title">Getting started with dots</div>
+          </div>
+        </a>
+        <a class="video-card" href="https://www.youtube.com/watch?v=jB7dhzsucMs" target="_blank" rel="noopener noreferrer">
+          <div class="video-thumb">
+            <img src="https://i.ytimg.com/vi/jB7dhzsucMs/hqdefault.jpg" alt="I tried Amazon&#39;s new open-weight model... can it beat China?" loading="lazy" />
+          </div>
+          <div class="video-body">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; color:var(--muted);">
+              <span style="font-weight:600; color:var(--ink-2);">Fireship</span>
+              <span class="mono">2026-12-04</span>
+            </div>
+            <div class="video-title">I tried Amazon&#39;s new open-weight model... can it beat China?</div>
+          </div>
+        </a>
+        <a class="video-card" href="https://www.youtube.com/watch?v=3fdXzARBH3s" target="_blank" rel="noopener noreferrer">
+          <div class="video-thumb">
+            <img src="https://i.ytimg.com/vi/3fdXzARBH3s/hqdefault.jpg" alt="How 1 photo can teach a robot a brand-new task" loading="lazy" />
+          </div>
+          <div class="video-body">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; color:var(--muted);">
+              <span style="font-weight:600; color:var(--ink-2);">Google DeepMind</span>
+              <span class="mono">2026-12-04</span>
+            </div>
+            <div class="video-title">How 1 photo can teach a robot a brand-new task</div>
+          </div>
+        </a>
+        <a class="video-card" href="https://www.youtube.com/watch?v=XIuZWuY_MB0" target="_blank" rel="noopener noreferrer">
+          <div class="video-thumb">
+            <img src="https://i.ytimg.com/vi/XIuZWuY_MB0/hqdefault.jpg" alt="AI, jobs and the future of the economy" loading="lazy" />
+          </div>
+          <div class="video-body">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; color:var(--muted);">
+              <span style="font-weight:600; color:var(--ink-2);">Google DeepMind</span>
+              <span class="mono">2026-12-03</span>
+            </div>
+            <div class="video-title">AI, jobs and the future of the economy</div>
+          </div>
+        </a>
+        <a class="video-card" href="https://www.youtube.com/watch?v=_uakNjlJ718" target="_blank" rel="noopener noreferrer">
+          <div class="video-thumb">
+            <img src="https://i.ytimg.com/vi/_uakNjlJ718/hqdefault.jpg" alt="Did AI just crack the 49 year old math that secures the internet?" loading="lazy" />
+          </div>
+          <div class="video-body">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; color:var(--muted);">
+              <span style="font-weight:600; color:var(--ink-2);">Fireship</span>
+              <span class="mono">2026-12-02</span>
+            </div>
+            <div class="video-title">Did AI just crack the 49 year old math that secures the internet?</div>
+          </div>
+        </a>
+        <a class="video-card" href="https://www.youtube.com/watch?v=sof3vW4mHTs" target="_blank" rel="noopener noreferrer">
+          <div class="video-thumb">
+            <img src="https://i.ytimg.com/vi/sof3vW4mHTs/hqdefault.jpg" alt="The making of Anthropic" loading="lazy" />
+          </div>
+          <div class="video-body">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; color:var(--muted);">
+              <span style="font-weight:600; color:var(--ink-2);">Anthropic</span>
+              <span class="mono">2026-11-19</span>
+            </div>
+            <div class="video-title">The making of Anthropic</div>
+          </div>
+        </a></div>
+      </div>
+    </section>
+
+    <section class="section section-divider learn-block" data-lsec="agent" id="sec-agent">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Agent 与工具实战技巧</h2>
+          <span class="section-meta">Claude Code · Codex · Cursor · MCP · 缓存降本</span>
+        </div>
+        <div class="grid-2">
+      <article class="card" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="tag tag-accent">省钱核心</span>
+        </div>
+        <h3 style="margin:0; font-family:var(--font-serif); font-size:18px; font-weight:600; line-height:1.4;">Prompt Caching 降本 80%：长任务为什么必须看“缓存读”单价</h3>
+        <p style="margin:0; font-size:13.5px; color:var(--ink-2);">在 Claude Code、Cursor 或自建 Agent 里，系统提示词与仓库上下文每轮都在重复发送。保持前缀稳定、避免在 system prompt 中塞入动态时间，可让 75%–90% 输入直接命中缓存读（通常仅为原价 1 折）。</p>
+        <ul style="margin:4px 0 0; padding-left:18px; font-size:13px; color:var(--muted); line-height:1.7;">
+          <li>长任务选中转站前，到「中转站」勾选“仅看公开缓存价”，重点核对缓存读与缓存写倍率</li><li>单次会话超过 100K 上下文且切换主题时，主动开新会话或执行 /compact 释放无效上下文</li>
+        </ul>
+        <div style="margin-top:auto; padding-top:8px;">
+                 <a class="row-link" href="./relays.html">去对比中转缓存价 →</a>
+               </div>
+      </article>
+      <article class="card" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="tag tag-accent">多模型省钱</span>
+        </div>
+        <h3 style="margin:0; font-family:var(--font-serif); font-size:18px; font-weight:600; line-height:1.4;">普通人最省钱的模型分工表：别拿旗舰模型干脏活累活</h3>
+        <p style="margin:0; font-size:13.5px; color:var(--ink-2);">把所有任务全扔给 Claude Opus / GPT Pro 是最烧钱的用法。按“检索/草稿 → 编码重构 → 终审决策”三段路由，实测月账单可压缩 60%–75% 且速度更快。</p>
+        <ul style="margin:4px 0 0; padding-left:18px; font-size:13px; color:var(--muted); line-height:1.7;">
+          <li>日常问答 / 长文档初读 / 翻译 / 写脚本：优先 DeepSeek / Gemini Flash / 智谱 GLM（极低单价 + 高速）</li><li>多文件架构重构 / 难啃的 Bug / 关键代码审查：再切 Claude Fable / Opus / Sonnet 或 GPT 旗舰</li>
+        </ul>
+        <div style="margin-top:auto; padding-top:8px;">
+                 <a class="row-link" href="./models.html">看各模型榜单与价格 →</a>
+               </div>
+      </article>
+      <article class="card" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="tag tag-accent">Claude Code</span>
+        </div>
+        <h3 style="margin:0; font-family:var(--font-serif); font-size:18px; font-weight:600; line-height:1.4;">Claude Code 提效三件套：CLAUDE.md + Plan 先行 + 单测闭环</h3>
+        <p style="margin:0; font-size:13.5px; color:var(--ink-2);">把目录结构、构建/测试命令和代码规范写进根目录 CLAUDE.md，复杂改动先切 Plan 模式对齐方案再写代码，能大幅减少返工与无效 Token 燃烧。</p>
+        <ul style="margin:4px 0 0; padding-left:18px; font-size:13px; color:var(--muted); line-height:1.7;">
+          <li>接入第三方中转站只需配置 ANTHROPIC_BASE_URL 与 ANTHROPIC_API_KEY 两个环境变量</li><li>大改前要求模型先跑一遍单测建立基线，修改后强制复跑验证，避免“改好 A 弄坏 B”</li>
+        </ul>
+        <div style="margin-top:auto; padding-top:8px;">
+                 <a class="row-link" href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank" rel="noopener noreferrer">官方文档 →</a>
+               </div>
+      </article>
+      <article class="card" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="tag tag-accent">Codex / Cursor</span>
+        </div>
+        <h3 style="margin:0; font-family:var(--font-serif); font-size:18px; font-weight:600; line-height:1.4;">Codex Responses 接口与 Cursor 账单封顶避坑指南</h3>
+        <p style="margin:0; font-size:13.5px; color:var(--ink-2);">新版 OpenAI Codex CLI 已切至 /v1/responses 流式协议，挑选第三方中转时需确认支持 Responses 接口；Cursor 用户务必在 Billing 页面设置 Spend Limit，避免月底超额扣爆信用卡。</p>
+        <ul style="margin:4px 0 0; padding-left:18px; font-size:13px; color:var(--muted); line-height:1.7;">
+          <li>中转站接入 Codex 前，先小额充 ¥10–¥20 实测 Responses 工具调用与长流式是否断连</li><li>Cursor 套餐额度用完后，可直接切到 Cline / Roo Code + 便宜中转站继续按量跑</li>
+        </ul>
+        <div style="margin-top:auto; padding-top:8px;">
+                 <a class="row-link" href="https://docs.cursor.com/" target="_blank" rel="noopener noreferrer">Cursor 文档 →</a>
+               </div>
+      </article>
+      <article class="card" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="tag tag-accent">MCP 生态</span>
+        </div>
+        <h3 style="margin:0; font-family:var(--font-serif); font-size:18px; font-weight:600; line-height:1.4;">用 MCP 把浏览器、数据库与本地文档接进你的日常 Agent</h3>
+        <p style="margin:0; font-size:13.5px; color:var(--ink-2);">与其手动来回复制粘贴网页和表格，不如通过标准 MCP Server 给 Claude / Cursor / Antigravity 挂上只读数据库、浏览器与文档工具，把高频操作沉淀成固定流程。</p>
+        <ul style="margin:4px 0 0; padding-left:18px; font-size:13px; color:var(--muted); line-height:1.7;">
+          <li>遵循最小权限原则：生产库只给只读凭证，删改操作保留人工二次确认</li><li>只装 2–4 个真正高频的 MCP 工具即可，挂太多闲置工具 Schema 反而每轮白白烧输入 Token</li>
+        </ul>
+        <div style="margin-top:auto; padding-top:8px;">
+                 <a class="row-link" href="https://modelcontextprotocol.io/" target="_blank" rel="noopener noreferrer">MCP 规范 →</a>
+               </div>
+      </article>
+      <article class="card" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="tag tag-accent">号商防坑</span>
+        </div>
+        <h3 style="margin:0; font-family:var(--font-serif); font-size:18px; font-weight:600; line-height:1.4;">卡网买成品号 / 代充 / 家庭组的 5 条防封与接管铁律</h3>
+        <p style="margin:0; font-size:13.5px; color:var(--ink-2);">第三方号商便宜但水深，核心区分在于“原号正规直充 &gt; 独享实付成品 &gt; 家庭组拼车 &gt; 短期日抛”，买前看清是否带官方账单与掉单质保口径。</p>
+        <ul style="margin:4px 0 0; padding-left:18px; font-size:13px; color:var(--muted); line-height:1.7;">
+          <li>买独享成品号到手后，第一时间改密码、换绑辅助邮箱并开启 2FA 双重验证</li><li>登录 Claude / ChatGPT 保持干净固定节点（避免频繁跨国跳 IP），重要项目代码与隐私资料不放拼车号</li>
+        </ul>
+        <div style="margin-top:auto; padding-top:8px;">
+                 <a class="row-link" href="./">回首页按档位比价 →</a>
+               </div>
+      </article></div>
+      </div>
+    </section>
+
+    <section class="section section-divider learn-block" data-lsec="github" id="sec-github">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">GitHub 极品开源 AI / Agent 项目精选</h2>
+          <span class="section-meta">中文深度简介 · 实时同步 Stars 与近期活跃度</span>
+        </div>
+        <div class="pill-strip" id="gh-cat-pills" style="margin-bottom:20px;"><button type="button" class="pill active" data-ghcat="all">全部开源 (38)</button><button type="button" class="pill" data-ghcat="AI 编程 &amp; Agent">AI 编程 &amp; Agent (8)</button><button type="button" class="pill" data-ghcat="MCP &amp; 浏览器">MCP &amp; 浏览器 (6)</button><button type="button" class="pill" data-ghcat="客户端 &amp; 工作流">客户端 &amp; 工作流 (7)</button><button type="button" class="pill" data-ghcat="网关 &amp; 本地推理">网关 &amp; 本地推理 (6)</button><button type="button" class="pill" data-ghcat="生图语音文档">生图语音文档 (5)</button><button type="button" class="pill" data-ghcat="近 30 天新星">近 30 天新星 (6)</button></div>
+        <div class="grid-2" id="gh-repo-grid">
+            <a class="site-card gh-repo-card" data-ghcat="AI 编程 &amp; Agent" href="https://github.com/anthropics/claude-code" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">anthropics/claude-code</div>
+                <span class="tag tag-muted mono">★ 158.4k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">Anthropic 官方命令行 AI 编程 Agent，能直接读懂整库代码、自主改多文件、跑单测并提交 PR，原生支持 MCP 工具与 Skills。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">全栈工程重构 / 复杂 Bug 排查</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>AI 编程 &amp; Agent · TypeScript</span>
+                <span class="mono">2026-12-06</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card" data-ghcat="AI 编程 &amp; Agent" href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">openai/codex</div>
+                <span class="tag tag-muted mono">★ 137.5k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">OpenAI 官方开源的轻量终端编程 Agent，内置本地沙箱命令审批与 Responses API，适合高频修 Bug、写脚本和自动化 PR。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">ChatGPT Plus/Pro 搭配 CLI 写代码</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>AI 编程 &amp; Agent · Rust</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card" data-ghcat="AI 编程 &amp; Agent" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">google-gemini/gemini-cli</div>
+                <span class="tag tag-muted mono">★ 109.7k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">Google 官方开源终端 Agent，直接调用 Gemini 1M 超长上下文并自带日常免费额度，非常适合大型代码库阅读与长文档审计。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">免费日常 CLI / 超大仓库检索</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>AI 编程 &amp; Agent · TypeScript</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card" data-ghcat="AI 编程 &amp; Agent" href="https://github.com/cline/cline" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">cline/cline</div>
+                <span class="tag tag-muted mono">★ 72.1k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">VS Code 口碑顶流的开源自主编程插件，每一步改文件与终端执行均可逐步审核，支持自由填任意中转站或本地模型，不绑订阅。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">VS Code 接中转站按量写代码</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>AI 编程 &amp; Agent · TypeScript</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card" data-ghcat="AI 编程 &amp; Agent" href="https://github.com/RooCodeInc/Roo-Code" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">RooCodeInc/Roo-Code</div>
+                <span class="tag tag-muted mono">★ 24.2k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">从 Cline 分支进化而来的多角色编程助手，内置架构师 / 编码 / 调试角色自动切换与自定义指令，拆解大需求比单角色更稳。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">多角色分工开发 / 自定义规则</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>AI 编程 &amp; Agent · TypeScript</span>
+                <span class="mono">2026-05-15</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card" data-ghcat="AI 编程 &amp; Agent" href="https://github.com/Aider-AI/aider" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">Aider-AI/aider</div>
+                <span class="tag tag-muted mono">★ 50.4k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">极客最爱的 Git 原生终端结对编程工具，自动按语义生成精准 Commit，省 Token 且支持“架构模型 + 编码模型”双模型混搭。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">极客低成本终端开发 / Git 自动提交</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>AI 编程 &amp; Agent · Python</span>
+                <span class="mono">2026-05-22</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card" data-ghcat="AI 编程 &amp; Agent" href="https://github.com/All-Hands-AI/OpenHands" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">All-Hands-AI/OpenHands</div>
+                <span class="tag tag-muted mono">★ 58.0k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">开源全自动软件工程师（原 OpenDevin），自带 Docker 隔离沙箱、终端与浏览器控制，可无人值守完成端到端 Issue 修复。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">自动化 Issue 修复 / 沙箱 Agent</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>AI 编程 &amp; Agent · Python</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card" data-ghcat="AI 编程 &amp; Agent" href="https://github.com/sst/opencode" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">sst/opencode</div>
+                <span class="tag tag-muted mono">★ 22.0k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">高颜值开源终端 AI 编程客户端，支持 Claude / OpenAI / Gemini / DeepSeek 等数十家供应商无缝切换，并原生集成 LSP 跳转。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">开源平替 Claude Code / 多模型切换</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>AI 编程 &amp; Agent · Go</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card" data-ghcat="MCP &amp; 浏览器" href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">modelcontextprotocol/servers</div>
+                <span class="tag tag-muted mono">★ 92.6k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">Anthropic 官方 MCP Server 标准参考实现库，一行配置即可让 AI 拥有读写文件、操作 Git、查 PostgreSQL、抓取网页等能力。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">给 Claude / Cursor 挂载官方基础工具</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>MCP &amp; 浏览器 · TypeScript</span>
+                <span class="mono">2026-12-05</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card" data-ghcat="MCP &amp; 浏览器" href="https://github.com/punkpeye/awesome-mcp-servers" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">punkpeye/awesome-mcp-servers</div>
+                <span class="tag tag-muted mono">★ 98.9k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">全网最全的 MCP 生态索引导航，按场景整理了数百个现成插件，涵盖数据库、浏览器自动化、Figma、Notion、飞书与运维监控。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">找现成 MCP 插件一键接入</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>MCP &amp; 浏览器 · Markdown</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card" data-ghcat="MCP &amp; 浏览器" href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">browser-use/browser-use</div>
+                <span class="tag tag-muted mono">★ 123.0k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">让大模型真正“看懂网页并动手操作”的爆款浏览器 Agent 框架，自动点按钮、填表单、翻页采集数据，做电商/比价自动化极强。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">浏览器 RPA / 自动填表与竞品巡检</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>MCP &amp; 浏览器 · Python</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card" data-ghcat="MCP &amp; 浏览器" href="https://github.com/affaan-m/everything-claude-code" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">affaan-m/everything-claude-code</div>
+                <span class="tag tag-muted mono">★ 12.0k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">社区实战派整理的 Claude Code 高级工程配置集，收录大量可直接抄作业的 Skills、Hooks 守卫、子代理编排与省 Token 模板。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">Claude Code 进阶提效配置</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>MCP &amp; 浏览器 · Markdown</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card" data-ghcat="MCP &amp; 浏览器" href="https://github.com/obra/superpowers" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">obra/superpowers</div>
+                <span class="tag tag-muted mono">★ 334.3k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">把头脑风暴、方案设计、TDD 测试驱动开发与系统排查固化成标准 Agent Skills，显著减少 AI 盲目乱改代码的通病。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">规范化 Agent 工程纪律</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>MCP &amp; 浏览器 · Shell</span>
+                <span class="mono">2026-11-28</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card" data-ghcat="MCP &amp; 浏览器" href="https://github.com/bytedance/deer-flow" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">bytedance/deer-flow</div>
+                <span class="tag tag-muted mono">★ 86.2k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">字节跳动开源的 Deep Research 深度研究多智能体框架，自动拆题、联网检索、执行 Python 分析并输出带引用的研报或播客稿。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">私有化 Deep Research / 深度调研报告</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>MCP &amp; 浏览器 · Python</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card" data-ghcat="客户端 &amp; 工作流" href="https://github.com/CherryHQ/cherry-studio" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">CherryHQ/cherry-studio</div>
+                <span class="tag tag-muted mono">★ 54.2k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">国人打造的超高颜值全平台桌面 AI 客户端，一站接入各大中转站、国产模型与本地 Ollama，自带本地知识库 RAG、翻译与生图。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">普通用户/开发者主力桌面套壳客户端</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>客户端 &amp; 工作流 · TypeScript</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card" data-ghcat="客户端 &amp; 工作流" href="https://github.com/lobehub/lobe-chat" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">lobehub/lobe-chat</div>
+                <span class="tag tag-muted mono">★ 62.0k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">现代开源多模型对话与 Agent 平台，支持插件市场、语音通话、Artifacts 实时渲染与私有化部署，适合个人与小团队自建。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">自建全功能团队 AI 工作台</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>客户端 &amp; 工作流 · TypeScript</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card" data-ghcat="客户端 &amp; 工作流" href="https://github.com/open-webui/open-webui" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">open-webui/open-webui</div>
+                <span class="tag tag-muted mono">★ 160.5k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">开源自托管私有 ChatGPT 界面的行业标杆，无缝连接 Ollama 与 OpenAI 兼容中转站，支持联网搜索、文档问答与权限管理。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">Docker 一键自建私有 ChatGPT</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>客户端 &amp; 工作流 · Svelte</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card" data-ghcat="客户端 &amp; 工作流" href="https://github.com/langgenius/dify" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">langgenius/dify</div>
+                <span class="tag tag-muted mono">★ 162.6k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">最受欢迎的开源可视化 LLM 工作流与 Agent 搭建平台，拖拉拽就能做出带知识库、工具调用与 API 发布的生产级 AI 应用。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">零代码搭建企业客服/知识库工作流</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>客户端 &amp; 工作流 · Python</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card" data-ghcat="客户端 &amp; 工作流" href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">n8n-io/n8n</div>
+                <span class="tag tag-muted mono">★ 213.4k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">开发者最爱的开源自动化工作流引擎，内置 400+ 应用连接器与 AI Agent 节点，把定时抓取、AI 总结、微信/飞书推送串成闭环。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">定时 AI 日报 / 跨平台业务自动化</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>客户端 &amp; 工作流 · TypeScript</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card" data-ghcat="客户端 &amp; 工作流" href="https://github.com/infiniflow/ragflow" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">infiniflow/ragflow</div>
+                <span class="tag tag-muted mono">★ 95.3k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">主打深度文档理解的开源 RAG 引擎，对复杂多栏 PDF、财报表格和扫描件解析精度极高，回答自带原文高亮溯源。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">企业级财报/合同/PDF 知识库问答</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>客户端 &amp; 工作流 · Go</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card hidden" data-ghcat="客户端 &amp; 工作流" href="https://github.com/HKUDS/LightRAG" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">HKUDS/LightRAG</div>
+                <span class="tag tag-muted mono">★ 41.1k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">港大开源的轻量级知识图谱 RAG 框架，用不到传统 GraphRAG 十分之一的 Token 成本实现跨文档关联推理与高速检索。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">低成本图谱 RAG / 长篇资料关联分析</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>客户端 &amp; 工作流 · Python</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card hidden" data-ghcat="网关 &amp; 本地推理" href="https://github.com/QuantumNous/new-api" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">QuantumNous/new-api</div>
+                <span class="tag tag-muted mono">★ 53.1k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">市面上绝大多数 AI 中转站使用的开源聚合网关，支持 OpenAI/Claude/Gemini/国产模型统一转发、倍率计费、分组限流与多渠道容灾。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">自建团队 API 中转站 / 多 Key 负载均衡</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>网关 &amp; 本地推理 · Go</span>
+                <span class="mono">2026-12-06</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card hidden" data-ghcat="网关 &amp; 本地推理" href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">BerriAI/litellm</div>
+                <span class="tag tag-muted mono">★ 64.7k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">统一 100+ 模型厂商的开源代理网关与 Python SDK，自带团队预算封顶、自动降级重试与实时成本审计面板。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">企业多模型统一接入与成本风控</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>网关 &amp; 本地推理 · Python</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card hidden" data-ghcat="网关 &amp; 本地推理" href="https://github.com/ollama/ollama" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">ollama/ollama</div>
+                <span class="tag tag-muted mono">★ 189.5k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">一行命令在自己电脑本地跑 DeepSeek、Qwen、Gemma、Llama 等开源大模型的工具，零配置、断网可用且完全保护隐私。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">Mac/PC 本地一键跑开源模型</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>网关 &amp; 本地推理 · Go</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card hidden" data-ghcat="网关 &amp; 本地推理" href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">vllm-project/vllm</div>
+                <span class="tag tag-muted mono">★ 98.4k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">工业界标准的高吞吐大模型推理服务引擎，靠 PagedAttention 将显存利用率与并发速度拉满，私有化 GPU 部署必备。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">GPU 服务器高并发部署开源大模型</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>网关 &amp; 本地推理 · Python</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card hidden" data-ghcat="网关 &amp; 本地推理" href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">ggml-org/llama.cpp</div>
+                <span class="tag tag-muted mono">★ 138.0k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">纯 C/C++ 编写的跨平台量化推理底座，支持苹果 M 系列统一内存与消费级显卡混跑，几乎所有本地运行工具都在底层依赖它。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">极致轻量量化推理 / 端侧部署</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>网关 &amp; 本地推理 · C++</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card hidden" data-ghcat="网关 &amp; 本地推理" href="https://github.com/deepseek-ai/DeepSeek-V3" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">deepseek-ai/DeepSeek-V3</div>
+                <span class="tag tag-muted mono">★ 105.0k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">国产开源大模型里程碑项目，以稀疏 MoE 架构把旗舰级推理与代码能力打到闭源价格零头，配套完整论文与 FP8 工程实践。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">低成本高智商开源模型研究与部署</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>网关 &amp; 本地推理 · Python</span>
+                <span class="mono">2025-08-28</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card hidden" data-ghcat="生图语音文档" href="https://github.com/comfyanonymous/ComfyUI" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">comfyanonymous/ComfyUI</div>
+                <span class="tag tag-muted mono">★ 80.0k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">最强大的开源节点式 AI 生图与视频工作流引擎，第一时间支持 Flux、Wan、Seedream 等前沿视觉模型，电商与设计团队标配。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">可控 AI 绘画 / 批量电商出图与视频流</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>生图语音文档 · Python</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card hidden" data-ghcat="生图语音文档" href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">microsoft/markitdown</div>
+                <span class="tag tag-muted mono">★ 200.2k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">微软开源全能文档转 Markdown 利器，把 PDF、PPT、Word、Excel、图片和音频一键洗成干净的 LLM 友好文本。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">喂给大模型前一键清洗各类办公文件</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>生图语音文档 · Python</span>
+                <span class="mono">2026-12-03</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card hidden" data-ghcat="生图语音文档" href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">firecrawl/firecrawl</div>
+                <span class="tag tag-muted mono">★ 217.9k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">专为 AI Agent 设计的开源网页抓取与结构化提取引擎，绕开脏 HTML 噪声，直接把整站输出为干净 Markdown 或 JSON Schema。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">给 Agent 喂高质量网页数据 / 竞品监控</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>生图语音文档 · TypeScript</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card hidden" data-ghcat="生图语音文档" href="https://github.com/RVC-Boss/GPT-SoVITS" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">RVC-Boss/GPT-SoVITS</div>
+                <span class="tag tag-muted mono">★ 48.0k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">开源高拟真少样本语音克隆与 TTS 引擎，仅需 5 秒干声素材就能克隆自然音色并支持中英日跨语种配音。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">短视频口播配音 / 本地语音克隆</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>生图语音文档 · Python</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card hidden" data-ghcat="生图语音文档" href="https://github.com/f/awesome-chatgpt-prompts" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">f/awesome-chatgpt-prompts</div>
+                <span class="tag tag-muted mono">★ 128.0k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">长期高活跃的高质量 System Prompt 模板库，适合速查各行业角色设定、结构化输出约束与提示词拆解思路。</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">快速复用各岗位提示词骨架</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>生图语音文档 · HTML</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card hidden" data-ghcat="近 30 天新星" href="https://github.com/erkamyaman/rust-anything" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">erkamyaman/rust-anything</div>
+                <span class="tag tag-muted mono">★ 14.9k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">近 30 天高星 AI 编程/代码代理项目：Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, J</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">AI 编程提效新工具</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>近 30 天新星 · Rust</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card hidden" data-ghcat="近 30 天新星" href="https://github.com/ersinkoc/phonebox" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">ersinkoc/phonebox</div>
+                <span class="tag tag-muted mono">★ 13.5k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">近 30 天高星 AI 编程/代码代理项目：Turn an old Android phone into a customizable desk panel and touch control deck for Windows, Linux and macOS. </div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">AI 编程提效新工具</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>近 30 天新星 · JavaScript</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card hidden" data-ghcat="近 30 天新星" href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">wrong-nebula/sculta</div>
+                <span class="tag tag-muted mono">★ 12.4k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">近 30 天高星 MCP / Agent Skill 生态工具：A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP se</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">MCP / Skill 扩展工具</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>近 30 天新星 · Rust</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card hidden" data-ghcat="近 30 天新星" href="https://github.com/EL4CTEO/fast-anything" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">EL4CTEO/fast-anything</div>
+                <span class="tag tag-muted mono">★ 6.9k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">近 30 天高星 AI 编程/代码代理项目：Don&#39;t rewrite it in Rust. Rewrite the 5% that&#39;s slow: profile your app, port the hot functions with your codin</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">AI 编程提效新工具</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>近 30 天新星 · Rust</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card hidden" data-ghcat="近 30 天新星" href="https://github.com/alesha-pro/llm.asm" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">alesha-pro/llm.asm</div>
+                <span class="tag tag-muted mono">★ 6.5k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">近 30 天高星 AI 开源项目：Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single R</div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">开源 AI 新秀</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>近 30 天新星 · Assembly</span>
+                <span class="mono">2026-12-06</span>
+              </div>
+            </a>
+            <a class="site-card gh-repo-card hidden" data-ghcat="近 30 天新星" href="https://github.com/simplexai-labs/linger" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div class="row-title mono" style="font-size:14px;">simplexai-labs/linger</div>
+                <span class="tag tag-muted mono">★ 6.3k</span>
+              </div>
+              <div style="font-size:13.5px; color:var(--ink-2); line-height:1.6;">近 30 天高星智能体编排框架：Linger is An Open-Source Personal Agent That Runs Fully on Your PC.  We aim to break Big Tech’s grip on AI by </div>
+              <div style="margin-top:2px;"><span class="tag tag-accent">多智能体工作流</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; color:var(--muted);">
+                <span>近 30 天新星 · TypeScript</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+            </a></div>
+        <div class="expand-bar" id="gh-expand-bar">
+                 <span class="expand-meta" id="gh-expand-meta">已展示 20 / 38 个项目</span>
+                 <button type="button" class="btn btn-sm btn-soft" id="gh-more-btn">展开全部 (38)</button>
+               </div>
+      </div>
+    </section>
+
+    <section class="section section-divider learn-block" data-lsec="cases" id="sec-cases">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">X 与社区实战案例精析</h2>
+          <span class="section-meta">高密度中文拆解 + 实时社区热议</span>
+        </div>
+        <div class="grid-2" style="margin-bottom:24px;">
+        <a class="card" href="https://docs.anthropic.com/en/docs/claude-code/common-workflows" target="_blank" rel="noopener noreferrer" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="tag tag-accent">Claude Code</span>
+            <span class="sub-text mono">▲ 1240</span>
+          </div>
+          <h3 style="margin:0; font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.4;">用 git worktree 同时开 3 个 Claude Code 并行开发，需求交付提速 3 倍</h3>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">给前端 UI、后端接口、单元测试各建独立 git worktree 目录，3 个终端并行推进互不覆盖文件，主分支只做最终审查合并，是目前海外工程师最高赞的实战范式。</p>
+          <div class="sub-text" style="margin-top:auto; padding-top:4px;">X 工程实战 · 查看原文 →</div>
+        </a>
+        <a class="card" href="https://github.com/CherryHQ/cherry-studio" target="_blank" rel="noopener noreferrer" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="tag tag-accent">个人降本</span>
+            <span class="sub-text mono">▲ 980</span>
+          </div>
+          <h3 style="margin:0; font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.4;">普通用户放弃 3 个 $20 月订阅：Cherry Studio + 中转站按量月均仅花 ¥38</h3>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">如果每天只聊 20–40 轮、偶尔写代码，同时开 ChatGPT Plus + Claude Pro + Gemini Pro 每月要花 ¥435；改用开源桌面端 Cherry Studio 接透明中转站，按量实测月省 ¥390+。</p>
+          <div class="sub-text" style="margin-top:auto; padding-top:4px;">社区省钱案例 · 查看原文 →</div>
+        </a>
+        <a class="card" href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener noreferrer" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="tag tag-accent">Gemini 1M</span>
+            <span class="sub-text mono">▲ 860</span>
+          </div>
+          <h3 style="margin:0; font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.4;">把整套财报 PDF + 历史纪要一次性塞进 Gemini 1M 上下文做交叉核验</h3>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">传统切块 RAG 容易遗漏附注和跨页关联，借助 MarkItDown 洗成 Markdown 后整包喂给 Gemini 1M 长上下文，直接定位前后口径矛盾点并输出页码引用。</p>
+          <div class="sub-text" style="margin-top:auto; padding-top:4px;">X 工程实战 · 查看原文 →</div>
+        </a>
+        <a class="card" href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener noreferrer" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="tag tag-accent">n8n + DeepSeek</span>
+            <span class="sub-text mono">▲ 790</span>
+          </div>
+          <h3 style="margin:0; font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.4;">用 n8n + Firecrawl + DeepSeek 零成本搭每日竞品价格与舆情简报</h3>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">每天早 8 点定时抓竞品更新页，Firecrawl 洗成干净 Markdown 后交 DeepSeek 提取价格/功能差异，自动推送到飞书/微信群，单日 API 成本不到 ¥0.2。</p>
+          <div class="sub-text" style="margin-top:auto; padding-top:4px;">自动化案例 · 查看原文 →</div>
+        </a>
+        <a class="card" href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener noreferrer" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="tag tag-accent">Browser Agent</span>
+            <span class="sub-text mono">▲ 720</span>
+          </div>
+          <h3 style="margin:0; font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.4;">用 browser-use 替代脆弱 Selenium 脚本：页面改版不再天天报错</h3>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">面对频繁改 DOM 结构的后台系统，传统 CSS 选择器一改就挂；用 browser-use 结合视觉与无障碍树，直接按自然语言指令完成巡检、导出与核对。</p>
+          <div class="sub-text" style="margin-top:auto; padding-top:4px;">X 工程实战 · 查看原文 →</div>
+        </a>
+        <a class="card" href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener noreferrer" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="tag tag-accent">MCP + SQL</span>
+            <span class="sub-text mono">▲ 650</span>
+          </div>
+          <h3 style="margin:0; font-family:var(--font-serif); font-size:17px; font-weight:600; line-height:1.4;">给 Cursor 挂只读 PostgreSQL MCP：一句话定位线上慢查询与索引缺失</h3>
+          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.65;">不再手工复制表结构和 EXPLAIN 结果，通过只读 MCP Server 让 AI 直接查系统表统计信息、对比执行计划并给出可落地的复合索引迁移脚本。</p>
+          <div class="sub-text" style="margin-top:auto; padding-top:4px;">开发者实战 · 查看原文 →</div>
+        </a></div>
+        <div class="table-card">
+          <table class="clean-table">
+            <thead>
+              <tr><th>来源</th><th>实时社区讨论</th><th class="num-right">热度</th><th class="num-right">原文</th></tr>
+            </thead>
+            <tbody>
+        <tr>
+          <td><span class="tag tag-muted">HN 实时热议</span></td>
+          <td>
+            <a href="https://thereallo.dev/blog/claude-code-prompt-steganography" target="_blank" rel="noopener noreferrer" class="row-title" style="display:block;">Claude Code is steganographically marking requests</a>
+            <div class="sub-text mono">2026-06-30 · 750 讨论</div>
+          </td>
+          <td class="num-right mono" style="color:var(--ink-2); font-weight:600;">▲ 2445</td>
+          <td class="num-right"><a class="row-link" href="https://thereallo.dev/blog/claude-code-prompt-steganography" target="_blank" rel="noopener noreferrer">阅读</a></td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-muted">HN 实时热议</span></td>
+          <td>
+            <a href="https://www.anthropic.com/news/claude-3-7-sonnet" target="_blank" rel="noopener noreferrer" class="row-title" style="display:block;">Claude 3.7 Sonnet and Claude Code</a>
+            <div class="sub-text mono">2025-02-24 · 963 讨论</div>
+          </td>
+          <td class="num-right mono" style="color:var(--ink-2); font-weight:600;">▲ 2127</td>
+          <td class="num-right"><a class="row-link" href="https://www.anthropic.com/news/claude-3-7-sonnet" target="_blank" rel="noopener noreferrer">阅读</a></td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-accent">X 实时热议</span></td>
+          <td>
+            <a href="https://twitter.com/Fried_rice/status/2038894956459290963" target="_blank" rel="noopener noreferrer" class="row-title" style="display:block;">Claude Code&#39;s source code has been leaked via a map file in their NPM registry</a>
+            <div class="sub-text mono">2026-03-31 · 1022 讨论</div>
+          </td>
+          <td class="num-right mono" style="color:var(--ink-2); font-weight:600;">▲ 2095</td>
+          <td class="num-right"><a class="row-link" href="https://twitter.com/Fried_rice/status/2038894956459290963" target="_blank" rel="noopener noreferrer">阅读</a></td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-muted">HN 实时热议</span></td>
+          <td>
+            <a href="https://github.com/anthropics/claude-code/issues/107757" target="_blank" rel="noopener noreferrer" class="row-title" style="display:block;">Claude Code sends your email address to websites</a>
+            <div class="sub-text mono">2026-11-05 · 530 讨论</div>
+          </td>
+          <td class="num-right mono" style="color:var(--ink-2); font-weight:600;">▲ 1616</td>
+          <td class="num-right"><a class="row-link" href="https://github.com/anthropics/claude-code/issues/107757" target="_blank" rel="noopener noreferrer">阅读</a></td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-muted">HN 实时热议</span></td>
+          <td>
+            <a href="https://mksg.lu/blog/context-mode" target="_blank" rel="noopener noreferrer" class="row-title" style="display:block;">MCP server that reduces Claude Code context consumption by 98%</a>
+            <div class="sub-text mono">2026-02-28 · 107 讨论</div>
+          </td>
+          <td class="num-right mono" style="color:var(--ink-2); font-weight:600;">▲ 570</td>
+          <td class="num-right"><a class="row-link" href="https://mksg.lu/blog/context-mode" target="_blank" rel="noopener noreferrer">阅读</a></td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-muted">HN 实时热议</span></td>
+          <td>
+            <a href="https://openai.com/index/unrolling-the-codex-agent-loop/" target="_blank" rel="noopener noreferrer" class="row-title" style="display:block;">Unrolling the Codex agent loop</a>
+            <div class="sub-text mono">2026-01-23 · 208 讨论</div>
+          </td>
+          <td class="num-right mono" style="color:var(--ink-2); font-weight:600;">▲ 456</td>
+          <td class="num-right"><a class="row-link" href="https://openai.com/index/unrolling-the-codex-agent-loop/" target="_blank" rel="noopener noreferrer">阅读</a></td>
+        </tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <div>模探 MoTan · 更新于 12-08 02:09 · 汇率 1 USD = ¥6.674 · 公开数据定时抓取，无竞价排名</div>
+        <div class="footer-links">
+          <a href="./">卡网比价</a>
+          <a href="./relays.html">中转站</a>
+          <a href="./models.html">模型榜单</a>
+          <a href="./learn.html">每日精选</a>
+          <a href="./submit.html">商家收录</a>
+        </div>
+      </div>
+      <div class="footer-contact-bar">
+        <div class="contact-row">
+          <span style="color:var(--muted);">渠道收录 / 报错反馈 / 联系站长：</span>
+          <a class="contact-chip" href="https://t.me/lucious21" target="_blank" rel="noopener noreferrer" title="Telegram 联系站长">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Telegram @lucious21
+          </a>
+          <button type="button" class="contact-chip copy-qq-btn" data-qq="2065591258" title="点击复制 QQ 号">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="qq-label">QQ 2065591258</span>
+          </button>
+        </div>
+        <div class="contact-row">
+          <a class="contact-chip" href="https://github.com/misty1999sd/motan-ai-radar" target="_blank" rel="noopener noreferrer" title="访问 GitHub 开源仓库">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            GitHub 开源
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>(function(){var btn=document.getElementById('theme-toggle');if(btn){btn.addEventListener('click',function(){var cur=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem('motan_theme',next);}catch(e){}});}document.querySelectorAll('.copy-qq-btn').forEach(function(b){b.addEventListener('click',function(){var qq=b.getAttribute('data-qq')||'';var lbl=b.querySelector('.qq-label');if(navigator.clipboard&&qq){navigator.clipboard.writeText(qq).then(function(){if(lbl){lbl.textContent='已复制 QQ '+qq;setTimeout(function(){lbl.textContent='QQ '+qq;},1800);}}).catch(function(){});}});});})();</script>
+  <script>
+  (function(){
+    const tabs = document.getElementById('learn-tabs');
+    const blocks = document.querySelectorAll('.learn-block');
+    tabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      const target = btn.dataset.ltab;
+      tabs.querySelectorAll('.pill').forEach((b) => b.classList.toggle('active', b === btn));
+      blocks.forEach((sec) => sec.classList.toggle('hidden', target !== 'all' && sec.dataset.lsec !== target));
+    });
+    const PAGE_SIZE = 20;
+    const aihotPills = document.getElementById('aihot-cat-pills');
+    const aihotMoreBtn = document.getElementById('aihot-more-btn');
+    const aihotMeta = document.getElementById('aihot-expand-meta');
+    let aihotCat = 'all';
+    let aihotExpanded = false;
+    function syncAihotCards() {
+      const cards = document.querySelectorAll('.aihot-item-card');
+      let shown = 0;
+      let totalMatched = 0;
+      cards.forEach((card) => {
+        const match = aihotCat === 'all' || card.dataset.aihotcat === aihotCat;
+        if (match) totalMatched += 1;
+        const limitReached = !aihotExpanded && shown >= PAGE_SIZE;
+        const hide = !match || limitReached;
+        card.classList.toggle('hidden', hide);
+        if (!hide) shown += 1;
+      });
+      if (aihotMoreBtn) {
+        const showBtn = totalMatched > PAGE_SIZE;
+        aihotMoreBtn.classList.toggle('hidden', !showBtn);
+        aihotMoreBtn.textContent = aihotExpanded ? '收起至前 ' + PAGE_SIZE + ' 条' : '展开全部 (' + totalMatched + ')';
+      }
+      if (aihotMeta) {
+        aihotMeta.classList.toggle('hidden', totalMatched <= PAGE_SIZE);
+        aihotMeta.textContent = '已展示 ' + shown + ' / ' + totalMatched + ' 条精选';
+      }
+    }
+    if (aihotPills) {
+      aihotPills.addEventListener('click', (e) => {
+        const btn = e.target.closest('.pill');
+        if (!btn) return;
+        aihotCat = btn.dataset.aihotcat || 'all';
+        aihotExpanded = false;
+        aihotPills.querySelectorAll('.pill').forEach((b) => b.classList.toggle('active', b === btn));
+        syncAihotCards();
+      });
+    }
+    if (aihotMoreBtn) {
+      aihotMoreBtn.addEventListener('click', () => {
+        aihotExpanded = !aihotExpanded;
+        syncAihotCards();
+      });
+    }
+    const ghPills = document.getElementById('gh-cat-pills');
+    const ghMoreBtn = document.getElementById('gh-more-btn');
+    const ghMeta = document.getElementById('gh-expand-meta');
+    let ghCat = 'all';
+    let ghExpanded = false;
+    function syncGhCards() {
+      const cards = document.querySelectorAll('.gh-repo-card');
+      let shown = 0;
+      let totalMatched = 0;
+      cards.forEach((card) => {
+        const match = ghCat === 'all' || card.dataset.ghcat === ghCat;
+        if (match) totalMatched += 1;
+        const limitReached = !ghExpanded && shown >= PAGE_SIZE;
+        const hide = !match || limitReached;
+        card.classList.toggle('hidden', hide);
+        if (!hide) shown += 1;
+      });
+      if (ghMoreBtn) {
+        const showBtn = totalMatched > PAGE_SIZE;
+        ghMoreBtn.classList.toggle('hidden', !showBtn);
+        ghMoreBtn.textContent = ghExpanded ? '收起至前 ' + PAGE_SIZE + ' 个' : '展开全部 (' + totalMatched + ')';
+      }
+      if (ghMeta) {
+        ghMeta.classList.toggle('hidden', totalMatched <= PAGE_SIZE);
+        ghMeta.textContent = '已展示 ' + shown + ' / ' + totalMatched + ' 个项目';
+      }
+    }
+    if (ghPills) {
+      ghPills.addEventListener('click', (e) => {
+        const btn = e.target.closest('.pill');
+        if (!btn) return;
+        ghCat = btn.dataset.ghcat || 'all';
+        ghExpanded = false;
+        ghPills.querySelectorAll('.pill').forEach((b) => b.classList.toggle('active', b === btn));
+        syncGhCards();
+      });
+    }
+    if (ghMoreBtn) {
+      ghMoreBtn.addEventListener('click', () => {
+        ghExpanded = !ghExpanded;
+        syncGhCards();
+      });
+    }
+    syncAihotCards();
+    syncGhCards();
+    // If navigated with #guide-xxx anchor, automatically open that vendor guide accordion
+    if (location.hash && location.hash.startsWith('#guide-')) {
+      const el = document.querySelector(location.hash);
+      if (el && el.tagName === 'DETAILS') {
+        document.querySelectorAll('.guide-item').forEach((d) => { d.open = d === el; });
+        setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+      }
+    }
+  })();
+  </script>
+</body>
+</html>

@@ -4,7 +4,7 @@ const BROWSER_UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 
 const AI_RELEVANCE_RE =
-  /chatgpt|openai|gpt|codex|claude|anthropic|gemini|google\s*(ai|one)|cursor|windsurf|copilot|trae|augment|kiro|antigravity|grok|supergrok|midjourney|suno|sora|runway|veo|kling|可灵|即梦|perplexity|poe|deepseek|api|中转|gmail|outlook|apple\s*id|苹果\s*id|谷歌账号|谷歌邮箱|google\s*voice|gv|接码|elevenlabs|notion\s*ai|gamma|lovart|v0|bolt|manus|minimax|krea|ideogram/i
+  /chatgpt|openai|gpt|codex|claude|anthropic|gemini|google\s*(ai|one)|cursor|windsurf|copilot|trae|augment|kiro|antigravity|grok|supergrok|muse|midjourney|suno|sora|runway|veo|kling|可灵|即梦|perplexity|poe|deepseek|glm|智谱|bigmodel|kimi|月之暗面|moonshot|minimax|海螺|hailuo|api|中转|gmail|outlook|apple\s*id|苹果\s*id|谷歌账号|谷歌邮箱|google\s*voice|gv|接码|接马|kyc|过审|家庭组|elevenlabs|notion\s*ai|gamma|lovart|v0|bolt|manus|krea|ideogram|\bg\s*(?:plus|pro|go)\b|plus\s*(?:会员|成品|独享|代充|月卡|订阅)|team\s*(?:5x|10x)/i
 
 const NON_AI_EXCLUDE_RE =
   /netflix|奈飞|disney|spotify|youtube|hbo|hulu|steam|nintendo|switch|psn|xbox|tiktok|抖音|小红书|微博|微信|qq号|telegram\s*会员|电报会员|飞机号|纸飞机|instagram|facebook|twitter\s*老号|推特\s*老号|蓝v|白号.*推特|节点|专线|固定\s*ip|住宅\s*ip|代理\s*ip|vpn|梯子|机场|shadowrocket|小火箭|clash|quanx|独享\s*ip|教程|指南|课程|电子书|合伙人|代理资格|工作计划|攻略合集|修改密码|基础知识/i
@@ -67,14 +67,34 @@ export function classifyOfferMeta(title, desc = '', priceCny = null) {
     product = 'Google Voice 号码'
     category = 'aux'
     vendor = 'Google'
-  } else if (/codex/i.test(t) && /接码|sms|验证/i.test(t)) {
-    product = 'Codex 接码验证'
-    category = 'codex'
+  } else if (/codex/i.test(t) && /接码|接马|sms|验证/i.test(t)) {
+    product = 'OpenAI Codex 接码验证'
+    category = 'chatgpt'
     vendor = 'OpenAI'
   } else if (/codex/i.test(t) && /点数|credits|充值|额度/i.test(t)) {
-    product = 'Codex 点数充值'
-    category = 'codex'
+    product = 'OpenAI Codex 点数充值'
+    category = 'chatgpt'
     vendor = 'OpenAI'
+  } else if (/\bmuse\b/i.test(t)) {
+    product = /助力|邀请/i.test(t) ? 'Muse 助力 / 邀请' : 'Muse 会员'
+    category = 'muse'
+    vendor = 'Muse'
+  } else if (/deepseek/i.test(t)) {
+    product = 'DeepSeek 订阅 / 额度'
+    category = 'domestic'
+    vendor = 'DeepSeek'
+  } else if (/\bglm\b|智谱|bigmodel/i.test(t)) {
+    product = '智谱 GLM Coding Plan'
+    category = 'domestic'
+    vendor = '智谱 GLM'
+  } else if (/\bkimi\b|月之暗面|moonshot/i.test(t)) {
+    product = 'Kimi 会员'
+    category = 'domestic'
+    vendor = 'Kimi'
+  } else if (/minimax|海螺|hailuo/i.test(t)) {
+    product = 'MiniMax 会员'
+    category = 'domestic'
+    vendor = 'MiniMax'
   } else if (/claude/i.test(t)) {
     category = 'claude'
     vendor = 'Anthropic'
@@ -814,7 +834,10 @@ export function parseYaoyaoHtml(html, source) {
  * Engine 10: Regex-pattern SSR price extractor (e.g. getgpt.pro, aichongzhi.org, upgpts.com)
  */
 export function parseRegexPricesHtml(html, source, usdToCny = 7.25) {
-  const plain = decodeHtml(html)
+  const stripped = String(html || '')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+  const plain = decodeHtml(stripped)
   const out = []
 
   for (let i = 0; i < (source.patterns || []).length; i += 1) {
@@ -822,7 +845,7 @@ export function parseRegexPricesHtml(html, source, usdToCny = 7.25) {
     const re = new RegExp(p.regex, 'i')
     const m = plain.match(re)
     if (!m) continue
-    const rawNum = Number(m[1])
+    const rawNum = Number(String(m[1]).replace(/,/g, ''))
     if (!Number.isFinite(rawNum) || rawNum <= 0) continue
     const priceCny = p.currency === 'USD' ? Math.round(rawNum * usdToCny * 100) / 100 : rawNum
     const meta = classifyOfferMeta(p.title, p.notes || '', priceCny)
@@ -909,6 +932,388 @@ export function parseCardShopJsonFeed(payload, source) {
     .filter(Boolean)
 }
 
+/**
+ * Engine 11: ACG-Faka (异次元发卡) public JSON catalog (`/user/api/index/data` + `/user/api/index/commodity?categoryId=`)
+ */
+export function parseAcgFakaCommodities(items, source, categoryName = '') {
+  const out = []
+  const seen = new Set()
+  const baseUrl = String(source.url || '').replace(/\/$/, '')
+
+  for (const it of Array.isArray(items) ? items : []) {
+    if (!it || it.status === 0 || it.hide === 1) continue
+    const title = decodeHtml(it.name || '').trim()
+    const priceCny = Number(it.price ?? it.user_price)
+    if (!title || !Number.isFinite(priceCny) || priceCny <= 0) continue
+    const key = `${title.toLowerCase()}::${priceCny}`
+    if (seen.has(key)) continue
+    seen.add(key)
+
+    if (source.aiOnly !== false && !isAiRelevantListing(title, `${categoryName} ${it.tags || ''}`)) continue
+
+    const rawStock = String(it.card_count ?? it.stock ?? '有货').trim()
+    const isSoldOut = /售罄|缺货|^0$/.test(rawStock)
+    const stock = isSoldOut
+      ? { inStock: false, stockCount: 0, stockText: '已售罄' }
+      : parseStockInfo(rawStock || '有货')
+    const meta = classifyOfferMeta(title, `${categoryName} ${it.tags || ''}`, priceCny)
+
+    out.push(
+      normalizeAccountOffer({
+        id: `${source.id}-acg-${it.id || out.length + 1}`,
+        title,
+        product: meta.product,
+        category: meta.category,
+        vendor: meta.vendor,
+        sourceType: 'cardshop',
+        sourceId: source.id,
+        sourceName: source.name,
+        engine: 'acg-faka',
+        form: meta.form,
+        priceCny,
+        originalPrice: `¥${priceCny}`,
+        billingCycle: meta.billingCycle,
+        inStock: stock.inStock,
+        stockCount: stock.stockCount,
+        stockText: stock.stockText,
+        warranty: meta.warranty,
+        riskLevel: meta.riskLevel,
+        payment: source.payment || '支付宝 / 微信',
+        region: meta.region,
+        url: baseUrl ? `${baseUrl}/` : source.url,
+        notes: `${categoryName ? `[${categoryName}] ` : ''}${title}`.slice(0, 140),
+        isLiveFetched: true,
+      })
+    )
+  }
+
+  return out
+}
+
+async function collectAcgFakaShop(src, fetchImpl = globalThis.fetch) {
+  const t0 = Date.now()
+  const base = String(src.url || '').replace(/\/$/, '')
+  const catRes = await fetchImpl(`${base}/user/api/index/data`, {
+    headers: { 'User-Agent': BROWSER_UA, Accept: 'application/json' },
+    signal: AbortSignal.timeout(14_000),
+  })
+  if (!catRes.ok) {
+    const err = new Error(`ACG-Faka cats HTTP ${catRes.status}`)
+    err.httpStatus = catRes.status
+    err.latencyMs = Date.now() - t0
+    throw err
+  }
+  const catJson = await catRes.json()
+  const allCats = Array.isArray(catJson?.data) ? catJson.data : []
+  const targetCats =
+    allCats.length > 10
+      ? allCats.filter((c) => /gpt|claude|gemini|grok|cursor|ai|推荐|热销|会员|成品/i.test(String(c.name || ''))).slice(0, 10)
+      : allCats.slice(0, 10)
+
+  const offers = []
+  const seenKey = new Set()
+  await Promise.all(
+    targetCats.map(async (c) => {
+      try {
+        const res = await fetchImpl(`${base}/user/api/index/commodity?categoryId=${encodeURIComponent(c.id)}`, {
+          headers: { 'User-Agent': BROWSER_UA, Accept: 'application/json' },
+          signal: AbortSignal.timeout(12_000),
+        })
+        if (!res.ok) return
+        const j = await res.json()
+        const parsed = parseAcgFakaCommodities(j?.data || [], src, String(c.name || ''))
+        for (const o of parsed) {
+          const k = `${o.title.toLowerCase()}::${o.priceCny}`
+          if (!seenKey.has(k)) {
+            seenKey.add(k)
+            offers.push(o)
+          }
+        }
+      } catch {
+        // skip single category error
+      }
+    })
+  )
+
+  return {
+    source: src,
+    offers,
+    log: {
+      sourceId: src.id,
+      sourceName: src.name,
+      engine: 'acg-faka',
+      status: 'ok',
+      httpStatus: catRes.status,
+      latencyMs: Date.now() - t0,
+      count: offers.length,
+      url: src.url,
+    },
+  }
+}
+
+/**
+ * Engine 12: LianDong XiaoPu (链动小铺 wzyp.cn / ldxp.cn) public storefront JSON API
+ *   POST /shopApi/Shop/categoryList { token, goods_type: 'card' }
+ *   POST /shopApi/Shop/goodsList    { token, category_id, goods_type: 'card', page: 1, limit: 30 }
+ */
+export function parseLianDongGoods(items, source, categoryName = '', engineName = source?.type || 'ldxp-shop') {
+  const out = []
+  const seen = new Set()
+  const prefix = engineName === 'catfk-shop' ? 'ym' : 'ld'
+
+  for (const it of Array.isArray(items) ? items : []) {
+    if (!it) continue
+    const title = decodeHtml(it.name || '').trim()
+    const priceCny = Number(it.price)
+    if (!title || !Number.isFinite(priceCny) || priceCny <= 0) continue
+    const key = `${title.toLowerCase()}::${priceCny}`
+    if (seen.has(key)) continue
+    seen.add(key)
+
+    const catStr = String(categoryName || it.category?.name || '')
+    if (source.aiOnly !== false && !isAiRelevantListing(title, catStr)) continue
+
+    const sc = it.extend?.stock_count
+    const hasNum = Number.isFinite(Number(sc))
+    const inStock = hasNum ? Number(sc) > 0 : true
+    const stockCount = hasNum ? Number(sc) : null
+    const stockText = !inStock ? '缺货' : stockCount !== null ? `库存 ${stockCount}` : '有货'
+    const meta = classifyOfferMeta(title, catStr, priceCny)
+
+    out.push(
+      normalizeAccountOffer({
+        id: `${source.id}-${prefix}-${it.goods_key || out.length + 1}`,
+        title,
+        product: meta.product,
+        category: meta.category,
+        vendor: meta.vendor,
+        sourceType: 'cardshop',
+        sourceId: source.id,
+        sourceName: source.name,
+        engine: engineName,
+        form: meta.form,
+        priceCny,
+        originalPrice: `¥${priceCny}`,
+        billingCycle: meta.billingCycle,
+        inStock,
+        stockCount,
+        stockText,
+        warranty: meta.warranty,
+        riskLevel: meta.riskLevel,
+        payment: source.payment || '支付宝 / 微信',
+        region: meta.region,
+        url: it.link || source.url,
+        notes: `${catStr ? `[${catStr}] ` : ''}${title}`.slice(0, 140),
+        isLiveFetched: true,
+      })
+    )
+  }
+
+  return out
+}
+
+export function parseCatfkGoods(items, source, categoryName = '') {
+  return parseLianDongGoods(items, source, categoryName, 'catfk-shop')
+}
+
+async function sleepMs(ms) {
+  if (ms <= 0) return
+  await new Promise((r) => setTimeout(r, ms))
+}
+
+async function collectShopApiStore(src, { base, engineName, label, politeDelayMs = 260, maxCats = 4 }, fetchImpl = globalThis.fetch) {
+  const t0 = Date.now()
+  const token = src.shopToken || String(src.url || '').match(/\/shop\/([a-zA-Z0-9_-]+)/)?.[1]
+  if (!token) throw new Error(`Missing ${label} shopToken`)
+  const politeDelay = fetchImpl === globalThis.fetch ? politeDelayMs : 0
+  const headers = {
+    'User-Agent': BROWSER_UA,
+    'Content-Type': 'application/json',
+    Accept: 'application/json, text/plain, */*',
+    Origin: base,
+    Referer: `${base}/shop/${token}`,
+  }
+
+  const catRes = await fetchImpl(`${base}/shopApi/Shop/categoryList`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ token, goods_type: 'card' }),
+    signal: AbortSignal.timeout(12_000),
+  })
+  if (!catRes.ok) {
+    const err = new Error(`${label} HTTP ${catRes.status}`)
+    err.httpStatus = catRes.status
+    err.latencyMs = Date.now() - t0
+    throw err
+  }
+  const catJson = await catRes.json()
+  const allCats = (Array.isArray(catJson?.data) ? catJson.data : []).filter((c) => c && c.id)
+  const nonNoiseCats = allCats.filter((c) => !/^(全部|售后|客服|教程|接码|短信|邮箱|咖啡|抖音|小红书|大众点评)$/i.test(String(c.name || '').trim()))
+  const pool = nonNoiseCats.length > 0 ? nonNoiseCats : allCats
+  const aiCats = pool.filter((c) =>
+    /gpt|plus|pro|claude|gemini|grok|cursor|codex|ai|openai|会员|充值|直充|代充|成品|team|midjourney|\bmj\b|中转|api/i.test(String(c.name || ''))
+  )
+  const catsToFetch = (aiCats.length > 0 ? aiCats : pool).slice(0, maxCats)
+
+  const offers = []
+  const seen = new Set()
+  for (const c of catsToFetch) {
+    await sleepMs(politeDelay)
+    try {
+      const res = await fetchImpl(`${base}/shopApi/Shop/goodsList`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ token, category_id: c.id, goods_type: 'card', page: 1, limit: 30 }),
+        signal: AbortSignal.timeout(10_000),
+      })
+      if (res.status === 520 || res.status === 429 || res.status === 444) break
+      if (!res.ok) continue
+      const j = await res.json()
+      const parsed = parseLianDongGoods(j?.data?.list || [], src, String(c.name || ''), engineName)
+      for (const o of parsed) {
+        const k = `${o.title.toLowerCase()}::${o.priceCny}`
+        if (!seen.has(k)) {
+          seen.add(k)
+          offers.push(o)
+        }
+      }
+    } catch {
+      // ignore single category timeout
+    }
+  }
+
+  return {
+    source: src,
+    offers,
+    log: {
+      sourceId: src.id,
+      sourceName: src.name,
+      engine: engineName,
+      status: 'ok',
+      httpStatus: catRes.status,
+      latencyMs: Date.now() - t0,
+      count: offers.length,
+      url: src.url,
+    },
+  }
+}
+
+async function collectLianDongShop(src, fetchImpl = globalThis.fetch) {
+  return collectShopApiStore(
+    src,
+    { base: 'https://wzyp.cn', engineName: 'ldxp-shop', label: 'LianDong', politeDelayMs: 300, maxCats: 3 },
+    fetchImpl
+  )
+}
+
+/**
+ * Engine 14: YunMao Consignment Platform (云猫寄售 catfk.com) public storefront JSON API
+ *   POST https://catfk.com/shopApi/Shop/categoryList { token, goods_type: 'card' }
+ *   POST https://catfk.com/shopApi/Shop/goodsList    { token, category_id, goods_type: 'card', page: 1, limit: 30 }
+ */
+async function collectCatfkShop(src, fetchImpl = globalThis.fetch) {
+  return collectShopApiStore(
+    src,
+    { base: 'https://catfk.com', engineName: 'catfk-shop', label: 'YunMao', politeDelayMs: 260, maxCats: 2 },
+    fetchImpl
+  )
+}
+
+/**
+ * Engine 13: 16688 Consignment Platform (www.16688.com.cn) public storefront JSON API
+ *   POST /shopApi/goods/list { shop_no, page: 1, limit: 120 }
+ */
+export function parse16688Goods(items, source) {
+  const out = []
+  const seen = new Set()
+
+  for (const it of Array.isArray(items) ? items : []) {
+    if (!it) continue
+    const title = decodeHtml(it.name || '').trim()
+    const priceCny = Number(it.price)
+    if (!title || !Number.isFinite(priceCny) || priceCny <= 0) continue
+    const key = `${title.toLowerCase()}::${priceCny}`
+    if (seen.has(key)) continue
+    seen.add(key)
+
+    if (source.aiOnly !== false && !isAiRelevantListing(title)) continue
+
+    const qty = Number(it.stock_available_quantity)
+    const hasQty = Number.isFinite(qty)
+    const inStock = hasQty ? qty > 0 : it.stock_available_status !== 'empty' && it.stock_available_status !== 'sold_out'
+    const stockCount = hasQty ? qty : null
+    const stockText = !inStock ? '缺货' : stockCount !== null ? `库存 ${stockCount}` : '有货'
+    const meta = classifyOfferMeta(title, '', priceCny)
+
+    out.push(
+      normalizeAccountOffer({
+        id: `${source.id}-16688-${it.goods_no || out.length + 1}`,
+        title,
+        product: meta.product,
+        category: meta.category,
+        vendor: meta.vendor,
+        sourceType: 'cardshop',
+        sourceId: source.id,
+        sourceName: source.name,
+        engine: 'shop-16688',
+        form: meta.form,
+        priceCny,
+        originalPrice: `¥${priceCny}`,
+        billingCycle: meta.billingCycle,
+        inStock,
+        stockCount,
+        stockText,
+        warranty: meta.warranty,
+        riskLevel: meta.riskLevel,
+        payment: source.payment || '支付宝 / 微信',
+        region: meta.region,
+        url: source.url,
+        notes: title.slice(0, 140),
+        isLiveFetched: true,
+      })
+    )
+  }
+
+  return out
+}
+
+async function collect16688Shop(src, fetchImpl = globalThis.fetch) {
+  const t0 = Date.now()
+  const shopNo = src.shopNo || String(src.url || '').match(/\/shop\/([a-zA-Z0-9_-]+)/)?.[1]
+  if (!shopNo) throw new Error('Missing 16688 shopNo')
+
+  const res = await fetchImpl('https://www.16688.com.cn/shopApi/goods/list', {
+    method: 'POST',
+    headers: { 'User-Agent': BROWSER_UA, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ shop_no: shopNo, page: 1, limit: 150 }),
+    signal: AbortSignal.timeout(14_000),
+  })
+  const latencyMs = Date.now() - t0
+  if (!res.ok) {
+    const err = new Error(`16688 HTTP ${res.status}`)
+    err.httpStatus = res.status
+    err.latencyMs = latencyMs
+    throw err
+  }
+  const json = await res.json()
+  const offers = parse16688Goods(json?.data?.list || [], src)
+
+  return {
+    source: src,
+    offers,
+    log: {
+      sourceId: src.id,
+      sourceName: src.name,
+      engine: 'shop-16688',
+      status: 'ok',
+      httpStatus: res.status,
+      latencyMs,
+      count: offers.length,
+      url: src.url,
+    },
+  }
+}
+
 async function collectSingleCardShop(src, usdToCny, fetchImpl) {
   if (src.type === 'static-reference') {
     const normalized = (src.offers || []).map((o, idx) =>
@@ -928,6 +1333,18 @@ async function collectSingleCardShop(src, usdToCny, fetchImpl) {
 
   const t0 = Date.now()
   try {
+    if (src.type === 'acg-faka') {
+      return await collectAcgFakaShop(src, fetchImpl)
+    }
+    if (src.type === 'ldxp-shop') {
+      return await collectLianDongShop(src, fetchImpl)
+    }
+    if (src.type === 'catfk-shop') {
+      return await collectCatfkShop(src, fetchImpl)
+    }
+    if (src.type === 'shop-16688') {
+      return await collect16688Shop(src, fetchImpl)
+    }
     const res = await fetchImpl(src.url, {
       headers: {
         'User-Agent': BROWSER_UA,
@@ -1026,7 +1443,77 @@ async function collectSingleCardShop(src, usdToCny, fetchImpl) {
 export async function collectCardShops(config, fetchImpl = globalThis.fetch) {
   const usdToCny = Number(config.usdToCny) || 7.25
   const enabled = (config.cardShopSources || []).filter((s) => s.enabled)
-  const settled = await Promise.all(enabled.map((src) => collectSingleCardShop(src, usdToCny, fetchImpl)))
+  const isLiveFetch = fetchImpl === globalThis.fetch
+
+  // Separate shared-host consignment platforms so we NEVER burst wzyp.cn, catfk.com, or 16688.com.cn concurrently
+  const ldxpList = enabled.filter((s) => s.type === 'ldxp-shop')
+  const catfkList = enabled.filter((s) => s.type === 'catfk-shop')
+  const s16688List = enabled.filter((s) => s.type === 'shop-16688')
+  const otherList = enabled.filter((s) => s.type !== 'ldxp-shop' && s.type !== 'catfk-shop' && s.type !== 'shop-16688')
+
+  async function runPoliteQueue(list, engineName, cnName, delayMs) {
+    const res = []
+    let cooledDown = false
+    for (const src of list) {
+      if (cooledDown) {
+        res.push({
+          source: src,
+          offers: [],
+          log: {
+            sourceId: src.id,
+            sourceName: src.name,
+            engine: engineName,
+            status: 'gated',
+            httpStatus: 520,
+            latencyMs: 0,
+            count: 0,
+            url: src.url || '',
+            error: `${cnName} CDN 限流冷却中，已自动暂停队列等待恢复`,
+          },
+        })
+        continue
+      }
+      const item = await collectSingleCardShop(src, usdToCny, fetchImpl)
+      const errMsg = String(item.log?.error || '')
+      const isThrottle =
+        item.log?.httpStatus === 520 ||
+        item.log?.httpStatus === 429 ||
+        item.log?.httpStatus === 444 ||
+        (item.log?.status === 'error' && /fetch failed|ECONNRESET|socket|other side closed/i.test(errMsg))
+      if (isThrottle) {
+        cooledDown = true
+        item.log.status = 'gated'
+        item.log.error = `${cnName} 源站频率保护冷却中，已暂停本轮队列等待自动恢复`
+      }
+      res.push(item)
+      if (isLiveFetch && !cooledDown) await sleepMs(delayMs)
+    }
+    return res
+  }
+
+  async function runBoundedPool(list, concurrency, delayMs = 0) {
+    const res = new Array(list.length)
+    let cursor = 0
+    await Promise.all(
+      Array.from({ length: Math.min(concurrency, Math.max(1, list.length)) }, async () => {
+        while (cursor < list.length) {
+          const i = cursor++
+          res[i] = await collectSingleCardShop(list[i], usdToCny, fetchImpl)
+          if (isLiveFetch && delayMs > 0) await sleepMs(delayMs)
+        }
+      })
+    )
+    return res
+  }
+
+  const [otherSettled, s16688Settled, catfkSettled, ldxpSettled] = await Promise.all([
+    runBoundedPool(otherList, 12, 0),
+    runBoundedPool(s16688List, 4, 80),
+    runPoliteQueue(catfkList, 'catfk-shop', '云猫寄售', 280),
+    runPoliteQueue(ldxpList, 'ldxp-shop', '链动小铺', 340),
+  ])
+
+  const settled = [...otherSettled, ...s16688Settled, ...catfkSettled, ...ldxpSettled]
 
   const offers = []
   const logs = []

@@ -1,9 +1,10 @@
 /**
  * Public MIT-licensed open data collectors:
  * 1. Artificial Analysis open leaderboard mirror (MIT: Maicarons/artificial-analysis-leaderboards)
- *    - 700+ LLM quality/long-context/omniscience/speed metrics + Text-to-Image & Text-to-Video Arena ELO.
- * 2. AI Coding Welfare open directory (MIT: panxunying/ai-coding-welfare)
- *    - Live-checked free-credit / signup-bonus coding relay stations (transparently labeled as welfare/trial tier).
+ *    - Full objective multi-leaderboard scores: Intelligence, SciCode, HLE, CritPT, AA-LCR, GDPval, Omniscience,
+ *      Non-Hallucination, MMMU-Pro, GPQA, Speed TPS, Official Input/Output USD pricing
+ *    - Plus 5 dedicated Arena boards: Text-to-Image, Image Editing, Text-to-Video, Image-to-Video, Text-to-Speech.
+ * 2. AI Coding Welfare open directory (MIT: panxunying/ai-coding-welfare).
  */
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
@@ -20,71 +21,199 @@ async function fetchJsonSafe(url, fetchImpl = globalThis.fetch, timeoutMs = 15_0
   return res.json()
 }
 
+function pct1(val) {
+  if (val === null || val === undefined || !Number.isFinite(Number(val))) return null
+  const n = Number(val)
+  return Math.round((n <= 1 ? n * 100 : n) * 10) / 10
+}
+
+function num1(val) {
+  if (val === null || val === undefined || !Number.isFinite(Number(val))) return null
+  return Math.round(Number(val) * 10) / 10
+}
+
+function parseArenaList(json, prefix, category, dateDir, limit = 18) {
+  const raw = json?.models || json?.data || (Array.isArray(json) ? json : [])
+  return raw.slice(0, limit).map((m, i) => ({
+    slug: `${prefix}-${m.slug || m.id || i}`,
+    rank: Number(m.rank) || i + 1,
+    name: String(m.name || m.model || ''),
+    creator: String(m.creator?.name || m.model_creator?.name || ''),
+    category,
+    elo: Math.round(Number(m.elo || m.score || 0)),
+    ci95: m.ci95 ? String(m.ci95) : '',
+    snapshotDate: dateDir,
+  }))
+}
+
 export async function collectArtificialAnalysisMit(fetchImpl = globalThis.fetch) {
   try {
     const latest = await fetchJsonSafe(`${AA_CDN_BASE}/latest.json`, fetchImpl)
     const dateDir = latest?.date || '2026-12-05'
-    const [llmsJson, t2iJson, t2vJson] = await Promise.all([
+    const [llmsJson, t2iJson, imgEditJson, t2vJson, i2vJson, ttsJson] = await Promise.all([
       fetchJsonSafe(`${AA_CDN_BASE}/${dateDir}/llms.json`, fetchImpl),
       fetchJsonSafe(`${AA_CDN_BASE}/${dateDir}/text-to-image.json`, fetchImpl).catch(() => null),
+      fetchJsonSafe(`${AA_CDN_BASE}/${dateDir}/image-editing.json`, fetchImpl).catch(() => null),
       fetchJsonSafe(`${AA_CDN_BASE}/${dateDir}/text-to-video.json`, fetchImpl).catch(() => null),
+      fetchJsonSafe(`${AA_CDN_BASE}/${dateDir}/image-to-video.json`, fetchImpl).catch(() => null),
+      fetchJsonSafe(`${AA_CDN_BASE}/${dateDir}/text-to-speech.json`, fetchImpl).catch(() => null),
     ])
 
     const rawLlms = llmsJson?.models || llmsJson?.data || (Array.isArray(llmsJson) ? llmsJson : [])
-    const llmMetrics = rawLlms
-      .filter((m) => m && m.name && !m.deprecated && m.evaluations?.artificial_analysis_intelligence_index != null)
-      .sort((a, b) => (b.evaluations.artificial_analysis_intelligence_index || 0) - (a.evaluations.artificial_analysis_intelligence_index || 0))
-      .slice(0, 60)
-      .map((m) => ({
+    const mapLlm = (m) => {
+      const ev = m.evaluations || {}
+      const idx = num1(ev.artificial_analysis_intelligence_index)
+      const blended = m.pricing?.price_1m_blended_3_to_1 ?? null
+      const baseSeries = String(m.name || '')
+        .replace(/\s*\([^)]*\)\s*/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+      return {
         slug: String(m.slug || m.id || m.name),
         name: String(m.name),
+        baseSeries,
         creator: String(m.creator?.name || ''),
+        reasoningModel: Boolean(m.reasoning_model),
         category: 'llm',
-        intelligenceIndex: Math.round((m.evaluations.artificial_analysis_intelligence_index || 0) * 10) / 10,
-        omniscience: m.evaluations.aa_omniscience != null ? Math.round(m.evaluations.aa_omniscience * 10) / 10 : null,
-        longContextLcr: m.evaluations.aa_lcr != null ? Math.round(m.evaluations.aa_lcr * 1000) / 10 : null,
-        gdpVal: m.evaluations.gdpval_aa_normalized != null ? Math.round(m.evaluations.gdpval_aa_normalized * 1000) / 10 : null,
-        hle: m.evaluations.hle != null ? Math.round(m.evaluations.hle * 1000) / 10 : null,
+        intelligenceIndex: idx,
+        terminalBench: pct1(ev.terminal_bench_hard),
+        tau2Bench: pct1(ev.tau2_bench),
+        gpqa: pct1(ev.gpqa),
+        hle: pct1(ev.hle),
+        mmmuPro: pct1(ev.mmmu_pro),
+        scicode: pct1(ev.scicode),
+        ifbench: pct1(ev.ifbench),
+        critpt: pct1(ev.critpt),
+        longContextLcr: pct1(ev.aa_lcr),
+        gdpVal: pct1(ev.gdpval_aa_normalized),
+        omniscience: num1(ev.aa_omniscience),
+        omniscienceAcc: pct1(ev.aa_omniscience_accuracy),
+        nonHallucination: pct1(ev.aa_omniscience_non_hallucination),
+        apexAgents: pct1(ev.apex_agents),
         speedTps: m.speed?.output_tokens_per_second != null ? Math.round(m.speed.output_tokens_per_second) : null,
-        blendedUsd1M: m.pricing?.price_1m_blended_3_to_1 ?? null,
+        ttftSec: m.speed?.time_to_first_token_seconds != null ? num1(m.speed.time_to_first_token_seconds) : null,
+        inputUsd1M: m.pricing?.price_1m_input_tokens ?? null,
+        outputUsd1M: m.pricing?.price_1m_output_tokens ?? null,
+        blendedUsd1M: blended,
+        valueScore:
+          idx !== null && blended !== null && blended > 0
+            ? Math.round((idx / Math.max(0.15, blended)) * 10) / 10
+            : null,
         snapshotDate: dateDir,
-      }))
+      }
+    }
 
-    const rawT2i = t2iJson?.models || t2iJson?.data || (Array.isArray(t2iJson) ? t2iJson : [])
-    const imageTop = rawT2i.slice(0, 12).map((m, i) => ({
-      slug: `t2i-${m.slug || m.id || i}`,
-      name: String(m.name || m.model || ''),
-      creator: String(m.creator?.name || m.model_creator?.name || ''),
-      category: 'image',
-      elo: Math.round(Number(m.elo || m.score || 0)),
-      snapshotDate: dateDir,
-    }))
+    const allValid = rawLlms
+      .filter((m) => m && m.name && !m.deprecated && m.evaluations?.artificial_analysis_intelligence_index != null)
+      .map(mapLlm)
+      .sort((a, b) => (b.intelligenceIndex || 0) - (a.intelligenceIndex || 0))
 
-    const rawT2v = t2vJson?.models || t2vJson?.data || (Array.isArray(t2vJson) ? t2vJson : [])
-    const videoTop = rawT2v.slice(0, 10).map((m, i) => ({
-      slug: `t2v-${m.slug || m.id || i}`,
-      name: String(m.name || m.model || ''),
-      creator: String(m.creator?.name || m.model_creator?.name || ''),
-      category: 'video',
-      elo: Math.round(Number(m.elo || m.score || 0)),
-      snapshotDate: dateDir,
-    }))
+    // Ensure rich coverage: take top 140 models + union of top 25 leaders on every mainstream benchmark so no board looks sparse!
+    const pickedMap = new Map()
+    const addPicked = (m) => {
+      if (m && !pickedMap.has(m.slug)) pickedMap.set(m.slug, m)
+    }
+    allValid.slice(0, 120).forEach(addPicked)
+    for (const key of [
+      'terminalBench',
+      'tau2Bench',
+      'gpqa',
+      'hle',
+      'mmmuPro',
+      'scicode',
+      'ifbench',
+      'longContextLcr',
+      'gdpVal',
+      'nonHallucination',
+      'apexAgents',
+      'speedTps',
+      'valueScore',
+    ]) {
+      allValid
+        .filter((m) => m[key] !== null && m[key] !== undefined)
+        .sort((a, b) => Number(b[key]) - Number(a[key]))
+        .slice(0, 22)
+        .forEach(addPicked)
+    }
+    const llmMetrics = [...pickedMap.values()]
+      .sort((a, b) => (b.intelligenceIndex || 0) - (a.intelligenceIndex || 0))
+      .slice(0, 160)
+
+    const sweBench = await collectSweBenchLeaderboards(fetchImpl)
 
     return {
       ok: true,
       snapshotDate: dateDir,
+      totalCatalogModels: allValid.length,
       llmMetrics,
-      imageTop,
-      videoTop,
+      sweBench,
+      imageTop: parseArenaList(t2iJson, 't2i', 'image', dateDir, 20),
+      imageEditTop: parseArenaList(imgEditJson, 'ie', 'image_edit', dateDir, 18),
+      videoTop: parseArenaList(t2vJson, 't2v', 'video', dateDir, 18),
+      imageToVideoTop: parseArenaList(i2vJson, 'i2v', 'image_to_video', dateDir, 18),
+      ttsTop: parseArenaList(ttsJson, 'tts', 'tts', dateDir, 18),
     }
   } catch (err) {
     return {
       ok: false,
       error: err instanceof Error ? err.message : String(err),
       llmMetrics: [],
+      sweBench: { verified: [], multilingual: [], multimodal: [] },
       imageTop: [],
+      imageEditTop: [],
       videoTop: [],
+      imageToVideoTop: [],
+      ttsTop: [],
     }
+  }
+}
+
+export async function collectSweBenchLeaderboards(fetchImpl = globalThis.fetch) {
+  const empty = { verified: [], multilingual: [], multimodal: [] }
+  try {
+    const json = await fetchJsonSafe(
+      'https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/master/data/leaderboards.json',
+      fetchImpl,
+      15_000
+    )
+    const boards = Array.isArray(json?.leaderboards) ? json.leaderboards : []
+    const extractBoard = (boardName, limit = 25) => {
+      const b = boards.find((x) => String(x?.name || '').toLowerCase() === boardName.toLowerCase())
+      if (!b || !Array.isArray(b.results)) return []
+      const seen = new Set()
+      return b.results
+        .filter((r) => r && r.name && Number.isFinite(Number(r.resolved)))
+        .sort((a, b2) => Number(b2.resolved) - Number(a.resolved))
+        .filter((r) => {
+          const k = String(r.name).toLowerCase().trim()
+          if (seen.has(k)) return false
+          seen.add(k)
+          return true
+        })
+        .slice(0, limit)
+        .map((r, i) => {
+          const tags = Array.isArray(r.tags) ? r.tags : []
+          const orgTag = tags.find((t) => /^Org:/i.test(t))
+          const modelTag = tags.find((t) => /^Model:/i.test(t))
+          return {
+            rank: i + 1,
+            name: String(r.name).trim(),
+            org: orgTag ? orgTag.replace(/^Org:\s*/i, '').trim() : String(r.agent_org || '').trim(),
+            model: modelTag ? modelTag.replace(/^Model:\s*/i, '').trim() : '',
+            resolved: Math.round(Number(r.resolved) * 100) / 100,
+            date: String(r.date || '').slice(0, 10),
+            openWeights: Boolean(r.os_model),
+            openSourceAgent: Boolean(r.os_system),
+          }
+        })
+    }
+    return {
+      verified: extractBoard('Verified', 30),
+      multilingual: extractBoard('Multilingual', 15),
+      multimodal: extractBoard('Multimodal', 15),
+    }
+  } catch {
+    return empty
   }
 }
 

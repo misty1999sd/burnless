@@ -85,6 +85,7 @@ export function openRadarDb(dbPath) {
       category TEXT NOT NULL,
       input_cny_1m REAL,
       output_cny_1m REAL,
+      cached_cny_1m REAL DEFAULT NULL,
       blended_cny_1m REAL,
       per_request_cny REAL,
       unit TEXT DEFAULT '1M tokens',
@@ -173,6 +174,12 @@ export function openRadarDb(dbPath) {
       updated_at TEXT NOT NULL
     );
   `)
+
+  // Idempotent schema migrations for existing SQLite databases
+  const relayCols = db.prepare('PRAGMA table_info(relay_models)').all().map((c) => c.name)
+  if (!relayCols.includes('cached_cny_1m')) {
+    db.exec('ALTER TABLE relay_models ADD COLUMN cached_cny_1m REAL DEFAULT NULL')
+  }
 
   return db
 }
@@ -296,7 +303,7 @@ export function replaceOffersForMerchant(db, merchantId, offers) {
   try {
     db.prepare('DELETE FROM account_offers WHERE merchant_id = ?').run(merchantId)
     const stmt = db.prepare(
-      `INSERT INTO account_offers (
+      `INSERT OR REPLACE INTO account_offers (
         id, merchant_id, merchant_name, source_type, title, product, tier_key,
         category, vendor, delivery_tier, delivery_label, is_clean_comparable,
         price_cny, original_price, official_ref_cny, price_deviation_pct,
@@ -351,12 +358,12 @@ export function replaceRelayModelsForProvider(db, providerId, models) {
   try {
     db.prepare('DELETE FROM relay_models WHERE provider_id = ?').run(providerId)
     const stmt = db.prepare(
-      `INSERT INTO relay_models (
+      `INSERT OR REPLACE INTO relay_models (
         id, provider_id, provider_name, provider_kind, model_id, canonical_model,
-        model_family, category, input_cny_1m, output_cny_1m, blended_cny_1m,
+        model_family, category, input_cny_1m, output_cny_1m, cached_cny_1m, blended_cny_1m,
         per_request_cny, unit, context_window, availability_7d, payment_methods,
         homepage, note, observed_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
     for (const m of models) {
       stmt.run(
@@ -370,6 +377,7 @@ export function replaceRelayModelsForProvider(db, providerId, models) {
         m.category,
         m.inputCnyPer1M ?? null,
         m.outputCnyPer1M ?? null,
+        m.cachedCnyPer1M ?? null,
         m.blendedCnyPer1M ?? null,
         m.perRequestCny ?? null,
         m.unit || '1M tokens',

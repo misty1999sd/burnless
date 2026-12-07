@@ -9,7 +9,10 @@
       "homepage": "https://66code.cc",
       "pricingUrl": "https://api.66code.cc/api/v1/pricing/models",
       "healthUrl": "https://api.66code.cc/api/v1/model-plaza/channel-status",
-      "paymentMethods": ["支付宝", "USDT"],
+      "paymentMethods": [
+        "支付宝",
+        "USDT"
+      ],
       "regionNote": "按上游支持地区提供服务（不含中国大陆）",
       "extraFixedOffers": []
     },
@@ -20,7 +23,10 @@
       "enabled": true,
       "homepage": "https://openrouter.ai",
       "pricingUrl": "https://openrouter.ai/api/v1/models",
-      "paymentMethods": ["海外信用卡", "Crypto"],
+      "paymentMethods": [
+        "海外信用卡",
+        "Crypto"
+      ],
       "regionNote": "全球可用（需海外支付方式）"
     },
     {
@@ -32,7 +38,11 @@
       "pricingUrl": "https://api.apiyi.com/api/pricing",
       "statusUrl": "https://api.apiyi.com/api/status",
       "maxModels": 36,
-      "paymentMethods": ["支付宝", "微信", "对公"],
+      "paymentMethods": [
+        "支付宝",
+        "微信",
+        "对公"
+      ],
       "regionNote": "公开 New-API 价目接口实时同步"
     },
     {
@@ -44,7 +54,10 @@
       "pricingUrl": "https://api.xty.app/api/pricing",
       "statusUrl": "https://api.xty.app/api/status",
       "maxModels": 40,
-      "paymentMethods": ["支付宝", "USDT"],
+      "paymentMethods": [
+        "支付宝",
+        "USDT"
+      ],
       "regionNote": "公开 New-API 价目接口实时同步"
     },
     {
@@ -55,7 +68,11 @@
       "homepage": "https://router.shengsuanyun.com",
       "pricingUrl": "https://router.shengsuanyun.com/api/v1/models",
       "maxModels": 48,
-      "paymentMethods": ["支付宝", "微信", "对公"],
+      "paymentMethods": [
+        "支付宝",
+        "微信",
+        "对公"
+      ],
       "regionNote": "人民币直结聚合路由，支持 Prompt 缓存计费"
     },
     {
@@ -67,7 +84,10 @@
       "pricingUrl": "https://api.deerapi.com/api/pricing",
       "statusUrl": "https://api.deerapi.com/api/status",
       "maxModels": 40,
-      "paymentMethods": ["支付宝", "微信"],
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
       "regionNote": "公开 New-API 价目接口实时同步"
     },
     {
@@ -79,7 +99,10 @@
       "pricingUrl": "https://api2.aigcbest.top/api/pricing",
       "statusUrl": "https://api2.aigcbest.top/api/status",
       "maxModels": 42,
-      "paymentMethods": ["支付宝", "微信"],
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
       "regionNote": "1000+ 全模型池公开 New-API 价目实时同步"
     },
     {
@@ -90,8 +113,2207 @@
       "homepage": "https://ppinfra.com",
       "pricingUrl": "https://api.ppinfra.com/v3/openai/models",
       "maxModels": 40,
-      "paymentMethods": ["支付宝", "微信", "对公"],
+      "paymentMethods": [
+        "支付宝",
+        "微信",
+        "对公"
+      ],
       "regionNote": "国产算力云开源模型推理服务（CNY 直结）"
+    },
+    {
+      "id": "bianxie",
+      "name": "便携AI (Bianxie)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.bianxie.ai",
+      "pricingUrl": "https://api.bianxie.ai/api/pricing",
+      "statusUrl": "https://api.bianxie.ai/api/status",
+      "maxModels": 42,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "400+ 全模型池公开 New-API 价目实时同步"
+    },
+    {
+      "id": "yourapi",
+      "name": "YourAPI 中转",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://yourapi.cn",
+      "pricingUrl": "https://yourapi.cn/api/pricing",
+      "statusUrl": "https://yourapi.cn/api/status",
+      "maxModels": 40,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "中小商业 New-API 中转站，公开价目实时同步"
+    },
+    {
+      "id": "bailili",
+      "name": "百里 API (Bailili)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.bailili.top",
+      "pricingUrl": "https://api.bailili.top/api/pricing",
+      "statusUrl": "https://api.bailili.top/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "小众 New-API 多分组中转站，建议小额按需充值"
+    },
+    {
+      "id": "flushapi",
+      "name": "FlushAPI 小站",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://flushapi.fun",
+      "pricingUrl": "https://flushapi.fun/api/pricing",
+      "statusUrl": "https://flushapi.fun/api/status",
+      "maxModels": 20,
+      "paymentMethods": [
+        "支付宝",
+        "USDT"
+      ],
+      "regionNote": "轻量小站，适合低成本试水，切勿大额预存"
+    },
+    {
+      "id": "ikunai",
+      "name": "iKun AI (ikunai.xyz)",
+      "type": "sub2api",
+      "enabled": true,
+      "homepage": "https://ikunai.xyz",
+      "pricingUrl": "https://ikunai.xyz/api/v1/model-plaza",
+      "statusUrl": "https://ikunai.xyz/api/v1/settings/public",
+      "cnyPerCredit": 1,
+      "maxModels": 48,
+      "paymentMethods": [
+        "支付宝",
+        "微信",
+        "发卡"
+      ],
+      "regionNote": "Sub2API 多分组站（1元=1额度，含 GPT特惠 / Codex / Kiro / Claude 限时特惠，公开缓存读写价）"
+    },
+    {
+      "id": "wycccaa",
+      "name": "WYCCCAA (wycccaa.com)",
+      "type": "sub2api",
+      "enabled": true,
+      "homepage": "https://wycccaa.com",
+      "pricingUrl": "https://wycccaa.com/api/v1/model-plaza",
+      "statusUrl": "https://wycccaa.com/api/v1/settings/public",
+      "cnyPerCredit": 1,
+      "maxModels": 40,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 号池分组站（ChatGPT Plus/Pro、Grok Heavy、Kiro、Claude Max，公开缓存读写价）"
+    },
+    {
+      "id": "rkshadow",
+      "name": "RK Sub2API (sub.rkshadow.com)",
+      "type": "sub2api",
+      "enabled": true,
+      "homepage": "https://sub.rkshadow.com",
+      "pricingUrl": "https://sub.rkshadow.com/api/v1/model-plaza",
+      "statusUrl": "https://sub.rkshadow.com/api/v1/settings/public",
+      "cnyPerCredit": 1,
+      "maxModels": 44,
+      "paymentMethods": [
+        "支付宝",
+        "微信",
+        "发卡"
+      ],
+      "regionNote": "Sub2API 多分组站（含 PLUS/Pro 不降智、Claude Kiro、Grok、国模与企业稳定池）"
+    },
+    {
+      "id": "sudocode",
+      "name": "SudoCode (sudocode.chat)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://sudocode.chat",
+      "pricingUrl": "https://sudocode.chat/api/pricing",
+      "cnyPerUsd": 1,
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Claude Code / Codex 专用 New-API 站（CC-MAX、Codex-Plus/Pro、DeepSeek、生图分组）"
+    },
+    {
+      "id": "redapi",
+      "name": "红联 API (redapi.vip)",
+      "type": "sub2api",
+      "enabled": true,
+      "homepage": "https://redapi.vip",
+      "pricingUrl": "https://redapi.vip/api/v1/model-plaza",
+      "statusUrl": "https://redapi.vip/api/v1/settings/public",
+      "cnyPerCredit": 1,
+      "maxModels": 48,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 大型多分组站（35 个公开分组，涵盖 GPT/Claude Kiro/DeepSeek/GLM/MiniMax）"
+    },
+    {
+      "id": "twinkle",
+      "name": "闪耀模型 (smart-agi.com)",
+      "type": "sub2api",
+      "enabled": true,
+      "homepage": "https://big-model.smart-agi.com",
+      "pricingUrl": "https://big-model.smart-agi.com/api/v1/model-plaza",
+      "statusUrl": "https://big-model.smart-agi.com/api/v1/settings/public",
+      "cnyPerCredit": 0.1,
+      "maxModels": 48,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 多分组站（1:10 额度比例，含 GPT Pro、满血 Claude CC-MAX、Kiro 与生图分组）"
+    },
+    {
+      "id": "primerelay",
+      "name": "Prime Relay (primerelay.online)",
+      "type": "sub2api",
+      "enabled": true,
+      "homepage": "https://www.primerelay.online",
+      "pricingUrl": "https://www.primerelay.online/api/v1/model-plaza",
+      "statusUrl": "https://www.primerelay.online/api/v1/settings/public",
+      "cnyPerCredit": 0.1,
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 低倍率按量站（1:10 充值比例，公开缓存单价）"
+    },
+    {
+      "id": "jikeai",
+      "name": "即刻AI / JikeAI (magic666.top)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://magic666.top",
+      "pricingUrl": "https://magic666.top/api/pricing",
+      "statusUrl": "https://magic666.top/api/status",
+      "maxModels": 42,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "460+ 模型 New-API 编程与对话中转站，公开价目实时同步"
+    },
+    {
+      "id": "aifast",
+      "name": "AI快站 AIFast (aifast.hk)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://www.aifast.hk",
+      "pricingUrl": "https://www.aifast.hk/api/pricing",
+      "statusUrl": "https://www.aifast.hk/api/status",
+      "maxModels": 42,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "290+ 模型 New-API 编程中转站，公开价目实时同步"
+    },
+    {
+      "id": "elysiver",
+      "name": "Elysiver 烁 (elysiver.h-e.top)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://elysiver.h-e.top",
+      "pricingUrl": "https://elysiver.h-e.top/api/pricing",
+      "statusUrl": "https://elysiver.h-e.top/api/status",
+      "maxModels": 40,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "社区口碑 New-API 编程中转站，150+ 模型公开价目"
+    },
+    {
+      "id": "packycode",
+      "name": "PackyCode (packyapi.com)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://www.packyapi.com",
+      "pricingUrl": "https://www.packyapi.com/api/pricing",
+      "statusUrl": "https://www.packyapi.com/api/status",
+      "maxModels": 40,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "热门 Claude Code / Codex New-API 中转站（cc / cc-sale / azure 多分组）"
+    },
+    {
+      "id": "code-cli",
+      "name": "CodeCli (code-cli.cn)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://www.code-cli.cn",
+      "pricingUrl": "https://www.code-cli.cn/api/pricing",
+      "statusUrl": "https://www.code-cli.cn/api/status",
+      "maxModels": 40,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Claude Code 专向 New-API 站（含 Kiro / CC-MAX 号池 / 反重力多分组）"
+    },
+    {
+      "id": "coderplan",
+      "name": "CoderPlan (coderplan.ai)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://coderplan.ai",
+      "pricingUrl": "https://coderplan.ai/api/pricing",
+      "statusUrl": "https://coderplan.ai/api/status",
+      "cnyPerUsd": 1,
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "AI 编程专用 New-API 站（claudecode / codex / gemini-vip / grok 分组）"
+    },
+    {
+      "id": "claudeagent",
+      "name": "Claude Agent (claudeagent.com.cn)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://claudeagent.com.cn",
+      "pricingUrl": "https://claudeagent.com.cn/api/pricing",
+      "statusUrl": "https://claudeagent.com.cn/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Claude Code / Codex 专向 New-API 站（含 ccmax / 官转 / Kiro 分组）"
+    },
+    {
+      "id": "aimz",
+      "name": "AIMZ (mzlone.top)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://mzlone.top",
+      "pricingUrl": "https://mzlone.top/api/pricing",
+      "statusUrl": "https://mzlone.top/api/status",
+      "maxModels": 24,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "轻量独立 New-API 编程小站，建议按需小额充值"
+    },
+    {
+      "id": "agentrouter",
+      "name": "AgentRouter (agentrouter.org)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://agentrouter.org",
+      "pricingUrl": "https://agentrouter.org/api/pricing",
+      "statusUrl": "https://agentrouter.org/api/status",
+      "maxModels": 20,
+      "paymentMethods": [
+        "免费额度",
+        "按量"
+      ],
+      "regionNote": "开发者社区 Agent 中转站，公开价目实时同步"
+    },
+    {
+      "id": "docode",
+      "name": "DoCode (docode.cc)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://docode.cc",
+      "statusUrl": "https://docode.cc/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "热门 Claude Code / Codex 中转站，具体倍率需登录后在控制台查看"
+    },
+    {
+      "id": "wanjiadenghuo",
+      "name": "万家灯火 (wjapi.vip)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://wjapi.vip",
+      "statusUrl": "https://wjapi.vip/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 编程中转站，模型广场需登录后查看"
+    },
+    {
+      "id": "kktoken",
+      "name": "KKtoken AI (kktoken.cc)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://kktoken.cc",
+      "statusUrl": "https://kktoken.cc/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "独立编程中转站，实时探测在线状态，价目需登录查看"
+    },
+    {
+      "id": "runanytime",
+      "name": "Runanytime 公益站 (hxi.me)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://runanytime.hxi.me",
+      "statusUrl": "https://runanytime.hxi.me/api/status",
+      "paymentMethods": [
+        "公益签到",
+        "按量"
+      ],
+      "regionNote": "社区知名草根编程公益/中转站，定时监测在线率"
+    },
+    {
+      "id": "teapotrouter",
+      "name": "TeapotRouter (teapotrouter.com)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://teapotrouter.com",
+      "statusUrl": "https://teapotrouter.com/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "独立 New-API 编程中转站，价目需登录后台查看"
+    },
+    {
+      "id": "omniai",
+      "name": "OmniAI (sub.omniai.cc)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://sub.omniai.cc",
+      "statusUrl": "https://sub.omniai.cc/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 独立拼车中转站，需登录后查看当前可用分组"
+    },
+    {
+      "id": "happycode",
+      "name": "Happy Code (happycodeai.com)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://happycodeai.com",
+      "statusUrl": "https://happycodeai.com/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 编程中转站，需登录后查看具体分组与单价"
+    },
+    {
+      "id": "86gamestore",
+      "name": "86GameStore API (86gamestore.com)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://api.86gamestore.com",
+      "statusUrl": "https://api.86gamestore.com/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API OpenAI/Codex 通道小站，需登录后查价"
+    },
+    {
+      "id": "cheapcodex",
+      "name": "CheapCodex (cheapcodex.online)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://api.cheapcodex.online",
+      "statusUrl": "https://api.cheapcodex.online/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "USDT"
+      ],
+      "regionNote": "Sub2API Codex 低价号池小站，建议小额试水"
+    },
+    {
+      "id": "kedaya",
+      "name": "Kedaya AI (kedaya.ai)",
+      "type": "sub2api",
+      "enabled": true,
+      "homepage": "https://kedaya.ai",
+      "pricingUrl": "https://kedaya.ai/api/v1/model-plaza",
+      "statusUrl": "https://kedaya.ai/api/v1/settings/public",
+      "cnyPerCredit": 1,
+      "maxModels": 48,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 多分组站（1元=1额度，23个公开分组，含显式缓存读写价）"
+    },
+    {
+      "id": "cocoapi",
+      "name": "COCO API (cocoapi.top)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.cocoapi.top",
+      "pricingUrl": "https://api.cocoapi.top/api/pricing",
+      "statusUrl": "https://api.cocoapi.top/api/status",
+      "maxModels": 42,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "390+ 全模型 New-API 中转站"
+    },
+    {
+      "id": "poloai",
+      "name": "PoloAPI (poloai.top)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://poloai.top",
+      "pricingUrl": "https://poloai.top/api/pricing",
+      "statusUrl": "https://poloai.top/api/status",
+      "maxModels": 42,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "300+ 模型 New-API 聚合站"
+    },
+    {
+      "id": "tryallapi",
+      "name": "TryAllAPI (maynor1024.live)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.maynor1024.live",
+      "pricingUrl": "https://api.maynor1024.live/api/pricing",
+      "statusUrl": "https://api.maynor1024.live/api/status",
+      "maxModels": 42,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "290+ 模型 New-API 直连聚合站"
+    },
+    {
+      "id": "laozhang",
+      "name": "LaoZhang API (laozhang.ai)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.laozhang.ai",
+      "pricingUrl": "https://api.laozhang.ai/api/pricing",
+      "statusUrl": "https://api.laozhang.ai/api/status",
+      "maxModels": 40,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "240+ 模型热门 New-API 中转站"
+    },
+    {
+      "id": "cmapi",
+      "name": "CM-API 公益站 (chengmo.cc.cd)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.chengmo.cc.cd",
+      "pricingUrl": "https://api.chengmo.cc.cd/api/pricing",
+      "statusUrl": "https://api.chengmo.cc.cd/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "公益额度",
+        "按量"
+      ],
+      "regionNote": "200+ 模型社区 New-API 公益/中转站"
+    },
+    {
+      "id": "onechats",
+      "name": "OneChat API (onechats.top)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.onechats.top",
+      "pricingUrl": "https://api.onechats.top/api/pricing",
+      "statusUrl": "https://api.onechats.top/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "155+ 模型低倍率 New-API 中转站"
+    },
+    {
+      "id": "kuaipao",
+      "name": "快跑 API (kuaipao.ai)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://kuaipao.ai",
+      "pricingUrl": "https://kuaipao.ai/api/pricing",
+      "statusUrl": "https://kuaipao.ai/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "127+ 模型低倍率 New-API 中转站"
+    },
+    {
+      "id": "lingyaai",
+      "name": "灵芽 API (lingyaai.cn)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.lingyaai.cn",
+      "pricingUrl": "https://api.lingyaai.cn/api/pricing",
+      "statusUrl": "https://api.lingyaai.cn/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "国内低延迟 New-API 中转站"
+    },
+    {
+      "id": "yisama",
+      "name": "YisamaAPI (yisama.asia)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.yisama.asia",
+      "pricingUrl": "https://api.yisama.asia/api/pricing",
+      "statusUrl": "https://api.yisama.asia/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "76+ 模型独立 New-API 中转站"
+    },
+    {
+      "id": "openoneapi",
+      "name": "OpenOneApi (openoneapi.com)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://openoneapi.com",
+      "pricingUrl": "https://openoneapi.com/api/pricing",
+      "statusUrl": "https://openoneapi.com/api/status",
+      "maxModels": 32,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "52+ 模型 New-API 中转站"
+    },
+    {
+      "id": "ikuncode",
+      "name": "IKunCode (ikuncode.cc)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.ikuncode.cc",
+      "pricingUrl": "https://api.ikuncode.cc/api/pricing",
+      "statusUrl": "https://api.ikuncode.cc/api/status",
+      "maxModels": 32,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Claude Code / Codex 专用 New-API 站"
+    },
+    {
+      "id": "kemeng",
+      "name": "可萌中转站 (api456.me)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api456.me",
+      "pricingUrl": "https://api456.me/api/pricing",
+      "statusUrl": "https://api456.me/api/status",
+      "maxModels": 32,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "独立 New-API 小站，公开价目"
+    },
+    {
+      "id": "newapione",
+      "name": "NewAPI One (newapi.one)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://newapi.one",
+      "pricingUrl": "https://newapi.one/api/pricing",
+      "statusUrl": "https://newapi.one/api/status",
+      "maxModels": 24,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "轻量 New-API 站"
+    },
+    {
+      "id": "pomelo",
+      "name": "Pomelo API (api.67.si)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.67.si",
+      "pricingUrl": "https://api.67.si/api/pricing",
+      "statusUrl": "https://api.67.si/api/status",
+      "maxModels": 20,
+      "paymentMethods": [
+        "公益额度",
+        "按量"
+      ],
+      "regionNote": "轻量独立 New-API 小站"
+    },
+    {
+      "id": "huanapi",
+      "name": "Huan API (huan666.de)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://ai.huan666.de",
+      "pricingUrl": "https://ai.huan666.de/api/pricing",
+      "statusUrl": "https://ai.huan666.de/api/status",
+      "maxModels": 16,
+      "paymentMethods": [
+        "按量"
+      ],
+      "regionNote": "个人独立小站"
+    },
+    {
+      "id": "dmxapi",
+      "name": "DMXAPI (dmxapi.cn)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://www.dmxapi.cn",
+      "statusUrl": "https://www.dmxapi.cn/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信",
+        "对公"
+      ],
+      "regionNote": "主流聚合 API 平台，登录后查价"
+    },
+    {
+      "id": "aihubmix",
+      "name": "AIHubMix (aihubmix.com)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://aihubmix.com",
+      "statusUrl": "https://aihubmix.com/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信",
+        "信用卡"
+      ],
+      "regionNote": "知名全模型聚合路由，登录后查价"
+    },
+    {
+      "id": "yunwu",
+      "name": "云雾 API (yunwu.ai)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://yunwu.ai",
+      "statusUrl": "https://yunwu.ai/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "热门多模型商业中转站，登录后查价"
+    },
+    {
+      "id": "vapi-gptge",
+      "name": "V-API (gpt.ge)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://api.gpt.ge",
+      "statusUrl": "https://api.gpt.ge/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "老牌商业聚合中转，登录后查价"
+    },
+    {
+      "id": "vectorengine",
+      "name": "向量引擎 (vectorengine.ai)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://api.vectorengine.ai",
+      "statusUrl": "https://api.vectorengine.ai/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "多模型企业与个人中转站，登录后查价"
+    },
+    {
+      "id": "openkey",
+      "name": "OpenKey (openkey.cloud)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://openkey.cloud",
+      "statusUrl": "https://openkey.cloud/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "老牌独立中转站，登录后查价"
+    },
+    {
+      "id": "chatfire",
+      "name": "ChatfireAPI (chatfire.cn)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://api.chatfire.cn",
+      "statusUrl": "https://api.chatfire.cn/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "低延迟独立中转站，登录后查价"
+    },
+    {
+      "id": "cpass",
+      "name": "Cpass API (cpass.cc)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://api.cpass.cc",
+      "statusUrl": "https://api.cpass.cc/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "独立聚合中转站，登录后查价"
+    },
+    {
+      "id": "yuecheng",
+      "name": "月城公益站 (52ccl.net)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://52ccl.net",
+      "statusUrl": "https://52ccl.net/api/status",
+      "paymentMethods": [
+        "公益签到"
+      ],
+      "regionNote": "社区公益中转站，定时监测在线率"
+    },
+    {
+      "id": "api42x",
+      "name": "42 API (api.42x.shop)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://api.42x.shop",
+      "statusUrl": "https://api.42x.shop/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "独立小站，登录后查价"
+    },
+    {
+      "id": "wx-apiai",
+      "name": "APIAI 兼营中转 (wx.apiai.cyou)",
+      "type": "sub2api",
+      "enabled": true,
+      "homepage": "https://wx.apiai.cyou",
+      "pricingUrl": "https://wx.apiai.cyou/api/v1/model-plaza",
+      "statusUrl": "https://wx.apiai.cyou/api/v1/settings/public",
+      "cnyPerCredit": 1,
+      "maxModels": 48,
+      "paymentMethods": [
+        "支付宝",
+        "微信",
+        "发卡"
+      ],
+      "regionNote": "号商兼营 Sub2API 站（39个分组，含 0.03x GPT特惠 / 0.07x Kiro / GPT不降智）"
+    },
+    {
+      "id": "chiyicn",
+      "name": "词易 API (chiyicn.com)",
+      "type": "sub2api",
+      "enabled": true,
+      "homepage": "https://chiyicn.com",
+      "pricingUrl": "https://chiyicn.com/api/v1/model-plaza",
+      "statusUrl": "https://chiyicn.com/api/v1/settings/public",
+      "cnyPerCredit": 1,
+      "maxModels": 48,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 多分组站（15个分组，含 Codex Plus/Pro 号池、CC AWS 与高稳专线）"
+    },
+    {
+      "id": "linoroute",
+      "name": "LinoRoute (linoroute.com)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://linoroute.com",
+      "pricingUrl": "https://linoroute.com/api/pricing",
+      "statusUrl": "https://linoroute.com/api/status",
+      "maxModels": 40,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "290+ 模型 New-API 聚合站"
+    },
+    {
+      "id": "aipipe",
+      "name": "AIpipe (aipipe.pro)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://aipipe.pro",
+      "pricingUrl": "https://aipipe.pro/api/pricing",
+      "statusUrl": "https://aipipe.pro/api/status",
+      "maxModels": 40,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "185+ 模型 New-API 聚合站"
+    },
+    {
+      "id": "code9527",
+      "name": "9527CODE (9527.codes)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://9527.codes",
+      "pricingUrl": "https://9527.codes/api/pricing",
+      "statusUrl": "https://9527.codes/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "120+ 模型编程 New-API 站"
+    },
+    {
+      "id": "api88",
+      "name": "88API 聚合 (88api.ai)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://88api.ai",
+      "pricingUrl": "https://88api.ai/api/pricing",
+      "statusUrl": "https://88api.ai/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "107+ 模型 New-API 聚合站"
+    },
+    {
+      "id": "aimoniker",
+      "name": "Moniker (aimoniker.top)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://aimoniker.top",
+      "pricingUrl": "https://aimoniker.top/api/pricing",
+      "statusUrl": "https://aimoniker.top/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "89+ 模型独立 New-API 中转站"
+    },
+    {
+      "id": "moeapi",
+      "name": "Moe API (moeapi.cloud)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://moeapi.cloud",
+      "pricingUrl": "https://moeapi.cloud/api/pricing",
+      "statusUrl": "https://moeapi.cloud/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "88+ 模型独立 New-API 站"
+    },
+    {
+      "id": "modelflare",
+      "name": "Modelflare (modelflare.dev)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://origin.modelflare.dev",
+      "pricingUrl": "https://origin.modelflare.dev/api/pricing",
+      "statusUrl": "https://origin.modelflare.dev/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "80+ 模型独立 New-API 站"
+    },
+    {
+      "id": "yomiapi",
+      "name": "Yomi API (yomiapi.com)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://console.yomiapi.com",
+      "pricingUrl": "https://console.yomiapi.com/api/pricing",
+      "statusUrl": "https://console.yomiapi.com/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "68+ 模型商业 New-API 站"
+    },
+    {
+      "id": "tbtk",
+      "name": "Tongba Tokens (tbtk.asia)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://tbtk.asia",
+      "pricingUrl": "https://tbtk.asia/api/pricing",
+      "statusUrl": "https://tbtk.asia/api/status",
+      "maxModels": 30,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "40+ 模型轻量 New-API 站"
+    },
+    {
+      "id": "noonoo",
+      "name": "noonoo AI (noonoo.ai)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://noonoo.ai",
+      "pricingUrl": "https://noonoo.ai/api/pricing",
+      "statusUrl": "https://noonoo.ai/api/status",
+      "maxModels": 24,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "独立 New-API 小站"
+    },
+    {
+      "id": "tokenplayer",
+      "name": "词元玩家 (tokenplayer.cn)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://tokenplayer.cn",
+      "pricingUrl": "https://tokenplayer.cn/api/pricing",
+      "statusUrl": "https://tokenplayer.cn/api/status",
+      "maxModels": 20,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "低延迟独立 New-API 小站"
+    },
+    {
+      "id": "smartxai-relay",
+      "name": "Smartx AI 兼营中转 (smartxai.cn)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://api.smartxai.cn",
+      "statusUrl": "https://api.smartxai.cn/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信",
+        "链动小铺"
+      ],
+      "regionNote": "链动小铺号商 Smartx AI 兼营中转站，登录后查价"
+    },
+    {
+      "id": "totokens",
+      "name": "To-Tokens (totokens.cc)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://totokens.cc",
+      "statusUrl": "https://totokens.cc/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 中转站，登录后查价"
+    },
+    {
+      "id": "sudeng",
+      "name": "速蹬 API (sudeng.cc)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://sudeng.cc",
+      "statusUrl": "https://sudeng.cc/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 编程中转站，登录后查价"
+    },
+    {
+      "id": "lingsuan",
+      "name": "灵算 API (lingsuan.si)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://lingsuan.si",
+      "statusUrl": "https://lingsuan.si/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 中转站，登录后查价"
+    },
+    {
+      "id": "toolcode",
+      "name": "ToolCode (toolcode.cc)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://toolcode.cc",
+      "statusUrl": "https://toolcode.cc/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 编程中转站，登录后查价"
+    },
+    {
+      "id": "yundu",
+      "name": "云渡 API (yundu.lol)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://yundu.lol",
+      "statusUrl": "https://yundu.lol/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 独立中转站，登录后查价"
+    },
+    {
+      "id": "oenai-relay",
+      "name": "OenAI 兼营中转 (oenai.cc.cd)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://oenai.cc.cd",
+      "pricingUrl": "https://oenai.cc.cd/api/pricing",
+      "statusUrl": "https://oenai.cc.cd/api/status",
+      "maxModels": 40,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "号商聚合圈兼营 New-API 中转站，95 模型公开价目"
+    },
+    {
+      "id": "freebird-relay",
+      "name": "Free Bird API (freebird2913.tech)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://llmai.freebird2913.tech",
+      "pricingUrl": "https://llmai.freebird2913.tech/api/pricing",
+      "statusUrl": "https://llmai.freebird2913.tech/api/status",
+      "maxModels": 40,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "发卡圈兼营 New-API 中转站，47 模型公开价目"
+    },
+    {
+      "id": "oaido-relay",
+      "name": "OAI DO 兼营中转 (api.oai.do)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://api.oai.do",
+      "statusUrl": "https://api.oai.do/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信",
+        "云猫寄售"
+      ],
+      "regionNote": "云猫寄售号商 OAI DO 兼营 Sub2API 中转站，登录后查价"
+    },
+    {
+      "id": "52api-relay",
+      "name": "52API 兼营中转 (sub2api.52ai.pro)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://sub2api.52ai.pro",
+      "statusUrl": "https://sub2api.52ai.pro/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信",
+        "云猫寄售"
+      ],
+      "regionNote": "云猫寄售号商 AI杂货铺 兼营 Sub2API 中转站，登录后查价"
+    },
+    {
+      "id": "lanbuff",
+      "name": "蓝博 API (lanbuff.app)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://lanbuff.app",
+      "pricingUrl": "https://lanbuff.app/api/pricing",
+      "statusUrl": "https://lanbuff.app/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "290 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "apiniuma",
+      "name": "API牛马 (apiniuma.com)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://apiniuma.com",
+      "pricingUrl": "https://apiniuma.com/api/pricing",
+      "statusUrl": "https://apiniuma.com/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "290 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "orcarouter",
+      "name": "OrcaRouter (orcarouter.ai)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://www.orcarouter.ai",
+      "pricingUrl": "https://www.orcarouter.ai/api/pricing",
+      "statusUrl": "https://www.orcarouter.ai/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "227 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "xingqiao",
+      "name": "星桥 API (xingqiaoapi.cn)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://newapi.xingqiaoapi.cn",
+      "pricingUrl": "https://newapi.xingqiaoapi.cn/api/pricing",
+      "statusUrl": "https://newapi.xingqiaoapi.cn/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "214 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "aiapi52pojie",
+      "name": "52AI API (aiapi.52pojie.xyz)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://aiapi.52pojie.xyz",
+      "pricingUrl": "https://aiapi.52pojie.xyz/api/pricing",
+      "statusUrl": "https://aiapi.52pojie.xyz/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "177 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "apifoo",
+      "name": "api.foo (api.foo)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.foo",
+      "pricingUrl": "https://api.foo/api/pricing",
+      "statusUrl": "https://api.foo/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "136 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "orbelis",
+      "name": "Orbelis (nova.vcrauo.com)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://nova.vcrauo.com",
+      "pricingUrl": "https://nova.vcrauo.com/api/pricing",
+      "statusUrl": "https://nova.vcrauo.com/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "129 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "kapibala",
+      "name": "卡皮巴拉 API (kapibala.asia)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://kapibala.asia",
+      "pricingUrl": "https://kapibala.asia/api/pricing",
+      "statusUrl": "https://kapibala.asia/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "84 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "vsllm",
+      "name": "VSLLM (vsllm.com)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://vsllm.com",
+      "pricingUrl": "https://vsllm.com/api/pricing",
+      "statusUrl": "https://vsllm.com/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "84 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "codex-relay",
+      "name": "Codex Relay (codex-relay.codes)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://codex-relay.codes",
+      "pricingUrl": "https://codex-relay.codes/api/pricing",
+      "statusUrl": "https://codex-relay.codes/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "79 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "moyuu",
+      "name": "Moyuu API (moyuu.cc)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://moyuu.cc",
+      "pricingUrl": "https://moyuu.cc/api/pricing",
+      "statusUrl": "https://moyuu.cc/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "77 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "zeroshell",
+      "name": "ZeroShell (zeroshell.top)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://zeroshell.top",
+      "pricingUrl": "https://zeroshell.top/api/pricing",
+      "statusUrl": "https://zeroshell.top/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "75 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "dawcode",
+      "name": "DawCode (dawclaudecode.com)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://dawclaudecode.com",
+      "pricingUrl": "https://dawclaudecode.com/api/pricing",
+      "statusUrl": "https://dawclaudecode.com/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "73 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "beeaicloud",
+      "name": "蜂桥 AI (beeaicloud.com)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://beeaicloud.com",
+      "pricingUrl": "https://beeaicloud.com/api/pricing",
+      "statusUrl": "https://beeaicloud.com/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "66 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "token8341",
+      "name": "8341Token 工厂 (token8341.com)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.token8341.com",
+      "pricingUrl": "https://api.token8341.com/api/pricing",
+      "statusUrl": "https://api.token8341.com/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "63 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "dabaiai",
+      "name": "大白 AI (ai1.dbcc.cc.cd)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://ai1.dbcc.cc.cd",
+      "pricingUrl": "https://ai1.dbcc.cc.cd/api/pricing",
+      "statusUrl": "https://ai1.dbcc.cc.cd/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "62 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "dxlingxi",
+      "name": "DX API (dxlingxiapi.top)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.dxlingxiapi.top",
+      "pricingUrl": "https://api.dxlingxiapi.top/api/pricing",
+      "statusUrl": "https://api.dxlingxiapi.top/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "56 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "linktoagi",
+      "name": "LinkAGI (linktoagi.com)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.linktoagi.com",
+      "pricingUrl": "https://api.linktoagi.com/api/pricing",
+      "statusUrl": "https://api.linktoagi.com/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "51 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "anticode",
+      "name": "Anticode (anticode.cn)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://anticode.cn",
+      "pricingUrl": "https://anticode.cn/api/pricing",
+      "statusUrl": "https://anticode.cn/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "50 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "otterl",
+      "name": "Otter Link (otterl.com)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://otterl.com",
+      "pricingUrl": "https://otterl.com/api/pricing",
+      "statusUrl": "https://otterl.com/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "50 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "apinebula",
+      "name": "Nebula API (apinebula.ai)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://apinebula.ai",
+      "pricingUrl": "https://apinebula.ai/api/pricing",
+      "statusUrl": "https://apinebula.ai/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "47 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "yunheone",
+      "name": "云核 Code (api.yunhe.one)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.yunhe.one",
+      "pricingUrl": "https://api.yunhe.one/api/pricing",
+      "statusUrl": "https://api.yunhe.one/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "46 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "fourrouter",
+      "name": "4Router (4router.net)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://4router.net",
+      "pricingUrl": "https://4router.net/api/pricing",
+      "statusUrl": "https://4router.net/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "45 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "vm2pro",
+      "name": "VM2 API (vm2.pro)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://vm2.pro",
+      "pricingUrl": "https://vm2.pro/api/pricing",
+      "statusUrl": "https://vm2.pro/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "44 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "tokennexus",
+      "name": "词元枢阁 (api.aisz.mom)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.aisz.mom",
+      "pricingUrl": "https://api.aisz.mom/api/pricing",
+      "statusUrl": "https://api.aisz.mom/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "39 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "wisech",
+      "name": "云枢 AI 国产模型 (ai.wisech.com)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://ai.wisech.com",
+      "pricingUrl": "https://ai.wisech.com/api/pricing",
+      "statusUrl": "https://ai.wisech.com/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "37 国产大模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "axoai",
+      "name": "AxoAI (axoai.cc)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://axoai.cc",
+      "pricingUrl": "https://axoai.cc/api/pricing",
+      "statusUrl": "https://axoai.cc/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "35 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "uu6top",
+      "name": "转转 AI (api.uu6.top)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.uu6.top",
+      "pricingUrl": "https://api.uu6.top/api/pricing",
+      "statusUrl": "https://api.uu6.top/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "35 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "11bookai",
+      "name": "11book.ai (11book.ai)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://11book.ai",
+      "pricingUrl": "https://11book.ai/api/pricing",
+      "statusUrl": "https://11book.ai/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "33 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "aotera",
+      "name": "Aotera (aotera.cc)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://aotera.cc",
+      "pricingUrl": "https://aotera.cc/api/pricing",
+      "statusUrl": "https://aotera.cc/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "23 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "yonshore",
+      "name": "YonshoreAPI (api.yonshore.com)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.yonshore.com",
+      "pricingUrl": "https://api.yonshore.com/api/pricing",
+      "statusUrl": "https://api.yonshore.com/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "20 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "boombit",
+      "name": "BoomBit (boombit.online)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://boombit.online",
+      "pricingUrl": "https://boombit.online/api/pricing",
+      "statusUrl": "https://boombit.online/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "14 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "dayway",
+      "name": "DayWay (dayway.site)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://dayway.site",
+      "pricingUrl": "https://dayway.site/api/pricing",
+      "statusUrl": "https://dayway.site/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "12 模型公开 New-API 价目实时同步"
+    },
+    {
+      "id": "dgbmc",
+      "name": "DGB 公益站 (freeapi.dgbmc.top)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://freeapi.dgbmc.top",
+      "pricingUrl": "https://freeapi.dgbmc.top/api/pricing",
+      "statusUrl": "https://freeapi.dgbmc.top/api/status",
+      "maxModels": 36,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "社区公益 New-API 公开价目实时同步"
+    },
+    {
+      "id": "sub-vcnovb",
+      "name": "VC Sub2API (sub.vcnovb.cn)",
+      "type": "sub2api",
+      "enabled": true,
+      "homepage": "https://sub.vcnovb.cn",
+      "pricingUrl": "https://sub.vcnovb.cn/api/v1/model-plaza",
+      "statusUrl": "https://sub.vcnovb.cn/api/v1/settings/public",
+      "cnyPerCredit": 1,
+      "maxModels": 40,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "46 分组 Sub2API 公开模型广场实时同步"
+    },
+    {
+      "id": "znbcode",
+      "name": "znbcode (znbcode.com)",
+      "type": "sub2api",
+      "enabled": true,
+      "homepage": "https://znbcode.com",
+      "pricingUrl": "https://znbcode.com/api/v1/model-plaza",
+      "statusUrl": "https://znbcode.com/api/v1/settings/public",
+      "cnyPerCredit": 1,
+      "maxModels": 40,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "32 分组 Sub2API 公开模型广场实时同步"
+    },
+    {
+      "id": "relaycore",
+      "name": "RelayCore (relaycore.cn)",
+      "type": "sub2api",
+      "enabled": true,
+      "homepage": "https://relaycore.cn",
+      "pricingUrl": "https://relaycore.cn/api/v1/model-plaza",
+      "statusUrl": "https://relaycore.cn/api/v1/settings/public",
+      "cnyPerCredit": 1,
+      "maxModels": 40,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "28 分组 Sub2API 公开模型广场实时同步"
+    },
+    {
+      "id": "aitokey",
+      "name": "key智 API (aitokey.top)",
+      "type": "sub2api",
+      "enabled": true,
+      "homepage": "https://aitokey.top",
+      "pricingUrl": "https://aitokey.top/api/v1/model-plaza",
+      "statusUrl": "https://aitokey.top/api/v1/settings/public",
+      "cnyPerCredit": 1,
+      "maxModels": 40,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "19 分组 Sub2API 公开模型广场实时同步"
+    },
+    {
+      "id": "otterapi",
+      "name": "OtterAPI (otterapi.top)",
+      "type": "sub2api",
+      "enabled": true,
+      "homepage": "https://otterapi.top",
+      "pricingUrl": "https://otterapi.top/api/v1/model-plaza",
+      "statusUrl": "https://otterapi.top/api/v1/settings/public",
+      "cnyPerCredit": 1,
+      "maxModels": 40,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "17 分组 Sub2API 公开模型广场实时同步"
+    },
+    {
+      "id": "vibeloop",
+      "name": "Loop.Ai (vibeloop.cc)",
+      "type": "sub2api",
+      "enabled": true,
+      "homepage": "https://vibeloop.cc",
+      "pricingUrl": "https://vibeloop.cc/api/v1/model-plaza",
+      "statusUrl": "https://vibeloop.cc/api/v1/settings/public",
+      "cnyPerCredit": 1,
+      "maxModels": 40,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "12 分组 Sub2API 公开模型广场实时同步"
+    },
+    {
+      "id": "huanvel",
+      "name": "Huanvel 拼车中转 (huanvel.com)",
+      "type": "sub2api",
+      "enabled": true,
+      "homepage": "https://huanvel.com",
+      "pricingUrl": "https://huanvel.com/api/v1/model-plaza",
+      "statusUrl": "https://huanvel.com/api/v1/settings/public",
+      "cnyPerCredit": 1,
+      "maxModels": 40,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Claude / Codex 拼车 Sub2API 公开价目"
+    },
+    {
+      "id": "modelport",
+      "name": "ModelPort (modelport.link)",
+      "type": "sub2api",
+      "enabled": true,
+      "homepage": "https://modelport.link",
+      "pricingUrl": "https://modelport.link/api/v1/model-plaza",
+      "statusUrl": "https://modelport.link/api/v1/settings/public",
+      "cnyPerCredit": 1,
+      "maxModels": 40,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 公开模型广场实时同步"
+    },
+    {
+      "id": "fastaitoken",
+      "name": "FastAI (fastaitoken.com)",
+      "type": "sub2api",
+      "enabled": true,
+      "homepage": "https://www.fastaitoken.com",
+      "pricingUrl": "https://www.fastaitoken.com/api/v1/model-plaza",
+      "statusUrl": "https://www.fastaitoken.com/api/v1/settings/public",
+      "cnyPerCredit": 1,
+      "maxModels": 40,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 公开模型广场实时同步"
+    },
+    {
+      "id": "l7shop",
+      "name": "L7shop 中转 (l7shop.xyz)",
+      "type": "sub2api",
+      "enabled": true,
+      "homepage": "https://l7shop.xyz",
+      "pricingUrl": "https://l7shop.xyz/api/v1/model-plaza",
+      "statusUrl": "https://l7shop.xyz/api/v1/settings/public",
+      "cnyPerCredit": 1,
+      "maxModels": 40,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "DeepSeek / GPT Sub2API 公开模型广场"
+    },
+    {
+      "id": "gptzzz",
+      "name": "gptzzz.ai (gptzzz.ai)",
+      "type": "sub2api",
+      "enabled": true,
+      "homepage": "https://gptzzz.ai",
+      "pricingUrl": "https://gptzzz.ai/api/v1/model-plaza",
+      "statusUrl": "https://gptzzz.ai/api/v1/settings/public",
+      "cnyPerCredit": 1,
+      "maxModels": 40,
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 公开模型广场实时同步"
+    },
+    {
+      "id": "nexarelay",
+      "name": "NexaRelay (api.nexarelay.com)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://api.nexarelay.com",
+      "statusUrl": "https://api.nexarelay.com/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 中转站，登录后查价"
+    },
+    {
+      "id": "straitapi",
+      "name": "StraitAPI (straitapi.com)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://straitapi.com",
+      "statusUrl": "https://straitapi.com/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "New-API 中转站，登录后查价"
+    },
+    {
+      "id": "sudoflow",
+      "name": "SudoFlow (sudoflow.top)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://sudoflow.top",
+      "statusUrl": "https://sudoflow.top/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "New-API 中转站，登录后查价"
+    },
+    {
+      "id": "alsl-code",
+      "name": "Code Api (ai.alsl.xyz)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://ai.alsl.xyz",
+      "statusUrl": "https://ai.alsl.xyz/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 编程中转站，登录后查价"
+    },
+    {
+      "id": "xxs-gongyi",
+      "name": "小学生公益站 (xxs.l.cd)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://xxs.l.cd",
+      "statusUrl": "https://xxs.l.cd/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "社区公益 New-API 站，登录后查价"
+    },
+    {
+      "id": "duzhouai",
+      "name": "渡舟 AI (duzhouai.ccwu.cc)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://duzhouai.ccwu.cc",
+      "statusUrl": "https://duzhouai.ccwu.cc/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 中转站，登录后查价"
+    },
+    {
+      "id": "chhlink",
+      "name": "CHH API (api.chhlink.xyz)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://api.chhlink.xyz",
+      "statusUrl": "https://api.chhlink.xyz/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 中转站，登录后查价"
+    },
+    {
+      "id": "guyscode",
+      "name": "Guyscode (guyscode.com)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://www.guyscode.com",
+      "statusUrl": "https://www.guyscode.com/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 编程中转站，登录后查价"
+    },
+    {
+      "id": "yunzhouapi",
+      "name": "云舟 API (cli.999554.xyz)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://cli.999554.xyz",
+      "statusUrl": "https://cli.999554.xyz/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "New-API 中转站，登录后查价"
+    },
+    {
+      "id": "jianzhile",
+      "name": "简直了 API (jianzhile.vip)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://jianzhile.vip",
+      "statusUrl": "https://jianzhile.vip/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "New-API 中转站，登录后查价"
+    },
+    {
+      "id": "aiaiai001",
+      "name": "AIAIAI 工具箱 (aiaiai001.com)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://api.aiaiai001.com",
+      "statusUrl": "https://api.aiaiai001.com/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "New-API 中转站，登录后查价"
+    },
+    {
+      "id": "qiwuliu",
+      "name": "启悟流 (756777.xyz)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://756777.xyz",
+      "statusUrl": "https://756777.xyz/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 中转站，登录后查价"
+    },
+    {
+      "id": "j3gb-vip",
+      "name": "J3GB API (vip.j3gb.com)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://vip.j3gb.com",
+      "statusUrl": "https://vip.j3gb.com/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 中转站，登录后查价"
+    },
+    {
+      "id": "nexahub",
+      "name": "NexaHub AI (ai.nexahub.one)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://ai.nexahub.one",
+      "statusUrl": "https://ai.nexahub.one/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 中转站，登录后查价"
+    },
+    {
+      "id": "aiokclub",
+      "name": "Aiok API (aiok.club)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://aiok.club",
+      "statusUrl": "https://aiok.club/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 中转站，登录后查价"
+    },
+    {
+      "id": "apikeyfun",
+      "name": "APIKEY.FAN (apikey.fun)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://apikey.fun",
+      "statusUrl": "https://apikey.fun/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 中转站，登录后查价"
+    },
+    {
+      "id": "docodecc",
+      "name": "DoCode (api.docode.cc)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://api.docode.cc",
+      "statusUrl": "https://api.docode.cc/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "New-API 编程中转站，登录后查价"
+    },
+    {
+      "id": "chatflowsai",
+      "name": "ChatflowsAI (ai.chatflowsai.com)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://ai.chatflowsai.com",
+      "statusUrl": "https://ai.chatflowsai.com/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 中转站，登录后查价"
+    },
+    {
+      "id": "xiaobaicode",
+      "name": "小白 Code (token.dialoguedui.com)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://token.dialoguedui.com",
+      "statusUrl": "https://token.dialoguedui.com/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 编程中转站，登录后查价"
+    },
+    {
+      "id": "superapibuzz",
+      "name": "SuperAPI (superapi.buzz)",
+      "type": "relay-probe",
+      "enabled": false,
+      "homepage": "https://superapi.buzz",
+      "statusUrl": "https://superapi.buzz/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "New-API 中转站，登录后查价"
+    },
+    {
+      "id": "agentrouter-ps",
+      "name": "Agent Router (ps.air-outer.com)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://ps.air-outer.com",
+      "statusUrl": "https://ps.air-outer.com/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "New-API Agent 中转站，登录后查价"
+    },
+    {
+      "id": "horizon-el",
+      "name": "Horizon API (everythinglink.site)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://api.everythinglink.site",
+      "statusUrl": "https://api.everythinglink.site/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 中转站，登录后查价"
+    },
+    {
+      "id": "hezubus",
+      "name": "合租巴士 API (hezubus.cc)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://hezubus.cc",
+      "statusUrl": "https://hezubus.cc/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "合租兼营 New-API 中转站，登录后查价"
+    },
+    {
+      "id": "molifangapi",
+      "name": "MoLiFang (molifangapi.com)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://molifangapi.com",
+      "statusUrl": "https://molifangapi.com/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 中转站，登录后查价"
+    },
+    {
+      "id": "kuafushe",
+      "name": "夸父社 API (kuafushe.cc)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://kuafushe.cc",
+      "statusUrl": "https://kuafushe.cc/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 中转站，登录后查价"
+    },
+    {
+      "id": "beiluoxi",
+      "name": "北洛 API (beiluoxi.xyz)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://beiluoxi.xyz",
+      "statusUrl": "https://beiluoxi.xyz/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 中转站，登录后查价"
+    },
+    {
+      "id": "tokenskingdom",
+      "name": "Tokens 王国 (tokenskingdom.com)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://tokenskingdom.com",
+      "statusUrl": "https://tokenskingdom.com/api/v1/settings/public",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "Sub2API 中转站，登录后查价"
+    },
+    {
+      "id": "huainova",
+      "name": "Huainova (ai.huaibao.top)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://ai.huaibao.top",
+      "statusUrl": "https://ai.huaibao.top/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "New-API 中转站，登录后查价"
+    },
+    {
+      "id": "plusapicn",
+      "name": "千流 API (plusapi.cn)",
+      "type": "relay-probe",
+      "enabled": true,
+      "homepage": "https://www.plusapi.cn",
+      "statusUrl": "https://www.plusapi.cn/api/status",
+      "paymentMethods": [
+        "支付宝",
+        "微信"
+      ],
+      "regionNote": "New-API 中转站，登录后查价"
     },
     {
       "id": "models-dev",
@@ -100,7 +2322,9 @@
       "enabled": true,
       "homepage": "https://models.dev",
       "pricingUrl": "https://models.dev/api.json",
-      "paymentMethods": ["官方直连"],
+      "paymentMethods": [
+        "官方直连"
+      ],
       "regionNote": "聚合 OpenAI / Anthropic / Google / DeepSeek / xAI / Qwen / GLM / Kimi 官方公开价目与发布时间线"
     }
   ],
@@ -302,6 +2526,78 @@
       "payment": "外币卡",
       "url": "https://www.midjourney.com",
       "notes": "Basic 档每月约 200 张 Fast 图，用于生图方案横向对比"
+    },
+    {
+      "id": "official-deepseek",
+      "product": "DeepSeek 官网 / API",
+      "category": "domestic",
+      "vendor": "DeepSeek",
+      "sourceType": "official",
+      "sourceName": "DeepSeek 官方开放平台",
+      "form": "官方独享订阅",
+      "priceCny": 20,
+      "originalPrice": "网页免费 / API 按量起充 ¥20",
+      "billingCycle": "按量",
+      "region": "国区直连",
+      "warranty": "官方账单保障",
+      "riskLevel": "low",
+      "payment": "支付宝 / 微信",
+      "url": "https://platform.deepseek.com/",
+      "notes": "DeepSeek 网页/App 免费可用，API 按量直充无门槛"
+    },
+    {
+      "id": "official-glm-coding",
+      "product": "智谱 GLM Coding Plan",
+      "category": "domestic",
+      "vendor": "智谱 GLM",
+      "sourceType": "official",
+      "sourceName": "智谱开放平台 (bigmodel.cn)",
+      "form": "官方独享订阅",
+      "priceCny": 20,
+      "originalPrice": "¥20/月 (Lite 编程套餐)",
+      "billingCycle": "月付",
+      "region": "国区直连",
+      "warranty": "官方账单保障",
+      "riskLevel": "low",
+      "payment": "支付宝 / 微信 / 对公",
+      "url": "https://open.bigmodel.cn/",
+      "notes": "智谱 GLM 编程包月订阅基准，适配 Claude Code / Cline 等工具"
+    },
+    {
+      "id": "official-kimi",
+      "product": "Kimi 会员",
+      "category": "domestic",
+      "vendor": "Kimi",
+      "sourceType": "official",
+      "sourceName": "月之暗面 Kimi 官网",
+      "form": "官方独享订阅",
+      "priceCny": 49,
+      "originalPrice": "¥49/月",
+      "billingCycle": "月付",
+      "region": "国区直连",
+      "warranty": "官方账单保障",
+      "riskLevel": "low",
+      "payment": "支付宝 / 微信",
+      "url": "https://kimi.moonshot.cn/",
+      "notes": "Kimi 高阶会员与深度研究官方月付基准"
+    },
+    {
+      "id": "official-minimax",
+      "product": "MiniMax 会员",
+      "category": "domestic",
+      "vendor": "MiniMax",
+      "sourceType": "official",
+      "sourceName": "MiniMax 开放平台 / 海螺 AI",
+      "form": "官方独享订阅",
+      "priceCny": 29,
+      "originalPrice": "¥29/月起",
+      "billingCycle": "月付",
+      "region": "国区直连",
+      "warranty": "官方账单保障",
+      "riskLevel": "low",
+      "payment": "支付宝 / 微信",
+      "url": "https://platform.minimaxi.com/",
+      "notes": "MiniMax 文本/Coding 与海螺视频会员官方基准"
     }
   ],
   "officialRegionComparison": [
@@ -311,10 +2607,30 @@
       "usOriginal": "$20.00/月",
       "usCny": 145,
       "lowRegions": [
-        { "region": "菲律宾 (App Store/网页)", "localPrice": "₱1,190/月", "approxCny": 148, "note": "主流正规代充渠道常用区，风控低" },
-        { "region": "尼日利亚 (App Store)", "localPrice": "₦9,900/月", "approxCny": 48, "note": "历史低价区，需当地礼品卡且价格易随汇率回调" },
-        { "region": "土耳其 (App Store)", "localPrice": "₺499.99/月", "approxCny": 102, "note": "App Store 多次调价后优惠幅度收窄" },
-        { "region": "印度 (ChatGPT Go / Plus)", "localPrice": "₹399 (Go) / ₹1,999 (Plus)", "approxCny": 34, "note": "印度/部分新兴区提供低价 ChatGPT Go 轻量档" }
+        {
+          "region": "菲律宾 (App Store/网页)",
+          "localPrice": "₱1,190/月",
+          "approxCny": 148,
+          "note": "主流正规代充渠道常用区，风控低"
+        },
+        {
+          "region": "尼日利亚 (App Store)",
+          "localPrice": "₦9,900/月",
+          "approxCny": 48,
+          "note": "历史低价区，需当地礼品卡且价格易随汇率回调"
+        },
+        {
+          "region": "土耳其 (App Store)",
+          "localPrice": "₺499.99/月",
+          "approxCny": 102,
+          "note": "App Store 多次调价后优惠幅度收窄"
+        },
+        {
+          "region": "印度 (ChatGPT Go / Plus)",
+          "localPrice": "₹399 (Go) / ₹1,999 (Plus)",
+          "approxCny": 34,
+          "note": "印度/部分新兴区提供低价 ChatGPT Go 轻量档"
+        }
       ],
       "officialUrl": "https://chatgpt.com/pricing"
     },
@@ -324,8 +2640,18 @@
       "usOriginal": "$20 / $100 / $200",
       "usCny": 145,
       "lowRegions": [
-        { "region": "美区 / 港区 App Store", "localPrice": "$19.99 / HK$158", "approxCny": 145, "note": "Apple 内购走礼品卡相对抗风控，但需注意环境纯净度" },
-        { "region": "土耳其 / 日区 App Store", "localPrice": "按区微调", "approxCny": 135, "note": "Anthropic 对跨区与异常支付风控极严，低价区易触发封号" }
+        {
+          "region": "美区 / 港区 App Store",
+          "localPrice": "$19.99 / HK$158",
+          "approxCny": 145,
+          "note": "Apple 内购走礼品卡相对抗风控，但需注意环境纯净度"
+        },
+        {
+          "region": "土耳其 / 日区 App Store",
+          "localPrice": "按区微调",
+          "approxCny": 135,
+          "note": "Anthropic 对跨区与异常支付风控极严，低价区易触发封号"
+        }
       ],
       "officialUrl": "https://claude.ai/pricing"
     },
@@ -335,8 +2661,18 @@
       "usOriginal": "$19.99/月",
       "usCny": 145,
       "lowRegions": [
-        { "region": "土耳其 Google Play", "localPrice": "₺719.99/月", "approxCny": 145, "note": "需对应区支付资料，支持最多 5 人家庭组共享" },
-        { "region": "高校学生认证优惠", "localPrice": "限时减免/首年优惠", "approxCny": 0, "note": "符合条件的海外 edu 账号可申领官方教育活动" }
+        {
+          "region": "土耳其 Google Play",
+          "localPrice": "₺719.99/月",
+          "approxCny": 145,
+          "note": "需对应区支付资料，支持最多 5 人家庭组共享"
+        },
+        {
+          "region": "高校学生认证优惠",
+          "localPrice": "限时减免/首年优惠",
+          "approxCny": 0,
+          "note": "符合条件的海外 edu 账号可申领官方教育活动"
+        }
       ],
       "officialUrl": "https://one.google.com/about/google-ai-plans/"
     },
@@ -346,7 +2682,12 @@
       "usOriginal": "$20 / $60 / $200",
       "usCny": 145,
       "lowRegions": [
-        { "region": "全球统一定价（按美元计费）", "localPrice": "$20/月起（年付8折）", "approxCny": 116, "note": "无低价区套利；官方年付约 $16/月，部分支持支付宝" }
+        {
+          "region": "全球统一定价（按美元计费）",
+          "localPrice": "$20/月起（年付8折）",
+          "approxCny": 116,
+          "note": "无低价区套利；官方年付约 $16/月，部分支持支付宝"
+        }
       ],
       "officialUrl": "https://www.cursor.com/pricing"
     },
@@ -356,7 +2697,12 @@
       "usOriginal": "$30.00/月",
       "usCny": 217.5,
       "lowRegions": [
-        { "region": "X Premium+ 捆绑/低价区 App Store", "localPrice": "按区不同（约 $16–$30）", "approxCny": 120, "note": "不同地区 App Store / 网页端定价差异明显" }
+        {
+          "region": "X Premium+ 捆绑/低价区 App Store",
+          "localPrice": "按区不同（约 $16–$30）",
+          "approxCny": 120,
+          "note": "不同地区 App Store / 网页端定价差异明显"
+        }
       ],
       "officialUrl": "https://grok.com"
     }
@@ -557,6 +2903,1837 @@
       ]
     },
     {
+      "id": "aichongzhi-claude",
+      "name": "AIchongzhi Claude 专页 (aichongzhi.org)",
+      "type": "html-pattern",
+      "enabled": true,
+      "url": "https://aichongzhi.org/claude/",
+      "payment": "支付宝 / 微信",
+      "patterns": [
+        {
+          "title": "Claude Pro 原账号月充 (AIchongzhi)",
+          "product": "Claude Pro",
+          "category": "claude",
+          "vendor": "Anthropic",
+          "form": "独享代充",
+          "regex": "Pro[^¥￥]{0,30}[¥￥]\\s*(\\d{3}(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "个人原号代充，以收银台说明为准"
+        },
+        {
+          "title": "Claude Max 5x ($100) 原账号月充 (AIchongzhi)",
+          "product": "Claude Max 5x ($100)",
+          "category": "claude",
+          "vendor": "Anthropic",
+          "form": "独享代充",
+          "regex": "Max\\s*5[x×][^¥￥]{0,40}[¥￥]\\s*(\\d{3,4}(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "个人原号代充，以收银台说明为准"
+        },
+        {
+          "title": "Claude Max 20x ($200) 原账号月充 (AIchongzhi)",
+          "product": "Claude Max 20x ($200)",
+          "category": "claude",
+          "vendor": "Anthropic",
+          "form": "独享代充",
+          "regex": "Max\\s*20[x×][^¥￥]{0,40}[¥￥]\\s*(1\\d{3}(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "个人原号代充，以收银台说明为准"
+        }
+      ]
+    },
+    {
+      "id": "aichongzhi-gemini",
+      "name": "AIchongzhi Gemini 专页 (aichongzhi.org)",
+      "type": "html-pattern",
+      "enabled": true,
+      "url": "https://aichongzhi.org/gemini/",
+      "payment": "支付宝 / 微信",
+      "patterns": [
+        {
+          "title": "Gemini Pro 原账号月充 (AIchongzhi)",
+          "product": "Gemini Pro / Google One",
+          "category": "gemini",
+          "vendor": "Google",
+          "form": "独享代充",
+          "regex": "Pro[^¥￥]{0,30}[¥￥]\\s*(\\d{2,3}(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "个人原号代充，以收银台说明为准"
+        },
+        {
+          "title": "Gemini Ultra · 100美元档 卡密月付 (AIchongzhi)",
+          "product": "Gemini Ultra",
+          "category": "gemini",
+          "vendor": "Google",
+          "form": "卡密CDK",
+          "regex": "100\\s*美元档\\s*[¥￥]\\s*(\\d{3,4}(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "卡密自助月付，下单前请向客服核对说明"
+        },
+        {
+          "title": "Gemini Ultra · 200美元档 卡密月付 (AIchongzhi)",
+          "product": "Gemini Ultra",
+          "category": "gemini",
+          "vendor": "Google",
+          "form": "卡密CDK",
+          "regex": "200\\s*美元档\\s*[¥￥]\\s*(1\\d{3}(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "卡密自助月付，下单前请向客服核对说明"
+        }
+      ]
+    },
+    {
+      "id": "upgpts",
+      "name": "UPGPTs 订阅代充 (upgpts.com)",
+      "type": "html-pattern",
+      "enabled": true,
+      "url": "https://upgpts.com/",
+      "payment": "支付宝 / 微信",
+      "patterns": [
+        {
+          "title": "ChatGPT Plus 官方原号代充 (UPGPTs)",
+          "product": "ChatGPT Plus",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "regex": "ChatGPT\\s*Plus[^¥￥]{0,40}[¥￥]\\s*(\\d{2,3}(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "支持自助代充，下单前核实售后条款"
+        },
+        {
+          "title": "Claude Pro 官方代充 (UPGPTs)",
+          "product": "Claude Pro",
+          "category": "claude",
+          "vendor": "Anthropic",
+          "form": "独享代充",
+          "regex": "Claude\\s*Pro[^¥￥]{0,40}[¥￥]\\s*(\\d{2,3}(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "支持自助代充，下单前核实售后条款"
+        },
+        {
+          "title": "SuperGrok 会员代充 (UPGPTs)",
+          "product": "SuperGrok",
+          "category": "grok",
+          "vendor": "xAI",
+          "form": "独享代充",
+          "regex": "Grok\\s*4[^¥￥]{0,30}[¥￥]\\s*(\\d{2,3}(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "支持自助代充，下单前核实售后条款"
+        },
+        {
+          "title": "Gemini Pro / Google AI 订阅 (UPGPTs)",
+          "product": "Gemini Pro / Google One",
+          "category": "gemini",
+          "vendor": "Google",
+          "form": "独享成品",
+          "regex": "Gemini\\s*4[^¥￥]{0,30}[¥￥]\\s*(\\d{2,3}(?:\\.\\d{1,2})?)",
+          "riskLevel": "medium",
+          "warranty": "低价渠道请确认交付形式与质保期"
+        }
+      ]
+    },
+    {
+      "id": "chongai",
+      "name": "充AI 订阅商城 (chongai.pro)",
+      "type": "html-pattern",
+      "enabled": true,
+      "url": "https://chongai.pro/",
+      "payment": "支付宝 / 微信",
+      "patterns": [
+        {
+          "title": "ChatGPT Plus 官方代充 (充AI)",
+          "product": "ChatGPT Plus",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "regex": "ChatGPT\\s*Plus[^¥￥]{0,40}[¥￥]\\s*(\\d{2,3}(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "个人原号代充，支持售后核验"
+        },
+        {
+          "title": "ChatGPT Pro 5x/10x ($100) 代充 (充AI)",
+          "product": "ChatGPT Pro 5x ($100)",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "regex": "ChatGPT\\s*Pro[^¥￥]{0,45}[¥￥]\\s*(\\d{3,4}(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "个人原号代充，支持售后核验"
+        },
+        {
+          "title": "Gemini Pro / Google AI 代充 (充AI)",
+          "product": "Gemini Pro / Google One",
+          "category": "gemini",
+          "vendor": "Google",
+          "form": "独享代充",
+          "regex": "Google\\s*AI[^¥￥]{0,40}[¥￥]\\s*(\\d{2,3}(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "个人原号代充，支持售后核验"
+        },
+        {
+          "title": "ChatGPT Go 原账号代充 (充AI)",
+          "product": "ChatGPT Go",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "regex": "ChatGPT\\s*Go[^¥￥]{0,40}[¥￥]\\s*(\\d{2,3}(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "个人原号代充，支持售后核验"
+        }
+      ]
+    },
+    {
+      "id": "gptplus-cc",
+      "name": "GPTPlus.cc 独享直充 (gptplus.cc)",
+      "type": "html-pattern",
+      "enabled": true,
+      "url": "https://gptplus.cc/",
+      "payment": "支付宝 / 微信",
+      "patterns": [
+        {
+          "title": "ChatGPT Plus ($20/月) 独享直充 (GPTPlus.cc)",
+          "product": "ChatGPT Plus",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "regex": "Plus\\s*\\$20\\/月\\s*[¥￥]\\s*(\\d{2,3}(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "标称提供充值凭证，下单前核实售后"
+        },
+        {
+          "title": "ChatGPT Pro 10x ($100/月) 独享直充 (GPTPlus.cc)",
+          "product": "ChatGPT Pro 5x ($100)",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "regex": "Pro\\s*10x\\s*\\$100\\/月\\s*[¥￥]\\s*(\\d{3,4}(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "标称提供充值凭证，下单前核实售后"
+        },
+        {
+          "title": "ChatGPT Pro 20x ($200/月) 独享直充 (GPTPlus.cc)",
+          "product": "ChatGPT Pro 20x ($200)",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "regex": "Pro\\s*20X\\s*\\$200\\/月\\s*[¥￥]\\s*(1\\d{3}(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "标称提供充值凭证，下单前核实售后"
+        }
+      ]
+    },
+    {
+      "id": "onlyai",
+      "name": "OnlyAI 商城 (onlyai.pro)",
+      "type": "acg-faka",
+      "enabled": true,
+      "url": "https://onlyai.pro",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "hongyuhub",
+      "name": "竑予 AI 直通车 (hongyuhub.com)",
+      "type": "acg-faka",
+      "enabled": true,
+      "url": "https://hongyuhub.com",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "zhanghao66",
+      "name": "账号66 批发店 (zhanghao66.com)",
+      "type": "acg-faka",
+      "enabled": true,
+      "url": "https://www.zhanghao66.com",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "web3chirou",
+      "name": "吃肉 AI 发卡 (web3chirou.com)",
+      "type": "acg-faka",
+      "enabled": true,
+      "url": "https://web3chirou.com",
+      "payment": "支付宝 / 微信 / USDT"
+    },
+    {
+      "id": "chatgpt1yuan",
+      "name": "GPT 批发小铺 (chatgpt1yuan.com)",
+      "type": "dujiaoka-hyper",
+      "enabled": true,
+      "url": "https://chatgpt1yuan.com/",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "payforgpt",
+      "name": "PayForGPT 代充 (payforgpt.com)",
+      "type": "json-ld",
+      "enabled": true,
+      "url": "https://payforgpt.com/",
+      "payment": "支付宝 / 微信 / 对公发票"
+    },
+    {
+      "id": "payforchat",
+      "name": "PayForChat 代充 (payforchat.com)",
+      "type": "json-ld",
+      "enabled": true,
+      "url": "https://payforchat.com/",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "upclaude",
+      "name": "UpClaude 代充 (upclaude.com)",
+      "type": "json-ld",
+      "enabled": true,
+      "url": "https://upclaude.com/",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "buygpt-pro",
+      "name": "BuyGPT Pro 商城 (buygpt.pro)",
+      "type": "html-pattern",
+      "enabled": true,
+      "url": "https://buygpt.pro/",
+      "payment": "支付宝 / 微信",
+      "patterns": [
+        {
+          "title": "ChatGPT Plus 会员直充 (BuyGPT Pro)",
+          "product": "ChatGPT Plus",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "regex": "ChatGPT\\s*Plus\\s*(\\d{2,3})\\s*元",
+          "riskLevel": "low",
+          "warranty": "以商品页实时质保说明为准"
+        }
+      ]
+    },
+    {
+      "id": "aicdks",
+      "name": "AI CDK 商店 (aicdks.com)",
+      "type": "html-pattern",
+      "enabled": true,
+      "url": "https://aicdks.com/",
+      "payment": "支付宝 / 微信",
+      "patterns": [
+        {
+          "title": "ChatGPT Plus 官方卡密直充月卡 (AI CDK)",
+          "product": "ChatGPT Plus",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "卡密CDK",
+          "regex": "VISA\\s*代付月卡[^¥￥]{0,30}[¥￥]\\s*(\\d{2,3}(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "保不掉订阅，卡密自助核销"
+        },
+        {
+          "title": "ChatGPT Plus 菲区官方代充 CDK (AI CDK)",
+          "product": "ChatGPT Plus",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "卡密CDK",
+          "regex": "菲区官方代充\\s*CDK[^¥￥]{0,35}[¥￥]\\s*(\\d{2,3}(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "质保订阅30天"
+        },
+        {
+          "title": "Gemini Pro 3个月成品号 (AI CDK)",
+          "product": "Gemini Pro / Google One",
+          "category": "gemini",
+          "vendor": "Google",
+          "form": "独享成品",
+          "regex": "Gemini\\s*Pro\\s*3个月成品号[^¥￥]{0,35}[¥￥]\\s*(\\d{2,3}(?:\\.\\d{1,2})?)",
+          "riskLevel": "medium",
+          "warranty": "质保首登"
+        }
+      ]
+    },
+    {
+      "id": "ldxp-ai888",
+      "name": "ai小铺888 · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "ai888",
+      "url": "https://wzyp.cn/shop/ai888",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-f51wx60h",
+      "name": "AI金牌供应商 · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "f51wx60h",
+      "url": "https://wzyp.cn/shop/f51wx60h",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-ocbp9cjz",
+      "name": "sms688 · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "ocbp9cjz",
+      "url": "https://wzyp.cn/shop/ocbp9cjz",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-smartx",
+      "name": "Smartx AI · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "up1l888r",
+      "url": "https://wzyp.cn/shop/up1l888r",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-ikun666",
+      "name": "iKun AI小铺 · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "ikun666",
+      "url": "https://wzyp.cn/shop/ikun666",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-mengze",
+      "name": "梦泽AI · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "mengze",
+      "url": "https://wzyp.cn/shop/mengze",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-loveai",
+      "name": "星空AI · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "loveai",
+      "url": "https://wzyp.cn/shop/loveai",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-shayulajiao",
+      "name": "鲨鱼辣椒 · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "shayulajiao",
+      "url": "https://wzyp.cn/shop/shayulajiao",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-lanyy",
+      "name": "懒羊羊AI · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "lanyy",
+      "url": "https://wzyp.cn/shop/lanyy",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-chiyu",
+      "name": "chiyu · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "ouj1hpbv",
+      "url": "https://wzyp.cn/shop/ouj1hpbv",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-chaoji",
+      "name": "炒鸡AI店 · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "chaoji",
+      "url": "https://wzyp.cn/shop/chaoji",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-huluwa",
+      "name": "葫芦娃AI · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "b9kfcwfo",
+      "url": "https://wzyp.cn/shop/b9kfcwfo",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-mmdou",
+      "name": "猫猫豆 · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "mmdou",
+      "url": "https://wzyp.cn/shop/mmdou",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-oaoi",
+      "name": "咕咕嘎嘎 · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "oaoi",
+      "url": "https://wzyp.cn/shop/oaoi",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-2425",
+      "name": "牛牛AI · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "2425",
+      "url": "https://wzyp.cn/shop/2425",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-xuebao",
+      "name": "雪豹AI · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "xuebao",
+      "url": "https://wzyp.cn/shop/xuebao",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-paidaxing",
+      "name": "派大星 · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "CBR4ZDJ5",
+      "url": "https://wzyp.cn/shop/CBR4ZDJ5",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-doghubx",
+      "name": "doghubx · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "jbjjwna5",
+      "url": "https://wzyp.cn/shop/jbjjwna5",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-mengze",
+      "name": "Muse海贼团 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "MENGZE",
+      "url": "https://www.16688.com.cn/shop/MENGZE",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-ikun",
+      "name": "空格战神kun · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "IKUN",
+      "url": "https://www.16688.com.cn/shop/IKUN",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-niuniu",
+      "name": "牛牛牛了 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "NIUNIU",
+      "url": "https://www.16688.com.cn/shop/NIUNIU",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-openai",
+      "name": "AI入口 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "OPENAI",
+      "url": "https://www.16688.com.cn/shop/OPENAI",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-wuxianai",
+      "name": "无限AI · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S974477",
+      "url": "https://www.16688.com.cn/shop/WUXIANAI",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-chatgpt",
+      "name": "一苇的AI小铺 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S542868",
+      "url": "https://www.16688.com.cn/shop/CHATGPT",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-aishop",
+      "name": "AI杂货铺 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S199366",
+      "url": "https://www.16688.com.cn/shop/AISHOP",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-plus",
+      "name": "喵咪AI · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S511153",
+      "url": "https://www.16688.com.cn/shop/PLUS",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-superai",
+      "name": "超能AI · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S487408",
+      "url": "https://www.16688.com.cn/shop/SUPERAI",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-gptplus",
+      "name": "AI代理站 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S690929",
+      "url": "https://www.16688.com.cn/shop/GPTPLUS",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "aibuji-acg",
+      "name": "AI补给站 (aibuji.com)",
+      "type": "acg-faka",
+      "enabled": true,
+      "url": "https://aibuji.com",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "talkai-acg",
+      "name": "ai-buy 订阅卡密 (talkai.cyou)",
+      "type": "acg-faka",
+      "enabled": true,
+      "url": "https://talkai.cyou",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "aisou-acg",
+      "name": "Aisou智充 (aisou.pro)",
+      "type": "acg-faka",
+      "enabled": true,
+      "url": "https://aisou.pro",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "rainmaker-acg",
+      "name": "Rainmaker AI小店 (rainmakerplan.com)",
+      "type": "acg-faka",
+      "enabled": true,
+      "url": "https://shop.rainmakerplan.com",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "chongzhen-jsonld",
+      "name": "ChongZhen AI代充 (chong-zhen.com)",
+      "type": "json-ld",
+      "enabled": true,
+      "url": "https://www.chong-zhen.com",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "chongai-pro",
+      "name": "充AI 订阅代充 (chongai.pro)",
+      "type": "html-pattern",
+      "enabled": true,
+      "url": "https://chongai.pro",
+      "payment": "支付宝 / 微信",
+      "patterns": [
+        {
+          "title": "ChatGPT Plus 官方代充 (充AI)",
+          "product": "ChatGPT Plus",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "billingCycle": "月付",
+          "warranty": "自有账号正规充值",
+          "regex": "ChatGPT\\s*Plus[^¥]{0,40}¥\\s*([\\d,]+(?:\\.\\d{1,2})?)"
+        },
+        {
+          "title": "ChatGPT Pro 5x 官方代充 (充AI)",
+          "product": "ChatGPT Pro 5x ($100)",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "billingCycle": "月付",
+          "warranty": "自有账号正规充值",
+          "regex": "ChatGPT\\s*Pro[^¥]{0,40}¥\\s*([\\d,]+(?:\\.\\d{1,2})?)"
+        },
+        {
+          "title": "Gemini Ultra 会员代充 (充AI)",
+          "product": "Gemini Ultra",
+          "category": "gemini",
+          "vendor": "Google",
+          "form": "独享代充",
+          "billingCycle": "月付",
+          "warranty": "自有账号正规充值",
+          "regex": "Ultra\\s*Google\\s*AI[^¥]{0,40}¥\\s*([\\d,]+(?:\\.\\d{1,2})?)"
+        }
+      ]
+    },
+    {
+      "id": "stablecc-max",
+      "name": "StableCC 订阅站 (stableccmax.com)",
+      "type": "html-pattern",
+      "enabled": true,
+      "url": "https://stableccmax.com",
+      "payment": "支付宝 / 微信",
+      "patterns": [
+        {
+          "title": "Claude Pro 独享代充 (StableCC)",
+          "product": "Claude Pro",
+          "category": "claude",
+          "vendor": "Anthropic",
+          "form": "独享代充",
+          "billingCycle": "月付",
+          "warranty": "人工发货质保订阅",
+          "regex": "Claude\\s*Pro\\s*¥\\s*([\\d,]+(?:\\.\\d{1,2})?)"
+        },
+        {
+          "title": "Claude Max 5x 独享代充 (StableCC)",
+          "product": "Claude Max 5x ($100)",
+          "category": "claude",
+          "vendor": "Anthropic",
+          "form": "独享代充",
+          "billingCycle": "月付",
+          "warranty": "人工发货质保订阅",
+          "regex": "Claude\\s*Max\\s*5x\\s*¥\\s*([\\d,]+(?:\\.\\d{1,2})?)"
+        },
+        {
+          "title": "Claude Max 20x 独享代充 (StableCC)",
+          "product": "Claude Max 20x ($200)",
+          "category": "claude",
+          "vendor": "Anthropic",
+          "form": "独享代充",
+          "billingCycle": "月付",
+          "warranty": "人工发货质保订阅",
+          "regex": "Claude\\s*Max\\s*20x\\s*¥\\s*([\\d,]+(?:\\.\\d{1,2})?)"
+        }
+      ]
+    },
+    {
+      "id": "xingbao-shop",
+      "name": "星星小店 (xingbao-ai.shop)",
+      "type": "html-pattern",
+      "enabled": true,
+      "url": "https://xingbao-ai.shop",
+      "payment": "支付宝 / 微信",
+      "patterns": [
+        {
+          "title": "ChatGPT Plus 自助卡密代充 (星星小店)",
+          "product": "ChatGPT Plus",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "卡密CDK",
+          "billingCycle": "月付",
+          "warranty": "24小时自动发卡",
+          "regex": "plus套餐\\s*价格\\s*¥\\s*([\\d,]+(?:\\.\\d{1,2})?)"
+        },
+        {
+          "title": "ChatGPT Pro 5x 自助代充 (星星小店)",
+          "product": "ChatGPT Pro 5x ($100)",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "卡密CDK",
+          "billingCycle": "月付",
+          "warranty": "24小时自动发卡",
+          "regex": "Pro\\s*100[^¥]{0,60}价格\\s*¥\\s*([\\d,]+(?:\\.\\d{1,2})?)"
+        },
+        {
+          "title": "ChatGPT Pro 20x 自助代充 (星星小店)",
+          "product": "ChatGPT Pro 20x ($200)",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "卡密CDK",
+          "billingCycle": "月付",
+          "warranty": "24小时自动发卡",
+          "regex": "Pro\\s*200[^¥]{0,60}价格\\s*¥\\s*([\\d,]+(?:\\.\\d{1,2})?)"
+        },
+        {
+          "title": "Claude Pro iOS自助卡密 (星星小店)",
+          "product": "Claude Pro",
+          "category": "claude",
+          "vendor": "Anthropic",
+          "form": "卡密CDK",
+          "billingCycle": "月付",
+          "warranty": "iOS自助充值卡密",
+          "regex": "Claude\\s*账号即可自助充值[^¥]{0,20}价格\\s*¥\\s*([\\d,]+(?:\\.\\d{1,2})?)"
+        }
+      ]
+    },
+    {
+      "id": "prodclub-ai",
+      "name": "ProdClub 代充 (prodclub.ai)",
+      "type": "html-pattern",
+      "enabled": true,
+      "url": "https://prodclub.ai",
+      "payment": "支付宝 / 微信",
+      "patterns": [
+        {
+          "title": "ChatGPT Plus 正规代充 (ProdClub)",
+          "product": "ChatGPT Plus",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "billingCycle": "月付",
+          "warranty": "可开发票，不换号直充",
+          "regex": "ChatGPT\\s*Plus[\\s\\S]{0,120}?¥\\s*(\\d{2,3}\\.\\d{2})\\s*/\\s*月"
+        },
+        {
+          "title": "ChatGPT Pro 5x 正规代充 (ProdClub)",
+          "product": "ChatGPT Pro 5x ($100)",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "billingCycle": "月付",
+          "warranty": "可开发票，不换号直充",
+          "regex": "ChatGPT\\s*Pro\\s*5\\s*x[\\s\\S]{0,120}?¥\\s*(\\d{3,4}\\.\\d{2})\\s*/\\s*月"
+        },
+        {
+          "title": "ChatGPT Pro 20x 正规代充 (ProdClub)",
+          "product": "ChatGPT Pro 20x ($200)",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "billingCycle": "月付",
+          "warranty": "可开发票，不换号直充",
+          "regex": "ChatGPT\\s*Pro\\s*20\\s*x[\\s\\S]{0,120}?¥\\s*([\\d,]+\\.\\d{2})\\s*/\\s*月"
+        }
+      ]
+    },
+    {
+      "id": "gptplus-ai",
+      "name": "GPT-Plus.ai 开通站 (gpt-plus.ai)",
+      "type": "html-pattern",
+      "enabled": true,
+      "url": "https://www.gpt-plus.ai",
+      "payment": "支付宝 / 微信",
+      "patterns": [
+        {
+          "title": "ChatGPT Plus 原号开通 (GPT-Plus.ai)",
+          "product": "ChatGPT Plus",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "billingCycle": "月付",
+          "warranty": "30天质保不封号",
+          "regex": "Plus\\s*官方\\s*\\$20/月\\s*约\\s*¥\\s*(\\d+(?:\\.\\d{1,2})?)"
+        },
+        {
+          "title": "ChatGPT Pro 5x 原号开通 (GPT-Plus.ai)",
+          "product": "ChatGPT Pro 5x ($100)",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "billingCycle": "月付",
+          "warranty": "30天质保可开票",
+          "regex": "官方\\s*\\$100/月\\s*约\\s*¥\\s*(\\d+(?:\\.\\d{1,2})?)"
+        },
+        {
+          "title": "ChatGPT Pro 20x 原号开通 (GPT-Plus.ai)",
+          "product": "ChatGPT Pro 20x ($200)",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "billingCycle": "月付",
+          "warranty": "30天质保可开票",
+          "regex": "官方\\s*\\$200/月\\s*约\\s*¥\\s*(\\d+(?:\\.\\d{1,2})?)"
+        }
+      ]
+    },
+    {
+      "id": "xsub-grok",
+      "name": "XSub Grok代充 (xsub.ai)",
+      "type": "html-pattern",
+      "enabled": true,
+      "url": "https://xsub.ai",
+      "payment": "支付宝 / 微信",
+      "patterns": [
+        {
+          "title": "Grok Plus 会员代充 (XSub.ai)",
+          "product": "SuperGrok",
+          "category": "grok",
+          "vendor": "xAI",
+          "form": "独享代充",
+          "billingCycle": "月付",
+          "warranty": "正规渠道代充",
+          "regex": "Grok\\s*会员\\s*Plus\\s*约\\s*¥\\s*(\\d+(?:\\.\\d{1,2})?)"
+        },
+        {
+          "title": "SuperGrok Premium 会员代充 (XSub.ai)",
+          "product": "SuperGrok",
+          "category": "grok",
+          "vendor": "xAI",
+          "form": "独享代充",
+          "billingCycle": "月付",
+          "warranty": "含 Grok Bot 正规开通",
+          "regex": "Premium\\s*约\\s*¥\\s*(\\d+(?:\\.\\d{1,2})?)"
+        }
+      ]
+    },
+    {
+      "id": "s16688-ai66",
+      "name": "云梦AI · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S356231",
+      "url": "https://www.16688.com.cn/shop/AI66",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-ai88",
+      "name": "点点AI · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S260472",
+      "url": "https://www.16688.com.cn/shop/AI88",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-gpt01",
+      "name": "AI前沿工具源头 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S482770",
+      "url": "https://www.16688.com.cn/shop/GPT01",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-xiaobai",
+      "name": "小白AI订阅 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S678924",
+      "url": "https://www.16688.com.cn/shop/XIAOBAI",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-aizhan",
+      "name": "AI批发商城 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S805856",
+      "url": "https://www.16688.com.cn/shop/AIZHAN",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-aigo",
+      "name": "aigo充值中心 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S179109",
+      "url": "https://www.16688.com.cn/shop/AIGO",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-aihome",
+      "name": "aihome · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S797282",
+      "url": "https://www.16688.com.cn/shop/AIHOME",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-ai01",
+      "name": "AI代采 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S324718",
+      "url": "https://www.16688.com.cn/shop/AI01",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-xiaolan",
+      "name": "小蓝AI源头 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S375835",
+      "url": "https://www.16688.com.cn/shop/XIAOLAN",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-gpt123",
+      "name": "99Chong · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S758463",
+      "url": "https://www.16688.com.cn/shop/GPT123",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-sora-muse",
+      "name": "MuseAI · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S909447",
+      "url": "https://www.16688.com.cn/shop/SORA",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-museai",
+      "name": "museAI 成品与接码 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S236365",
+      "url": "https://www.16688.com.cn/shop/MUSEAI",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-gptshop",
+      "name": "鸡皮提小铺 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S874076",
+      "url": "https://www.16688.com.cn/shop/GPTSHOP",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-ai2027",
+      "name": "AI源头充值 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S907015",
+      "url": "https://www.16688.com.cn/shop/AI2027",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-code",
+      "name": "AI源头分销 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S418523",
+      "url": "https://www.16688.com.cn/shop/CODE",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-xiaoyu",
+      "name": "小鱼AI · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S596261",
+      "url": "https://www.16688.com.cn/shop/XIAOYU",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-daichong",
+      "name": "AI代充源头 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S607690",
+      "url": "https://www.16688.com.cn/shop/DAICHONG",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-super",
+      "name": "山人的AI小店 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S480844",
+      "url": "https://www.16688.com.cn/shop/SUPER",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ai66-org",
+      "name": "Ai66 自助秒充 (ai66.org)",
+      "type": "html-pattern",
+      "enabled": true,
+      "url": "https://ai66.org",
+      "payment": "支付宝 / 微信",
+      "patterns": [
+        {
+          "title": "ChatGPT Plus 20秒自助秒充 (Ai66)",
+          "product": "ChatGPT Plus",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "billingCycle": "月付",
+          "warranty": "免密码卡密直充",
+          "regex": "ChatGPT\\s*Plus\\s*¥\\s*([\\d,]+(?:\\.\\d{1,2})?)\\s*/\\s*月"
+        },
+        {
+          "title": "ChatGPT Pro 5x (100刀) 自助秒充 (Ai66)",
+          "product": "ChatGPT Pro 5x ($100)",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "billingCycle": "月付",
+          "warranty": "免密码卡密直充",
+          "regex": "ChatGPT\\s*Pro100\\s*¥\\s*([\\d,]+(?:\\.\\d{1,2})?)\\s*/\\s*月"
+        },
+        {
+          "title": "ChatGPT Pro 20x (200刀) 自助秒充 (Ai66)",
+          "product": "ChatGPT Pro 20x ($200)",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "billingCycle": "月付",
+          "warranty": "免密码卡密直充",
+          "regex": "ChatGPT\\s*Pro200\\s*¥\\s*([\\d,]+(?:\\.\\d{1,2})?)\\s*/\\s*月"
+        },
+        {
+          "title": "Claude Pro 独立成品号 (Ai66)",
+          "product": "Claude Pro",
+          "category": "claude",
+          "vendor": "Anthropic",
+          "form": "独享成品",
+          "billingCycle": "月付",
+          "warranty": "独立账号带初始邮箱",
+          "regex": "Pro\\s*¥\\s*([\\d,]+(?:\\.\\d{1,2})?)/月，独立账号"
+        },
+        {
+          "title": "Gemini Pro / Ultra 代充 (Ai66)",
+          "product": "Gemini Pro / Google One",
+          "category": "gemini",
+          "vendor": "Google",
+          "form": "独享代充",
+          "billingCycle": "月付",
+          "warranty": "免密码自助代充",
+          "regex": "Ultra\\s*100/200刀\\s*¥\\s*([\\d,]+(?:\\.\\d{1,2})?)\\s*起"
+        }
+      ]
+    },
+    {
+      "id": "bigolab-shop",
+      "name": "贝果科技 BigoLab (bigolab.com)",
+      "type": "html-pattern",
+      "enabled": true,
+      "url": "https://bigolab.com",
+      "payment": "支付宝 / 微信",
+      "patterns": [
+        {
+          "title": "ChatGPT Plus 自动发卡代充 (贝果科技)",
+          "product": "ChatGPT Plus",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "卡密CDK",
+          "billingCycle": "月付",
+          "warranty": "自动发卡已售1900+",
+          "regex": "ChatGPT\\s*⚡\\s*自动发卡\\s*大量\\s*已售\\s*\\d+\\s*￥\\s*([\\d,]+(?:\\.\\d{1,2})?)"
+        },
+        {
+          "title": "ChatGPT Pro 5x (100刀) 自动发卡 (贝果科技)",
+          "product": "ChatGPT Pro 5x ($100)",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "卡密CDK",
+          "billingCycle": "月付",
+          "warranty": "自动发卡已售700+",
+          "regex": "ChatGPT\\s*⚡\\s*自动发卡\\s*充足\\s*已售\\s*\\d+\\s*￥\\s*([\\d,]+(?:\\.\\d{1,2})?)"
+        },
+        {
+          "title": "Codex 短信接码（随机地区）(贝果科技)",
+          "product": "OpenAI Codex 接码验证",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "辅助接码",
+          "billingCycle": "按次",
+          "warranty": "失败自动退款",
+          "regex": "短信接码\\s*不限量\\s*已售\\s*5\\d+\\s*￥\\s*([\\d,]+(?:\\.\\d{1,2})?)"
+        },
+        {
+          "title": "Codex 美区实体卡单次接码 (贝果科技)",
+          "product": "OpenAI Codex 接码验证",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "辅助接码",
+          "billingCycle": "按次",
+          "warranty": "美区实体卡",
+          "regex": "短信接码\\s*不限量\\s*已售\\s*2\\d+\\s*￥\\s*([\\d,]+(?:\\.\\d{1,2})?)"
+        },
+        {
+          "title": "Claude Max 5x 自助充值 (贝果科技)",
+          "product": "Claude Max 5x ($100)",
+          "category": "claude",
+          "vendor": "Anthropic",
+          "form": "卡密CDK",
+          "billingCycle": "月付",
+          "warranty": "自动发卡",
+          "regex": "Claude\\s*⚡\\s*自动发卡\\s*少量\\s*已售\\s*\\d+\\s*￥\\s*([\\d,]+(?:\\.\\d{1,2})?)"
+        },
+        {
+          "title": "OpenAI / ChatGPT 手机验证码接码 (贝果科技)",
+          "product": "OpenAI 接码验证",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "辅助接码",
+          "billingCycle": "按次",
+          "warranty": "按次计费",
+          "regex": "OpenAI\\s*平台的手机验证码\\s*￥\\s*([\\d,]+(?:\\.\\d{1,2})?)\\s*起"
+        },
+        {
+          "title": "Claude 注册登录手机验证码接码 (贝果科技)",
+          "product": "Claude 接码验证",
+          "category": "claude",
+          "vendor": "Anthropic",
+          "form": "辅助接码",
+          "billingCycle": "按次",
+          "warranty": "按次计费",
+          "regex": "注册与登录的手机验证码\\s*￥\\s*([\\d,]+(?:\\.\\d{1,2})?)\\s*起"
+        }
+      ]
+    },
+    {
+      "id": "s16688-proai",
+      "name": "PROAI · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S716618",
+      "url": "https://www.16688.com.cn/shop/PROAI",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-gptpro",
+      "name": "AI会员代充 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S742796",
+      "url": "https://www.16688.com.cn/shop/GPTPRO",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-ai123",
+      "name": "AI源头 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S245093",
+      "url": "https://www.16688.com.cn/shop/AI123",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-codex",
+      "name": "codex服务 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S703799",
+      "url": "https://www.16688.com.cn/shop/CODEX",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-daniu",
+      "name": "大牛AI集合站 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S737485",
+      "url": "https://www.16688.com.cn/shop/DANIU",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-ai999",
+      "name": "快捷AI · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S653028",
+      "url": "https://www.16688.com.cn/shop/AI999",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-gpt888",
+      "name": "Star AI官方代充 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S796691",
+      "url": "https://www.16688.com.cn/shop/GPT888",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-aicdk",
+      "name": "aicdk · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S251798",
+      "url": "https://www.16688.com.cn/shop/AICDK",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-ai2026",
+      "name": "小猿精选 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S420105",
+      "url": "https://www.16688.com.cn/shop/AI2026",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-auto",
+      "name": "AIAuto · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S372381",
+      "url": "https://www.16688.com.cn/shop/AUTO",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-gpt666",
+      "name": "AI浪漫店 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S623856",
+      "url": "https://www.16688.com.cn/shop/GPT666",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-ai168",
+      "name": "AI中转仓 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S841629",
+      "url": "https://www.16688.com.cn/shop/AI168",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-shop",
+      "name": "SHOP小铺 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S897749",
+      "url": "https://www.16688.com.cn/shop/SHOP",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-r8rmtjhr",
+      "name": "R8AI小铺 · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "R8RMTJHR",
+      "url": "https://wzyp.cn/shop/R8RMTJHR",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-bop1wkbd",
+      "name": "BOPAI小铺 · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "BOP1WKBD",
+      "url": "https://wzyp.cn/shop/BOP1WKBD",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-yuji",
+      "name": "YUJI AI · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "YUJI",
+      "url": "https://wzyp.cn/shop/YUJI",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-ytr60tgvk",
+      "name": "YTR AI小铺 · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "YTR60TGVK",
+      "url": "https://wzyp.cn/shop/YTR60TGVK",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-4kviporq",
+      "name": "山姆AI · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "4KVIPORQ",
+      "url": "https://catfk.com/shop/4KVIPORQ",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-n379roc0",
+      "name": "艾蜜莉 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "N379ROC0",
+      "url": "https://catfk.com/shop/N379ROC0",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-2vjuoect",
+      "name": "AI大本营 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "2VJUOECT",
+      "url": "https://catfk.com/shop/2VJUOECT",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-gpt",
+      "name": "AI华强北 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "gpt",
+      "url": "https://catfk.com/shop/gpt",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-chatgpt",
+      "name": "艾草AI · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "chatgpt",
+      "url": "https://catfk.com/shop/chatgpt",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-claude",
+      "name": "Claude小铺 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "claude",
+      "url": "https://catfk.com/shop/claude",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-plus",
+      "name": "爱上AI · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "plus",
+      "url": "https://catfk.com/shop/plus",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-openai",
+      "name": "迪迦AI · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "openai",
+      "url": "https://catfk.com/shop/openai",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-ai888",
+      "name": "AI小铺888 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "ai888",
+      "url": "https://catfk.com/shop/ai888",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-ai666",
+      "name": "AI源头批发 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "ai666",
+      "url": "https://catfk.com/shop/ai666",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-gpt888",
+      "name": "奇点AI源头工厂 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "gpt888",
+      "url": "https://catfk.com/shop/gpt888",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-gpt666",
+      "name": "AI补给站 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "gpt666",
+      "url": "https://catfk.com/shop/gpt666",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-gptplus",
+      "name": "AI Matrix Hub · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "gptplus",
+      "url": "https://catfk.com/shop/gptplus",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-codex",
+      "name": "西瓜科技小店 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "codex",
+      "url": "https://catfk.com/shop/codex",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-api",
+      "name": "API稳定中转 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "api",
+      "url": "https://catfk.com/shop/api",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-vip",
+      "name": "哆啦AI猫 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "vip",
+      "url": "https://catfk.com/shop/vip",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-shop",
+      "name": "AI订阅小站 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "shop",
+      "url": "https://catfk.com/shop/shop",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-store",
+      "name": "熊猫速冲 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "store",
+      "url": "https://catfk.com/shop/store",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-hub",
+      "name": "小河君AI · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "hub",
+      "url": "https://catfk.com/shop/hub",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-niuniu",
+      "name": "NiuNiu · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "niuniu",
+      "url": "https://catfk.com/shop/niuniu",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-ai999",
+      "name": "观澜AI源头直供 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "ai999",
+      "url": "https://catfk.com/shop/ai999",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-ai123",
+      "name": "云帆AI小铺 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "ai123",
+      "url": "https://catfk.com/shop/ai123",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-ai168",
+      "name": "AI代充源头 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "ai168",
+      "url": "https://catfk.com/shop/ai168",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-oai",
+      "name": "OAI DO · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "oai",
+      "url": "https://catfk.com/shop/oai",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-xai",
+      "name": "ChatGPT Plus小铺 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "xai",
+      "url": "https://catfk.com/shop/xai",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-star",
+      "name": "时星AI · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "star",
+      "url": "https://catfk.com/shop/star",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-myai",
+      "name": "启元科创 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "myai",
+      "url": "https://catfk.com/shop/myai",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-xiaoai",
+      "name": "小哎 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "xiaoai",
+      "url": "https://catfk.com/shop/xiaoai",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-cat",
+      "name": "AI猫站长 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "cat",
+      "url": "https://catfk.com/shop/cat",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-card",
+      "name": "six小铺 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "card",
+      "url": "https://catfk.com/shop/card",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-cdk",
+      "name": "AI杂货铺 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "cdk",
+      "url": "https://catfk.com/shop/cdk",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-ai2026",
+      "name": "AI厂家2026 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "ai2026",
+      "url": "https://catfk.com/shop/ai2026",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-aiclub",
+      "name": "Leon的AIClub · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "aiclub",
+      "url": "https://catfk.com/shop/aiclub",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-aistore",
+      "name": "AI Store · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "aistore",
+      "url": "https://catfk.com/shop/aistore",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "catfk-aipro",
+      "name": "API批发 · 云猫寄售",
+      "type": "catfk-shop",
+      "enabled": true,
+      "shopToken": "aipro",
+      "url": "https://catfk.com/shop/aipro",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ybkjs-acg",
+      "name": "云贝 AI 发卡 (fk.ybkjs.top)",
+      "type": "acg-faka",
+      "enabled": true,
+      "url": "https://fk.ybkjs.top",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "xmkami-acg",
+      "name": "星梦卡密 (xmkami.com)",
+      "type": "acg-faka",
+      "enabled": true,
+      "url": "https://xmkami.com",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "aic888-acg",
+      "name": "AIC888 AI商城 (aic888.vip)",
+      "type": "acg-faka",
+      "enabled": true,
+      "url": "https://aic888.vip",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "aiyu-acg",
+      "name": "爱鱼 AI小店 (aiyu.store)",
+      "type": "acg-faka",
+      "enabled": true,
+      "url": "https://www.aiyu.store",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-qihangai",
+      "name": "启航AI · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "qihangai",
+      "url": "https://wzyp.cn/shop/qihangai",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-aishop86",
+      "name": "AI小店86 · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "aishop86",
+      "url": "https://wzyp.cn/shop/aishop86",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "ldxp-gugugu",
+      "name": "咕咕咕 · 链动小铺",
+      "type": "ldxp-shop",
+      "enabled": true,
+      "shopToken": "LJMZQQH3",
+      "url": "https://wzyp.cn/shop/LJMZQQH3",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-atmai",
+      "name": "奥特曼小铺 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S638683",
+      "url": "https://www.16688.com.cn/shop/ATMAI",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-tudou",
+      "name": "土豆AI小铺 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S545395",
+      "url": "https://www.16688.com.cn/shop/S545395",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-geekai",
+      "name": "极客AI数字小铺 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S819399",
+      "url": "https://www.16688.com.cn/shop/GEEKAI",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-tuzi",
+      "name": "兔子AI百宝箱 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S603736",
+      "url": "https://www.16688.com.cn/shop/S603736",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-lane",
+      "name": "岚源头批发(Muse) · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S388414",
+      "url": "https://www.16688.com.cn/shop/LANE",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-lengjing",
+      "name": "棱镜AI · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S939963",
+      "url": "https://www.16688.com.cn/shop/S939963",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-aidp",
+      "name": "XAI全品类店铺 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S209643",
+      "url": "https://www.16688.com.cn/shop/AIDP",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-grok888",
+      "name": "格洛克AI · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S158155",
+      "url": "https://www.16688.com.cn/shop/GROK888",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-xinghe",
+      "name": "星河AI订阅 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S146845",
+      "url": "https://www.16688.com.cn/shop/XINGHE",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-shandian",
+      "name": "闪电AI · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S692522",
+      "url": "https://www.16688.com.cn/shop/SHANDIAN",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-baobao",
+      "name": "雪豹旗舰店 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S540578",
+      "url": "https://www.16688.com.cn/shop/BAOBAO",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-kaka",
+      "name": "AI加油站 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S785731",
+      "url": "https://www.16688.com.cn/shop/KAKA",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-yaya",
+      "name": "YAYA源头直充 · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S468462",
+      "url": "https://www.16688.com.cn/shop/YAYA",
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "s16688-gptai",
+      "name": "源头AI-Bot · 16688",
+      "type": "shop-16688",
+      "enabled": true,
+      "shopNo": "S513295",
+      "url": "https://www.16688.com.cn/shop/GPTAI",
+      "payment": "支付宝 / 微信"
+    },
+    {
       "id": "example-cardshop-json",
       "name": "自定义公开卡网 JSON 适配器（示例）",
       "type": "json-feed",
@@ -570,6 +4747,1134 @@
         "url": "buy_url"
       },
       "notes": "填入任意公开无鉴权发卡网 JSON 地址并将 enabled 改为 true 即可自动采集"
+    },
+    {
+      "id": "shop-16688-s899766",
+      "name": "16688 店铺 S899766",
+      "type": "shop-16688",
+      "shopNo": "S899766",
+      "url": "https://www.16688.com.cn/shop/S899766",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s910427",
+      "name": "16688 店铺 S910427",
+      "type": "shop-16688",
+      "shopNo": "S910427",
+      "url": "https://www.16688.com.cn/shop/S910427",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s962873",
+      "name": "16688 店铺 S962873",
+      "type": "shop-16688",
+      "shopNo": "S962873",
+      "url": "https://www.16688.com.cn/shop/S962873",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s967696",
+      "name": "16688 店铺 S967696",
+      "type": "shop-16688",
+      "shopNo": "S967696",
+      "url": "https://www.16688.com.cn/shop/S967696",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s265669",
+      "name": "16688 店铺 S265669",
+      "type": "shop-16688",
+      "shopNo": "S265669",
+      "url": "https://www.16688.com.cn/shop/S265669",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s343514",
+      "name": "16688 店铺 S343514",
+      "type": "shop-16688",
+      "shopNo": "S343514",
+      "url": "https://www.16688.com.cn/shop/S343514",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s764490",
+      "name": "16688 店铺 S764490",
+      "type": "shop-16688",
+      "shopNo": "S764490",
+      "url": "https://www.16688.com.cn/shop/S764490",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s552918",
+      "name": "16688 店铺 S552918",
+      "type": "shop-16688",
+      "shopNo": "S552918",
+      "url": "https://www.16688.com.cn/shop/S552918",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s396961",
+      "name": "16688 店铺 S396961",
+      "type": "shop-16688",
+      "shopNo": "S396961",
+      "url": "https://www.16688.com.cn/shop/S396961",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s583162",
+      "name": "16688 店铺 S583162",
+      "type": "shop-16688",
+      "shopNo": "S583162",
+      "url": "https://www.16688.com.cn/shop/S583162",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s419051",
+      "name": "16688 店铺 S419051",
+      "type": "shop-16688",
+      "shopNo": "S419051",
+      "url": "https://www.16688.com.cn/shop/S419051",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s482487",
+      "name": "16688 店铺 S482487",
+      "type": "shop-16688",
+      "shopNo": "S482487",
+      "url": "https://www.16688.com.cn/shop/S482487",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s946133",
+      "name": "16688 店铺 S946133",
+      "type": "shop-16688",
+      "shopNo": "S946133",
+      "url": "https://www.16688.com.cn/shop/S946133",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s528762",
+      "name": "16688 店铺 S528762",
+      "type": "shop-16688",
+      "shopNo": "S528762",
+      "url": "https://www.16688.com.cn/shop/S528762",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s603222",
+      "name": "16688 店铺 S603222",
+      "type": "shop-16688",
+      "shopNo": "S603222",
+      "url": "https://www.16688.com.cn/shop/S603222",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s401613",
+      "name": "16688 店铺 S401613",
+      "type": "shop-16688",
+      "shopNo": "S401613",
+      "url": "https://www.16688.com.cn/shop/S401613",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s442331",
+      "name": "16688 店铺 S442331",
+      "type": "shop-16688",
+      "shopNo": "S442331",
+      "url": "https://www.16688.com.cn/shop/S442331",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s692880",
+      "name": "16688 店铺 S692880",
+      "type": "shop-16688",
+      "shopNo": "S692880",
+      "url": "https://www.16688.com.cn/shop/S692880",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s728287",
+      "name": "16688 店铺 S728287",
+      "type": "shop-16688",
+      "shopNo": "S728287",
+      "url": "https://www.16688.com.cn/shop/S728287",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s981664",
+      "name": "16688 店铺 S981664",
+      "type": "shop-16688",
+      "shopNo": "S981664",
+      "url": "https://www.16688.com.cn/shop/S981664",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s705608",
+      "name": "16688 店铺 S705608",
+      "type": "shop-16688",
+      "shopNo": "S705608",
+      "url": "https://www.16688.com.cn/shop/S705608",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s472238",
+      "name": "16688 店铺 S472238",
+      "type": "shop-16688",
+      "shopNo": "S472238",
+      "url": "https://www.16688.com.cn/shop/S472238",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s301395",
+      "name": "16688 店铺 S301395",
+      "type": "shop-16688",
+      "shopNo": "S301395",
+      "url": "https://www.16688.com.cn/shop/S301395",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s889034",
+      "name": "16688 店铺 S889034",
+      "type": "shop-16688",
+      "shopNo": "S889034",
+      "url": "https://www.16688.com.cn/shop/S889034",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s237447",
+      "name": "16688 店铺 S237447",
+      "type": "shop-16688",
+      "shopNo": "S237447",
+      "url": "https://www.16688.com.cn/shop/S237447",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s981692",
+      "name": "16688 店铺 S981692",
+      "type": "shop-16688",
+      "shopNo": "S981692",
+      "url": "https://www.16688.com.cn/shop/S981692",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s335138",
+      "name": "16688 店铺 S335138",
+      "type": "shop-16688",
+      "shopNo": "S335138",
+      "url": "https://www.16688.com.cn/shop/S335138",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s155762",
+      "name": "16688 店铺 S155762",
+      "type": "shop-16688",
+      "shopNo": "S155762",
+      "url": "https://www.16688.com.cn/shop/S155762",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s242359",
+      "name": "16688 店铺 S242359",
+      "type": "shop-16688",
+      "shopNo": "S242359",
+      "url": "https://www.16688.com.cn/shop/S242359",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s543449",
+      "name": "16688 店铺 S543449",
+      "type": "shop-16688",
+      "shopNo": "S543449",
+      "url": "https://www.16688.com.cn/shop/S543449",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s414226",
+      "name": "16688 店铺 S414226",
+      "type": "shop-16688",
+      "shopNo": "S414226",
+      "url": "https://www.16688.com.cn/shop/S414226",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s916577",
+      "name": "16688 店铺 S916577",
+      "type": "shop-16688",
+      "shopNo": "S916577",
+      "url": "https://www.16688.com.cn/shop/S916577",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s526627",
+      "name": "16688 店铺 S526627",
+      "type": "shop-16688",
+      "shopNo": "S526627",
+      "url": "https://www.16688.com.cn/shop/S526627",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s508814",
+      "name": "16688 店铺 S508814",
+      "type": "shop-16688",
+      "shopNo": "S508814",
+      "url": "https://www.16688.com.cn/shop/S508814",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s173574",
+      "name": "16688 店铺 S173574",
+      "type": "shop-16688",
+      "shopNo": "S173574",
+      "url": "https://www.16688.com.cn/shop/S173574",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s205325",
+      "name": "16688 店铺 S205325",
+      "type": "shop-16688",
+      "shopNo": "S205325",
+      "url": "https://www.16688.com.cn/shop/S205325",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s713539",
+      "name": "16688 店铺 S713539",
+      "type": "shop-16688",
+      "shopNo": "S713539",
+      "url": "https://www.16688.com.cn/shop/S713539",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s104052",
+      "name": "16688 店铺 S104052",
+      "type": "shop-16688",
+      "shopNo": "S104052",
+      "url": "https://www.16688.com.cn/shop/S104052",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s624028",
+      "name": "16688 店铺 S624028",
+      "type": "shop-16688",
+      "shopNo": "S624028",
+      "url": "https://www.16688.com.cn/shop/S624028",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s696903",
+      "name": "16688 店铺 S696903",
+      "type": "shop-16688",
+      "shopNo": "S696903",
+      "url": "https://www.16688.com.cn/shop/S696903",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s191336",
+      "name": "16688 店铺 S191336",
+      "type": "shop-16688",
+      "shopNo": "S191336",
+      "url": "https://www.16688.com.cn/shop/S191336",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s494609",
+      "name": "16688 店铺 S494609",
+      "type": "shop-16688",
+      "shopNo": "S494609",
+      "url": "https://www.16688.com.cn/shop/S494609",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s483018",
+      "name": "16688 店铺 S483018",
+      "type": "shop-16688",
+      "shopNo": "S483018",
+      "url": "https://www.16688.com.cn/shop/S483018",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s203217",
+      "name": "16688 店铺 S203217",
+      "type": "shop-16688",
+      "shopNo": "S203217",
+      "url": "https://www.16688.com.cn/shop/S203217",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s988459",
+      "name": "16688 店铺 S988459",
+      "type": "shop-16688",
+      "shopNo": "S988459",
+      "url": "https://www.16688.com.cn/shop/S988459",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s396555",
+      "name": "16688 店铺 S396555",
+      "type": "shop-16688",
+      "shopNo": "S396555",
+      "url": "https://www.16688.com.cn/shop/S396555",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s851313",
+      "name": "16688 店铺 S851313",
+      "type": "shop-16688",
+      "shopNo": "S851313",
+      "url": "https://www.16688.com.cn/shop/S851313",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s665466",
+      "name": "16688 店铺 S665466",
+      "type": "shop-16688",
+      "shopNo": "S665466",
+      "url": "https://www.16688.com.cn/shop/S665466",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s345346",
+      "name": "16688 店铺 S345346",
+      "type": "shop-16688",
+      "shopNo": "S345346",
+      "url": "https://www.16688.com.cn/shop/S345346",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s914046",
+      "name": "16688 店铺 S914046",
+      "type": "shop-16688",
+      "shopNo": "S914046",
+      "url": "https://www.16688.com.cn/shop/S914046",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s447917",
+      "name": "16688 店铺 S447917",
+      "type": "shop-16688",
+      "shopNo": "S447917",
+      "url": "https://www.16688.com.cn/shop/S447917",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s102450",
+      "name": "16688 店铺 S102450",
+      "type": "shop-16688",
+      "shopNo": "S102450",
+      "url": "https://www.16688.com.cn/shop/S102450",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s444368",
+      "name": "16688 店铺 S444368",
+      "type": "shop-16688",
+      "shopNo": "S444368",
+      "url": "https://www.16688.com.cn/shop/S444368",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s837672",
+      "name": "16688 店铺 S837672",
+      "type": "shop-16688",
+      "shopNo": "S837672",
+      "url": "https://www.16688.com.cn/shop/S837672",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s474636",
+      "name": "16688 店铺 S474636",
+      "type": "shop-16688",
+      "shopNo": "S474636",
+      "url": "https://www.16688.com.cn/shop/S474636",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s440274",
+      "name": "16688 店铺 S440274",
+      "type": "shop-16688",
+      "shopNo": "S440274",
+      "url": "https://www.16688.com.cn/shop/S440274",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s688227",
+      "name": "16688 店铺 S688227",
+      "type": "shop-16688",
+      "shopNo": "S688227",
+      "url": "https://www.16688.com.cn/shop/S688227",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s318404",
+      "name": "16688 店铺 S318404",
+      "type": "shop-16688",
+      "shopNo": "S318404",
+      "url": "https://www.16688.com.cn/shop/S318404",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s909910",
+      "name": "16688 店铺 S909910",
+      "type": "shop-16688",
+      "shopNo": "S909910",
+      "url": "https://www.16688.com.cn/shop/S909910",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s162540",
+      "name": "16688 店铺 S162540",
+      "type": "shop-16688",
+      "shopNo": "S162540",
+      "url": "https://www.16688.com.cn/shop/S162540",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shop-16688-s605033",
+      "name": "16688 店铺 S605033",
+      "type": "shop-16688",
+      "shopNo": "S605033",
+      "url": "https://www.16688.com.cn/shop/S605033",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-antmall",
+      "name": "antmall · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "antmall",
+      "url": "https://wzyp.cn/shop/antmall",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-aiking",
+      "name": "AIKING · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "AIKING",
+      "url": "https://wzyp.cn/shop/AIKING",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-j2fbuhez",
+      "name": "J2FBUHEZ · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "J2FBUHEZ",
+      "url": "https://wzyp.cn/shop/J2FBUHEZ",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-8pyponf6",
+      "name": "8PYPONF6 · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "8PYPONF6",
+      "url": "https://wzyp.cn/shop/8PYPONF6",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-dgf2ie5w",
+      "name": "DGF2IE5W · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "DGF2IE5W",
+      "url": "https://wzyp.cn/shop/DGF2IE5W",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-3bz1s3wi",
+      "name": "3BZ1S3WI · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "3BZ1S3WI",
+      "url": "https://wzyp.cn/shop/3BZ1S3WI",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-bqvjvx1r",
+      "name": "BQVJVX1R · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "BQVJVX1R",
+      "url": "https://wzyp.cn/shop/BQVJVX1R",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-iksipv66",
+      "name": "IKSIPV66 · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "IKSIPV66",
+      "url": "https://wzyp.cn/shop/IKSIPV66",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-dft712gk",
+      "name": "DFT712GK · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "DFT712GK",
+      "url": "https://wzyp.cn/shop/DFT712GK",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-six",
+      "name": "six · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "six",
+      "url": "https://wzyp.cn/shop/six",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-20zl32gw",
+      "name": "20ZL32GW · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "20ZL32GW",
+      "url": "https://wzyp.cn/shop/20ZL32GW",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-5a70imhq",
+      "name": "5A70IMHQ · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "5A70IMHQ",
+      "url": "https://wzyp.cn/shop/5A70IMHQ",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-ameng2027",
+      "name": "ameng2027 · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "ameng2027",
+      "url": "https://wzyp.cn/shop/ameng2027",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-peil1hwj",
+      "name": "PEIL1HWJ · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "PEIL1HWJ",
+      "url": "https://wzyp.cn/shop/PEIL1HWJ",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-agoniya",
+      "name": "agoniya · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "agoniya",
+      "url": "https://wzyp.cn/shop/agoniya",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-codexplus",
+      "name": "codexplus · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "codexplus",
+      "url": "https://wzyp.cn/shop/codexplus",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-7hvuec3y",
+      "name": "7HVUEC3Y · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "7HVUEC3Y",
+      "url": "https://wzyp.cn/shop/7HVUEC3Y",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-m4jns2ka",
+      "name": "M4JNS2KA · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "M4JNS2KA",
+      "url": "https://wzyp.cn/shop/M4JNS2KA",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-9qd02ng3",
+      "name": "9QD02NG3 · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "9QD02NG3",
+      "url": "https://wzyp.cn/shop/9QD02NG3",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-9y5fq6zl",
+      "name": "9Y5FQ6ZL · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "9Y5FQ6ZL",
+      "url": "https://wzyp.cn/shop/9Y5FQ6ZL",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-ysykj",
+      "name": "ysykj · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "ysykj",
+      "url": "https://wzyp.cn/shop/ysykj",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "ldxp-kvh2d5p5",
+      "name": "KVH2D5P5 · 链动小铺",
+      "type": "ldxp-shop",
+      "shopToken": "KVH2D5P5",
+      "url": "https://wzyp.cn/shop/KVH2D5P5",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "catfk-2l361b33",
+      "name": "2l361b33 · 云猫寄售",
+      "type": "catfk-shop",
+      "shopToken": "2l361b33",
+      "url": "https://catfk.com/shop/2l361b33",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "catfk-yujia",
+      "name": "yujia · 云猫寄售",
+      "type": "catfk-shop",
+      "shopToken": "yujia",
+      "url": "https://catfk.com/shop/yujia",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "catfk-ggbondai",
+      "name": "GGbondai · 云猫寄售",
+      "type": "catfk-shop",
+      "shopToken": "GGbondai",
+      "url": "https://catfk.com/shop/GGbondai",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "catfk-stvne325",
+      "name": "stvne325 · 云猫寄售",
+      "type": "catfk-shop",
+      "shopToken": "stvne325",
+      "url": "https://catfk.com/shop/stvne325",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "catfk-jxtw1swe",
+      "name": "JXTW1SWE · 云猫寄售",
+      "type": "catfk-shop",
+      "shopToken": "JXTW1SWE",
+      "url": "https://catfk.com/shop/JXTW1SWE",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "catfk-lufei",
+      "name": "lufei · 云猫寄售",
+      "type": "catfk-shop",
+      "shopToken": "lufei",
+      "url": "https://catfk.com/shop/lufei",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "catfk-antipro",
+      "name": "Antipro · 云猫寄售",
+      "type": "catfk-shop",
+      "shopToken": "Antipro",
+      "url": "https://catfk.com/shop/Antipro",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "catfk-baohe",
+      "name": "baohe · 云猫寄售",
+      "type": "catfk-shop",
+      "shopToken": "baohe",
+      "url": "https://catfk.com/shop/baohe",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "catfk-657x9rzt",
+      "name": "657X9RZT · 云猫寄售",
+      "type": "catfk-shop",
+      "shopToken": "657X9RZT",
+      "url": "https://catfk.com/shop/657X9RZT",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "catfk-saiboxian",
+      "name": "saiboxian · 云猫寄售",
+      "type": "catfk-shop",
+      "shopToken": "saiboxian",
+      "url": "https://catfk.com/shop/saiboxian",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "catfk-tuntunshu",
+      "name": "tuntunshu · 云猫寄售",
+      "type": "catfk-shop",
+      "shopToken": "tuntunshu",
+      "url": "https://catfk.com/shop/tuntunshu",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "catfk-aiso",
+      "name": "aiso · 云猫寄售",
+      "type": "catfk-shop",
+      "shopToken": "aiso",
+      "url": "https://catfk.com/shop/aiso",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "catfk-hajimi",
+      "name": "hajimi · 云猫寄售",
+      "type": "catfk-shop",
+      "shopToken": "hajimi",
+      "url": "https://catfk.com/shop/hajimi",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "beigpt-pro",
+      "name": "小北工作室 (beigpt.pro)",
+      "type": "acg-faka",
+      "url": "https://beigpt.pro",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "gptplus-shop",
+      "name": "GPT全家桶 (gptplus.shop)",
+      "type": "acg-faka",
+      "url": "https://gptplus.shop",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "nikoers-com",
+      "name": "Nikoers AI (nikoers.com)",
+      "type": "acg-faka",
+      "url": "https://nikoers.com",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "tehuio-com",
+      "name": "特惠AI发卡 (tehuio.com)",
+      "type": "acg-faka",
+      "url": "https://tehuio.com",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "shihuiai-cn",
+      "name": "实惠AI发卡 (shihuiai.cn)",
+      "type": "acg-faka",
+      "url": "https://shihuiai.cn",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "catcard-uk",
+      "name": "猫咔 AI 直充 (catcard.uk)",
+      "type": "json-ld",
+      "url": "https://catcard.uk",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "chatgpt360-pro",
+      "name": "ChatGPT360 (chatgpt360.pro)",
+      "type": "json-ld",
+      "url": "https://chatgpt360.pro",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "vm2-pro",
+      "name": "VM2 AI 服务 (vm2.pro)",
+      "type": "json-ld",
+      "url": "https://vm2.pro",
+      "payment": "支付宝 / 微信",
+      "aiOnly": true,
+      "enabled": true
+    },
+    {
+      "id": "gpt886-com",
+      "name": "GPT886 (gpt886.com)",
+      "type": "html-pattern",
+      "url": "https://gpt886.com",
+      "payment": "支付宝 / 微信",
+      "enabled": true,
+      "patterns": [
+        {
+          "title": "ChatGPT Plus 官方直充月付",
+          "product": "ChatGPT Plus",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "regex": "ChatGPT\\s*Plus\\s*直充[^¥￥]{0,12}[¥￥]\\s*(\\d{2,3})"
+        },
+        {
+          "title": "Claude Pro 官方代充月付",
+          "product": "Claude Pro",
+          "category": "claude",
+          "vendor": "Anthropic",
+          "form": "独享代充",
+          "regex": "Claude\\s*Pro[^¥￥]{0,12}[¥￥]\\s*(\\d{2,3})"
+        },
+        {
+          "title": "Gemini Pro 官方代充月付",
+          "product": "Gemini Pro",
+          "category": "gemini",
+          "vendor": "Google",
+          "form": "独享代充",
+          "regex": "Gemini\\s*Pro[^¥￥]{0,12}[¥￥]\\s*(\\d{2,3})"
+        }
+      ]
+    },
+    {
+      "id": "gptbuy-pro",
+      "name": "GPTBuy (gptbuy.pro)",
+      "type": "html-pattern",
+      "url": "https://gptbuy.pro",
+      "payment": "支付宝 / 微信",
+      "enabled": true,
+      "patterns": [
+        {
+          "title": "ChatGPT Plus 官方直充月付",
+          "product": "ChatGPT Plus",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "regex": "ChatGPT\\s*Plus\\s*月付会员[^¥￥]{0,12}[¥￥]\\s*(\\d{2,3})"
+        }
+      ]
+    },
+    {
+      "id": "gptpro-shop",
+      "name": "GPTPro AI代订阅 (gptpro.shop)",
+      "type": "html-pattern",
+      "url": "https://gptpro.shop",
+      "payment": "支付宝 / 微信",
+      "enabled": true,
+      "patterns": [
+        {
+          "title": "ChatGPT Plus 官方代订阅月付",
+          "product": "ChatGPT Plus",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "regex": "Plus\\s*参考价格\\s*[¥￥]\\s*(\\d{2,3})"
+        },
+        {
+          "title": "ChatGPT Pro 5x 官方代订阅月付",
+          "product": "ChatGPT Pro 5x",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "regex": "ChatGPT\\s*Pro\\s*5x\\s*参考\\s*[¥￥]\\s*(\\d{3,4})"
+        }
+      ]
+    },
+    {
+      "id": "claude-pro-ai",
+      "name": "Claude-Pro.ai (claude-pro.ai)",
+      "type": "html-pattern",
+      "url": "https://claude-pro.ai",
+      "payment": "支付宝 / 微信",
+      "enabled": true,
+      "patterns": [
+        {
+          "title": "Claude Code Pro 订阅月付",
+          "product": "Claude Pro",
+          "category": "claude",
+          "vendor": "Anthropic",
+          "form": "独享成品",
+          "regex": "Claude\\s*Code\\s*Pro[^¥￥]{0,20}[¥￥]\\s*(\\d{2,3})"
+        }
+      ]
     }
   ],
   "telegramChannels": [

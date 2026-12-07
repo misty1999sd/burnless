@@ -10,8 +10,7 @@ import {
   safeParseJson,
 } from './db.mjs'
 import { buildOverviewPayload, runFullSyncToDb } from './syncService.mjs'
-import { formatHumanBill } from './sotaAggregator.mjs'
-import { renderNavigationAppHtml } from './htmlTemplate.mjs'
+import { renderPageHtml } from './htmlTemplate.mjs'
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -170,10 +169,26 @@ export function createRadarServer({
         return sendStaticFile(res, safe)
       }
 
-      // 2. Main Navigation & Price Radar Hub (SSR/Initial Hydration from SQLite)
-      if (method === 'GET' && (pathname === '/' || pathname === '/index.html')) {
+      // 2. Multi-Page Consumer HTML Routes (SSR/Initial Hydration from SQLite)
+      const pageRouteMap = {
+        '/': 'home',
+        '/index.html': 'home',
+        '/relays': 'relays',
+        '/relays/': 'relays',
+        '/models': 'models',
+        '/models/': 'models',
+        '/benchmarks': 'models',
+        '/benchmarks/': 'models',
+        '/learn': 'learn',
+        '/learn/': 'learn',
+        '/guides': 'learn',
+        '/guides/': 'learn',
+        '/submit': 'submit',
+        '/submit/': 'submit',
+      }
+      if (method === 'GET' && pageRouteMap[pathname]) {
         const overview = buildOverviewPayload(db, benchJsonPath)
-        const html = renderNavigationAppHtml({
+        const html = renderPageHtml(pageRouteMap[pathname], {
           overview,
           scheduler: {
             intervalMinutes: syncIntervalMinutes,
@@ -184,6 +199,58 @@ export function createRadarServer({
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' })
         res.end(html)
         return
+      }
+
+      // 2b. Dedicated JSON APIs for Guides, AIHOT & Benchmarks
+      if (method === 'GET' && (pathname === '/api/guides' || pathname === '/api/daily-curated')) {
+        const overview = buildOverviewPayload(db, benchJsonPath)
+        return sendJson(res, 200, {
+          usdToCny: overview.usdToCny,
+          officialGuides: overview.officialGuides,
+          dailyCurated: overview.dailyCurated,
+          officialRegionComparison: overview.officialRegionComparison,
+          changelog: overview.changelog,
+        })
+      }
+
+      if (method === 'GET' && pathname === '/api/aihot') {
+        const overview = buildOverviewPayload(db, benchJsonPath)
+        const aihot = overview.dailyCurated?.aihot || {
+          ok: false,
+          sourceName: 'AIHOT',
+          sourceUrl: 'https://aihot.news',
+          daily: null,
+          hotTopics: [],
+          items: [],
+        }
+        const category = (reqUrl.searchParams.get('category') || '').trim().toLowerCase()
+        const q = (reqUrl.searchParams.get('q') || '').trim().toLowerCase()
+        let items = Array.isArray(aihot.items) ? aihot.items : []
+        if (category && category !== 'all') {
+          items = items.filter((it) => String(it.category || '').toLowerCase() === category)
+        }
+        if (q) {
+          items = items.filter(
+            (it) =>
+              String(it.title || '').toLowerCase().includes(q) ||
+              String(it.summary || '').toLowerCase().includes(q) ||
+              String(it.sourceName || '').toLowerCase().includes(q)
+          )
+        }
+        return sendJson(res, 200, {
+          ...aihot,
+          count: items.length,
+          items,
+        })
+      }
+
+      if (method === 'GET' && pathname === '/api/benchmarks') {
+        const overview = buildOverviewPayload(db, benchJsonPath)
+        return sendJson(res, 200, {
+          sotaMatrix: overview.sotaMatrix,
+          aaBenchSnapshot: overview.aaBenchSnapshot,
+          lastSyncedAt: overview.lastSyncedAt,
+        })
       }
 
       // 3. REST API: GET /api/overview
@@ -246,6 +313,7 @@ export function createRadarServer({
       if (method === 'GET' && pathname === '/api/offers') {
         const category = reqUrl.searchParams.get('category') || ''
         const vendor = reqUrl.searchParams.get('vendor') || ''
+        const merchantId = reqUrl.searchParams.get('merchant_id') || ''
         const delivery = reqUrl.searchParams.get('delivery_tier') || ''
         const tierKey = reqUrl.searchParams.get('tier_key') || ''
         const riskTier = reqUrl.searchParams.get('risk_tier') || ''
@@ -264,12 +332,22 @@ export function createRadarServer({
           sql += ' AND in_stock = 1'
         }
         if (category && category !== 'all') {
-          sql += ' AND category = ?'
-          params.push(category)
+          if (category === 'chatgpt') {
+            sql += " AND category IN ('chatgpt', 'codex')"
+          } else if (category === 'creative') {
+            sql += " AND category IN ('creative', 'aux', 'other')"
+          } else {
+            sql += ' AND category = ?'
+            params.push(category)
+          }
         }
         if (vendor && vendor !== 'all') {
           sql += ' AND LOWER(vendor) = ?'
           params.push(vendor.toLowerCase())
+        }
+        if (merchantId && merchantId !== 'all') {
+          sql += ' AND merchant_id = ?'
+          params.push(merchantId)
         }
         if (delivery && delivery !== 'all') {
           sql += ' AND delivery_tier = ?'
@@ -297,10 +375,10 @@ export function createRadarServer({
 
         sql +=
           sort === 'risk'
-            ? ' ORDER BY risk_score DESC, price_cny ASC LIMIT 300'
+            ? ' ORDER BY risk_score DESC, price_cny ASC LIMIT 1200'
             : sort === 'price_desc'
-              ? ' ORDER BY price_cny DESC, risk_score DESC LIMIT 300'
-              : ' ORDER BY in_stock DESC, price_cny ASC, risk_score DESC LIMIT 300'
+              ? ' ORDER BY price_cny DESC, risk_score DESC LIMIT 1200'
+              : ' ORDER BY in_stock DESC, price_cny ASC, risk_score DESC LIMIT 1200'
 
         const offers = db.prepare(sql).all(...params).map((o) => ({
           id: o.id,
@@ -336,17 +414,19 @@ export function createRadarServer({
         return sendJson(res, 200, { count: offers.length, offers })
       }
 
-      // 6. REST API: GET /api/relays/models (with model vendor, stability & plain-Chinese consumer bill)
+      // 6. REST API: GET /api/relays/models (exact Input / Output / Cache Read / Per-Request pricing, zero fake round guesses)
       if (method === 'GET' && pathname === '/api/relays/models') {
         const family = reqUrl.searchParams.get('family') || ''
         const provider = reqUrl.searchParams.get('provider') || ''
         const providerKind = reqUrl.searchParams.get('provider_kind') || ''
         const vendor = (reqUrl.searchParams.get('vendor') || '').trim().toLowerCase()
         const minStability = Number(reqUrl.searchParams.get('min_stability'))
+        const cacheOnly = reqUrl.searchParams.get('cache_only') === '1'
+        const sort = reqUrl.searchParams.get('sort') || 'blended'
         const q = (reqUrl.searchParams.get('q') || '').trim().toLowerCase()
 
         let sql = `
-          SELECT rm.*, m.stability_score, m.stability_tier, m.last_status AS provider_status, m.uptime_7d
+          SELECT rm.*, m.engine AS provider_engine, m.stability_score, m.stability_tier, m.last_status AS provider_status, m.uptime_7d
           FROM relay_models rm
           LEFT JOIN merchants m ON m.id = rm.provider_id
           WHERE 1=1
@@ -366,12 +446,12 @@ export function createRadarServer({
         }
         if (vendor && vendor !== 'all') {
           const vendorMap = {
-            openai: "(LOWER(rm.canonical_model) LIKE '%gpt%' OR LOWER(rm.canonical_model) LIKE 'o3%' OR LOWER(rm.canonical_model) LIKE 'o4%' OR LOWER(rm.canonical_model) LIKE '%sora%')",
+            openai: "(LOWER(rm.canonical_model) LIKE '%gpt%' OR LOWER(rm.canonical_model) LIKE '%codex%' OR LOWER(rm.canonical_model) LIKE 'o3%' OR LOWER(rm.canonical_model) LIKE 'o4%' OR LOWER(rm.canonical_model) LIKE '%sora%')",
             anthropic: "LOWER(rm.canonical_model) LIKE '%claude%'",
             google: "(LOWER(rm.canonical_model) LIKE '%gemini%' OR LOWER(rm.canonical_model) LIKE '%veo%' OR LOWER(rm.canonical_model) LIKE '%banana%')",
             deepseek: "LOWER(rm.canonical_model) LIKE '%deepseek%'",
             xai: "LOWER(rm.canonical_model) LIKE '%grok%'",
-            cn: "(LOWER(rm.canonical_model) LIKE '%glm%' OR LOWER(rm.canonical_model) LIKE '%kimi%' OR LOWER(rm.canonical_model) LIKE '%qwen%' OR LOWER(rm.canonical_model) LIKE '%hy4%' OR LOWER(rm.canonical_model) LIKE '%seed%')",
+            cn: "(LOWER(rm.canonical_model) LIKE '%glm%' OR LOWER(rm.canonical_model) LIKE '%kimi%' OR LOWER(rm.canonical_model) LIKE '%qwen%' OR LOWER(rm.canonical_model) LIKE '%minimax%' OR LOWER(rm.canonical_model) LIKE '%hy4%' OR LOWER(rm.canonical_model) LIKE '%seed%')",
           }
           if (vendorMap[vendor]) sql += ` AND ${vendorMap[vendor]}`
         }
@@ -379,25 +459,94 @@ export function createRadarServer({
           sql += " AND (rm.provider_kind = 'official' OR COALESCE(m.stability_score, 75) >= ?)"
           params.push(minStability)
         }
+        if (cacheOnly) {
+          sql += ' AND rm.cached_cny_1m IS NOT NULL AND rm.cached_cny_1m > 0'
+        }
         if (q) {
           sql += ' AND (LOWER(rm.model_id) LIKE ? OR LOWER(rm.canonical_model) LIKE ? OR LOWER(rm.provider_name) LIKE ?)'
           const like = `%${q}%`
           params.push(like, like, like)
         }
-        sql += ' ORDER BY COALESCE(rm.blended_cny_1m, rm.per_request_cny, 99999) ASC LIMIT 350'
+        const orderSql =
+          sort === 'input'
+            ? 'ORDER BY COALESCE(rm.input_cny_1m, rm.per_request_cny, 99999) ASC LIMIT 1200'
+            : sort === 'output'
+              ? 'ORDER BY COALESCE(rm.output_cny_1m, rm.per_request_cny, 99999) ASC LIMIT 1200'
+              : sort === 'cached'
+                ? 'ORDER BY CASE WHEN rm.cached_cny_1m IS NULL THEN 1 ELSE 0 END ASC, COALESCE(rm.cached_cny_1m, 99999) ASC, COALESCE(rm.input_cny_1m, 99999) ASC LIMIT 1200'
+                : sort === 'stability'
+                  ? "ORDER BY CASE WHEN rm.provider_kind = 'official' THEN 99 ELSE COALESCE(m.stability_score, 70) END DESC, COALESCE(rm.blended_cny_1m, rm.per_request_cny, 99999) ASC LIMIT 1200"
+                  : 'ORDER BY COALESCE(rm.blended_cny_1m, rm.per_request_cny, 99999) ASC LIMIT 1200'
+        sql += ` ${orderSql}`
 
-        const models = db.prepare(sql).all(...params).map((r) => {
-          const bill = formatHumanBill({
-            inputCny1M: r.input_cny_1m,
-            outputCny1M: r.output_cny_1m,
-            perRequestCny: r.per_request_cny,
-            category: r.category,
-          })
+        const usdToCny = Number(config?.usdToCny) || 7.25
+        const officialInputMap = new Map()
+        for (const row of db
+          .prepare("SELECT canonical_model, input_cny_1m FROM relay_models WHERE provider_kind = 'official' AND input_cny_1m IS NOT NULL AND input_cny_1m > 0")
+          .all()) {
+          const k = String(row.canonical_model || '').toLowerCase()
+          if (k && !officialInputMap.has(k)) officialInputMap.set(k, Number(row.input_cny_1m))
+        }
+
+        const extractMultiplier = (r) => {
+          const note = String(r.note || '')
+          if (r.provider_kind === 'official') {
+            return { value: 1, label: '1.00×', sub: '官方原价', tone: 'muted' }
+          }
+          const fmtMultNum = (n) => (n < 0.01 ? Number(n.toFixed(4)) : n < 0.1 ? Number(n.toFixed(3)) : Number(n.toFixed(2)))
+          const sub2Match = note.match(/\(([\d.]+)×\)/)
+          if (sub2Match) {
+            const mult = Number(sub2Match[1])
+            if (Number.isFinite(mult) && mult > 0) {
+              const vsOff = Math.round((mult / usdToCny) * 100000) / 100000
+              const disp = fmtMultNum(mult)
+              return {
+                value: vsOff,
+                label: `${disp}×`,
+                sub: `分组 · ¥${disp}/刀`,
+                tone: mult <= 1 ? 'ok' : mult <= 3.5 ? 'muted' : 'warn',
+              }
+            }
+          }
+          const newApiRateMatch = note.match(/汇率\s*¥([\d.]+)\/\$1/)
+          if (newApiRateMatch) {
+            const rate = Number(newApiRateMatch[1])
+            if (Number.isFinite(rate) && rate > 0) {
+              const ratio = Math.round((rate / usdToCny) * 1000) / 1000
+              return {
+                value: ratio,
+                label: `${ratio < 0.1 ? ratio.toFixed(3) : ratio.toFixed(2)}×`,
+                sub: `¥${Number(rate.toFixed(2))}/刀`,
+                tone: ratio <= 0.55 ? 'ok' : ratio <= 1.05 ? 'muted' : 'warn',
+              }
+            }
+          }
+          const offIn = officialInputMap.get(String(r.canonical_model || '').toLowerCase())
+          if (offIn && Number(r.input_cny_1m) > 0) {
+            const ratio = Math.round((Number(r.input_cny_1m) / offIn) * 100) / 100
+            if (Number.isFinite(ratio) && ratio > 0 && ratio < 20) {
+              return {
+                value: ratio,
+                label: `${ratio.toFixed(2)}×`,
+                sub: '对比官价',
+                tone: ratio <= 0.65 ? 'ok' : ratio <= 1.08 ? 'muted' : 'warn',
+              }
+            }
+          }
+          if (r.provider_id === 'openrouter') {
+            return { value: 1, label: '1.00×', sub: `¥${usdToCny}/刀`, tone: 'muted' }
+          }
+          return { value: null, label: '直结', sub: 'CNY 标价', tone: 'muted' }
+        }
+
+        let models = db.prepare(sql).all(...params).map((r) => {
+          const mult = extractMultiplier(r)
           return {
             id: r.id,
             providerId: r.provider_id,
             providerName: r.provider_name,
             providerKind: r.provider_kind,
+            providerEngine: r.provider_engine || (r.provider_kind === 'official' ? 'official' : 'relay'),
             providerStatus: r.provider_status || 'ok',
             providerStability: r.stability_score ?? (r.provider_kind === 'official' ? 98 : 75),
             providerStabilityTier: r.stability_tier || (r.provider_kind === 'official' ? 'stable' : 'caution'),
@@ -408,18 +557,29 @@ export function createRadarServer({
             category: r.category,
             inputCnyPer1M: r.input_cny_1m,
             outputCnyPer1M: r.output_cny_1m,
+            cachedCnyPer1M: r.cached_cny_1m,
             blendedCnyPer1M: r.blended_cny_1m,
             perRequestCny: r.per_request_cny,
             unit: r.unit,
-            humanBillShort: bill.short,
-            humanBillDetail: bill.detail,
             contextWindow: r.context_window,
+            multiplierValue: mult.value,
+            multiplierLabel: mult.label,
+            multiplierSub: mult.sub,
+            multiplierTone: mult.tone,
             paymentMethods: safeParseJson(r.payment_methods, []),
             homepage: r.homepage,
             note: r.note,
             observedAt: r.observed_at,
           }
         })
+        if (sort === 'multiplier') {
+          models = models.sort((a, b) => {
+            const av = a.multiplierValue ?? 999
+            const bv = b.multiplierValue ?? 999
+            if (av !== bv) return av - bv
+            return (a.blendedCnyPer1M ?? a.perRequestCny ?? 99999) - (b.blendedCnyPer1M ?? b.perRequestCny ?? 99999)
+          })
+        }
         return sendJson(res, 200, { count: models.length, models })
       }
 
