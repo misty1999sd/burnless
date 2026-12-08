@@ -2,7 +2,8 @@
 
 > 全网 AI 渠道底价，少烧每一分算力钱。定时直采全网发卡号商与 API 中转站公开报价，把订阅档位、计费倍率、缓存读单价与多维模型榜单摊开比对——不卖号、无竞价排名。
 
-- **在线访问（GitHub Pages 免费托管）**：https://misty1999sd.github.io/burnless/
+- **Netlify 主站（免费第三方托管）**：https://burnless.netlify.app/
+- **GitHub Pages 备用镜像**：https://misty1999sd.github.io/burnless/
 - **开源仓库**：https://github.com/misty1999sd/burnless
 - **联系站长 / 渠道收录 / 报错反馈**：
   - Telegram：[@lucious21](https://t.me/lucious21)
