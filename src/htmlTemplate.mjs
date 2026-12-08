@@ -69,9 +69,9 @@ function renderHomePage({ overview, staticMode = false }) {
           <div>
             <div class="banner-kicker">
               <span class="live-dot"></span>
-              <span>模探 MoTan · 公开透明 AI 渠道比价雷达</span>
+              <span>氪省 BurnLess · 公开透明 AI 渠道比价</span>
             </div>
-            <h1 class="banner-title">全网 AI 渠道底价，一眼探明。</h1>
+            <h1 class="banner-title">全网 AI 渠道底价，少烧每一分算力钱。</h1>
             <p class="banner-lead">定时直采全网发卡号商与 API 中转站公开报价，把订阅档位、计费倍率、缓存读单价与多维模型榜单摊开比对——不卖号、无竞价排名，帮你用更低预算选到更稳的 AI 服务。</p>
             <div class="banner-actions">
               <a class="btn btn-primary" href="#offers">浏览全网卡网报价</a>
@@ -493,7 +493,7 @@ function renderHomePage({ overview, staticMode = false }) {
       offerLimit = PAGE_SIZE;
       const tbody = $('offers-tbody');
       try {
-        if (!window.__MOTAN_STATIC__) {
+        if (!window.__BURNLESS_STATIC__) {
           const params = new URLSearchParams();
           if (state.category !== 'all') params.set('category', state.category);
           if (state.vendor !== 'all') params.set('vendor', state.vendor);
@@ -596,7 +596,7 @@ function renderHomePage({ overview, staticMode = false }) {
     async function loadMerchants() {
       try {
         let merchants = null;
-        if (!window.__MOTAN_STATIC__) {
+        if (!window.__BURNLESS_STATIC__) {
           const res = await fetch('/api/merchants?kind=cardshop&sort=stability');
           if (res.ok) {
             const data = await res.json();
@@ -1120,7 +1120,7 @@ function renderRelaysPage({ overview, staticMode = false }) {
     async function loadRelayMerchants() {
       try {
         let merchants = null;
-        if (!window.__MOTAN_STATIC__) {
+        if (!window.__BURNLESS_STATIC__) {
           const res = await fetch('/api/merchants?kind=relay&sort=stability');
           if (res.ok) {
             const data = await res.json();
@@ -1147,7 +1147,7 @@ function renderRelaysPage({ overview, staticMode = false }) {
       modelLimit = PAGE_SIZE;
       const tbody = $('relays-tbody');
       try {
-        if (!window.__MOTAN_STATIC__) {
+        if (!window.__BURNLESS_STATIC__) {
           const params = new URLSearchParams();
           if (state.vendor !== 'all') params.set('vendor', state.vendor);
           if (state.family !== 'all') params.set('family', state.family);
@@ -2641,7 +2641,7 @@ function renderSubmitPage({ overview, staticMode = false }) {
     const $ = (id) => document.getElementById(id);
 
     async function loadQueue() {
-      if (window.__MOTAN_STATIC__) {
+      if (window.__BURNLESS_STATIC__) {
         $('sub-queue-count').textContent = '开源托管版';
         $('sub-queue-list').innerHTML = '<div style="padding:10px 0; color:var(--muted); line-height:1.7;">当前为静态托管站，提交表单后将自动生成 GitHub Issue 登记单，或直接联系 Telegram <a href="${CONTACT_TG_URL}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">${CONTACT_TG}</a> / QQ ${CONTACT_QQ}。</div>';
         return;
@@ -2678,7 +2678,7 @@ function renderSubmitPage({ overview, staticMode = false }) {
         warrantyPolicy: $('s-warranty').value.trim(),
         contact: $('s-contact').value.trim(),
       };
-      if (window.__MOTAN_STATIC__) {
+      if (window.__BURNLESS_STATIC__) {
         const title = encodeURIComponent('[商家收录] ' + (payload.kind === 'relay' ? '中转站' : '卡网号商') + '：' + payload.name);
         const body = encodeURIComponent('类型：' + payload.kind + '\\n名称：' + payload.name + '\\n官网：' + payload.homepage + '\\n公开接口：' + (payload.pricingEndpoint || '无') + '\\n程序：' + (payload.engineHint || '未填') + '\\n支付方式：' + (payload.paymentMethods || '未填') + '\\n售后说明：' + (payload.warrantyPolicy || '未填'));
         const issueUrl = '${GITHUB_REPO_URL}/issues/new?title=' + title + '&body=' + body;

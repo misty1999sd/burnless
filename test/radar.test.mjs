@@ -428,7 +428,7 @@ test('objective calculator and HTML renderer work end-to-end', () => {
   assert.ok(learnHtml.includes('GitHub 极品开源 AI / Agent 项目精选'))
   assert.ok(homeHtml.includes('id="f-tier"'))
   assert.ok(homeHtml.includes('data-theme="dark"'))
-  assert.ok(homeHtml.includes('模探'))
+  assert.ok(homeHtml.includes('氪省'))
   assert.ok(homeHtml.includes('home-banner'))
   assert.ok(relayHtml.includes('<th class="num-right">倍率</th>'))
   assert.ok(relayHtml.includes('value="multiplier"'))
@@ -583,7 +583,7 @@ test('SQLite DB & full REST backend persist probe logs, merchant submissions & a
       const r = await fetch(`${base}${route}`)
       assert.equal(r.status, 200, `Route ${route} failed with HTTP ${r.status}`)
       const html = await r.text()
-      assert.ok(html.includes('模探'), `Route ${route} missing shared navbar`)
+      assert.ok(html.includes('氪省'), `Route ${route} missing shared navbar`)
       const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
       for (const [, code] of scripts) {
         if (code.trim()) {
@@ -817,7 +817,7 @@ test('collectAihotFeed sends gzip header, filters strictly to 5 core AI topics, 
       },
       staticMode: true,
     })
-    assert.ok(staticHtml.includes('window.__MOTAN_STATIC__=true'), `staticMode flag missing on ${key}`)
+    assert.ok(staticHtml.includes('window.__BURNLESS_STATIC__=true'), `staticMode flag missing on ${key}`)
     assert.ok(staticHtml.includes('@lucious21') && staticHtml.includes('2065591258'), `contact missing on ${key}`)
     for (const [, code] of staticHtml.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)) {
       if (code.trim()) assert.doesNotThrow(() => new Function(code), `static ${key} inline script syntax`)

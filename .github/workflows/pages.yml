@@ -1,4 +1,4 @@
-name: Deploy MoTan to GitHub Pages
+name: Deploy BurnLess to GitHub Pages
 
 on:
   push:

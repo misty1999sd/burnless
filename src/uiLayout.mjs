@@ -30,12 +30,12 @@ const NAV_ITEMS = [
   { key: 'submit', href: '/submit', label: '商家收录' },
 ]
 
-export const BRAND_NAME = '模探'
-export const BRAND_EN = 'MoTan'
+export const BRAND_NAME = '氪省'
+export const BRAND_EN = 'BurnLess'
 export const CONTACT_TG = '@lucious21'
 export const CONTACT_TG_URL = 'https://t.me/lucious21'
 export const CONTACT_QQ = '2065591258'
-export const GITHUB_REPO_URL = 'https://github.com/misty1999sd/motan-ai-radar'
+export const GITHUB_REPO_URL = 'https://github.com/misty1999sd/burnless'
 
 export function pageHref(key, staticMode = false) {
   if (staticMode) {
@@ -1293,14 +1293,14 @@ export function renderShell({ activePage, title, description, overview, bodyHtml
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(title)} · ${BRAND_NAME} ${BRAND_EN}</title>
   <meta name="description" content="${esc(description)}" />
-  <script>window.__MOTAN_STATIC__=${staticMode ? 'true' : 'false'};(function(){try{var t=localStorage.getItem('motan_theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+  <script>window.__BURNLESS_STATIC__=${staticMode ? 'true' : 'false'};(function(){try{var t=localStorage.getItem('burnless_theme')||localStorage.getItem('motan_theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
   <style>${SHARED_CSS}</style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="${pageHref('home', staticMode)}">
-        <span class="brand-mark">探</span>
+        <span class="brand-mark">氪</span>
         <span class="brand-name">${BRAND_NAME}</span>
         <span class="brand-en">${BRAND_EN}</span>
       </a>
@@ -1356,7 +1356,7 @@ export function renderShell({ activePage, title, description, overview, bodyHtml
     </div>
   </footer>
 
-  <script>(function(){var btn=document.getElementById('theme-toggle');if(btn){btn.addEventListener('click',function(){var cur=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem('motan_theme',next);}catch(e){}});}document.querySelectorAll('.copy-qq-btn').forEach(function(b){b.addEventListener('click',function(){var qq=b.getAttribute('data-qq')||'';var lbl=b.querySelector('.qq-label');if(navigator.clipboard&&qq){navigator.clipboard.writeText(qq).then(function(){if(lbl){lbl.textContent='已复制 QQ '+qq;setTimeout(function(){lbl.textContent='QQ '+qq;},1800);}}).catch(function(){});}});});})();</script>
+  <script>(function(){var btn=document.getElementById('theme-toggle');if(btn){btn.addEventListener('click',function(){var cur=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';var next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem('burnless_theme',next);}catch(e){}});}document.querySelectorAll('.copy-qq-btn').forEach(function(b){b.addEventListener('click',function(){var qq=b.getAttribute('data-qq')||'';var lbl=b.querySelector('.qq-label');if(navigator.clipboard&&qq){navigator.clipboard.writeText(qq).then(function(){if(lbl){lbl.textContent='已复制 QQ '+qq;setTimeout(function(){lbl.textContent='QQ '+qq;},1800);}}).catch(function(){});}});});})();</script>
   ${scriptHtml}
 </body>
 </html>`

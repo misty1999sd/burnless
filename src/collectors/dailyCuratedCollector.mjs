@@ -719,7 +719,7 @@ async function fetchAihotJson(url, fetchImpl, etag = '') {
   const headers = {
     Accept: 'application/json',
     'Accept-Encoding': 'gzip, deflate, br',
-    'User-Agent': 'MoTan-PriceRadar/1.0 (+https://aihot.news)',
+    'User-Agent': 'BurnLess/1.0 (+https://aihot.news)',
   }
   if (etag) headers['If-None-Match'] = etag
   try {
