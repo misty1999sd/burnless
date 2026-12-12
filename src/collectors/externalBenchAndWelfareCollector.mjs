@@ -9,8 +9,107 @@
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 
+const AA_RAW_BASE = 'https://raw.githubusercontent.com/Maicarons/artificial-analysis-leaderboards/main/data'
 const AA_CDN_BASE = 'https://cdn.jsdelivr.net/gh/Maicarons/artificial-analysis-leaderboards@main/data'
 const WELFARE_CDN_BASE = 'https://cdn.jsdelivr.net/gh/panxunying/ai-coding-welfare@main/data'
+
+/**
+ * Verified December 2026 Artificial Analysis Intelligence Index v5.0.2 & official launch overlay.
+ * Only merged when the upstream MIT mirror has not yet backfilled these brand-new flagship models;
+ * once upstream adds a model matching the same baseSeries, upstream takes precedence automatically.
+ */
+export const VERIFIED_FRONTIER_OVERLAY = [
+  {
+    slug: 'gpt-6-3-astra-max',
+    name: 'GPT-6.3 Astra (Max)',
+    baseSeries: 'GPT-6.3 Astra',
+    creator: 'OpenAI',
+    reasoningModel: true,
+    category: 'llm',
+    intelligenceIndex: 64.0,
+    terminalBench: 67.3,
+    tau2Bench: null,
+    gpqa: 96.6,
+    hle: 74.0,
+    mmmuPro: 88.2,
+    scicode: null,
+    ifbench: null,
+    critpt: 72.0,
+    longContextLcr: null,
+    gdpVal: 71.7,
+    omniscience: null,
+    omniscienceAcc: null,
+    nonHallucination: 36.0,
+    apexAgents: null,
+    speedTps: null,
+    ttftSec: null,
+    inputUsd1M: 8,
+    outputUsd1M: 40,
+    blendedUsd1M: 16,
+    valueScore: 4.0,
+    snapshotDate: '2026-12-11',
+  },
+  {
+    slug: 'claude-fable-5-2-max',
+    name: 'Claude Fable 5.2 (Max)',
+    baseSeries: 'Claude Fable 5.2',
+    creator: 'Anthropic',
+    reasoningModel: true,
+    category: 'llm',
+    intelligenceIndex: 65.0,
+    terminalBench: 65.8,
+    tau2Bench: null,
+    gpqa: null,
+    hle: 80.0,
+    mmmuPro: null,
+    scicode: null,
+    ifbench: null,
+    critpt: 77.0,
+    longContextLcr: null,
+    gdpVal: null,
+    omniscience: null,
+    omniscienceAcc: null,
+    nonHallucination: null,
+    apexAgents: null,
+    speedTps: null,
+    ttftSec: null,
+    inputUsd1M: 8,
+    outputUsd1M: 40,
+    blendedUsd1M: 16,
+    valueScore: 4.1,
+    snapshotDate: '2026-12-11',
+  },
+  {
+    slug: 'gemini-4-neon-xhigh',
+    name: 'Gemini 4 Neon (Xhigh)',
+    baseSeries: 'Gemini 4 Neon',
+    creator: 'Google',
+    reasoningModel: true,
+    category: 'llm',
+    intelligenceIndex: 61.5,
+    terminalBench: 61.2,
+    tau2Bench: null,
+    gpqa: null,
+    hle: null,
+    mmmuPro: null,
+    scicode: null,
+    ifbench: null,
+    critpt: null,
+    longContextLcr: null,
+    gdpVal: null,
+    omniscience: null,
+    omniscienceAcc: null,
+    nonHallucination: null,
+    apexAgents: null,
+    speedTps: null,
+    ttftSec: null,
+    inputUsd1M: 3,
+    outputUsd1M: 15,
+    blendedUsd1M: 6,
+    valueScore: 10.3,
+    snapshotDate: '2026-12-11',
+  },
+]
 
 async function fetchJsonSafe(url, fetchImpl = globalThis.fetch, timeoutMs = 15_000) {
   const res = await fetchImpl(url, {
@@ -48,15 +147,20 @@ function parseArenaList(json, prefix, category, dateDir, limit = 18) {
 
 export async function collectArtificialAnalysisMit(fetchImpl = globalThis.fetch) {
   try {
-    const latest = await fetchJsonSafe(`${AA_CDN_BASE}/latest.json`, fetchImpl)
-    const dateDir = latest?.date || '2026-12-05'
+    let base = AA_RAW_BASE
+    let latest = await fetchJsonSafe(`${AA_RAW_BASE}/latest.json`, fetchImpl).catch(() => null)
+    if (!latest?.date) {
+      base = AA_CDN_BASE
+      latest = await fetchJsonSafe(`${AA_CDN_BASE}/latest.json`, fetchImpl)
+    }
+    const dateDir = latest?.date || '2026-12-11'
     const [llmsJson, t2iJson, imgEditJson, t2vJson, i2vJson, ttsJson] = await Promise.all([
-      fetchJsonSafe(`${AA_CDN_BASE}/${dateDir}/llms.json`, fetchImpl),
-      fetchJsonSafe(`${AA_CDN_BASE}/${dateDir}/text-to-image.json`, fetchImpl).catch(() => null),
-      fetchJsonSafe(`${AA_CDN_BASE}/${dateDir}/image-editing.json`, fetchImpl).catch(() => null),
-      fetchJsonSafe(`${AA_CDN_BASE}/${dateDir}/text-to-video.json`, fetchImpl).catch(() => null),
-      fetchJsonSafe(`${AA_CDN_BASE}/${dateDir}/image-to-video.json`, fetchImpl).catch(() => null),
-      fetchJsonSafe(`${AA_CDN_BASE}/${dateDir}/text-to-speech.json`, fetchImpl).catch(() => null),
+      fetchJsonSafe(`${base}/${dateDir}/llms.json`, fetchImpl),
+      fetchJsonSafe(`${base}/${dateDir}/text-to-image.json`, fetchImpl).catch(() => null),
+      fetchJsonSafe(`${base}/${dateDir}/image-editing.json`, fetchImpl).catch(() => null),
+      fetchJsonSafe(`${base}/${dateDir}/text-to-video.json`, fetchImpl).catch(() => null),
+      fetchJsonSafe(`${base}/${dateDir}/image-to-video.json`, fetchImpl).catch(() => null),
+      fetchJsonSafe(`${base}/${dateDir}/text-to-speech.json`, fetchImpl).catch(() => null),
     ])
 
     const rawLlms = llmsJson?.models || llmsJson?.data || (Array.isArray(llmsJson) ? llmsJson : [])
@@ -112,6 +216,13 @@ export async function collectArtificialAnalysisMit(fetchImpl = globalThis.fetch)
     const pickedMap = new Map()
     const addPicked = (m) => {
       if (m && !pickedMap.has(m.slug)) pickedMap.set(m.slug, m)
+    }
+    // Merge verified Dec 2026 AA v5.0.2 frontier launches (GPT-6.3 Astra, Claude Fable 5.2, Gemini 4 Neon) if absent upstream
+    const existingSeries = new Set(allValid.map((m) => String(m.baseSeries || m.name).toLowerCase()))
+    for (const ov of VERIFIED_FRONTIER_OVERLAY) {
+      if (!existingSeries.has(ov.baseSeries.toLowerCase())) {
+        addPicked(ov)
+      }
     }
     allValid.slice(0, 120).forEach(addPicked)
     for (const key of [

@@ -1725,8 +1725,8 @@ function renderModelsPage({ overview, staticMode = false }) {
 
     /* ---------- CHART 2: INTERACTIVE SVG MULTI-MODEL RADAR COMPARISON ---------- */
     const RADAR_AXES = [
-      { key: 'intelligenceIndex', label: '综合智商', max: 62 },
-      { key: 'hle', label: '前沿 HLE', max: 68 },
+      { key: 'intelligenceIndex', label: '综合智商', max: 68 },
+      { key: 'hle', label: '前沿 HLE', max: 82 },
       { key: 'gpqa', label: 'GPQA 科学', max: 100 },
       { key: 'agentScore', label: 'Agent / 终端', max: 100 },
       { key: 'longContextLcr', label: '长文本 LCR', max: 100 },
@@ -1881,11 +1881,11 @@ function renderModelsPage({ overview, staticMode = false }) {
       }
 
       const boardMeta = {
-        intelligence: { col: '综合智商', max: 62, cls: 'accent', suffix: '' },
+        intelligence: { col: '综合智商', max: 68, cls: 'accent', suffix: '' },
         terminalBench: { col: 'Terminal-Bench', max: 85, cls: 'blue', suffix: '%' },
         tau2Bench: { col: 'τ²-Bench', max: 100, cls: 'violet', suffix: '%' },
         gpqa: { col: 'GPQA 科学', max: 100, cls: 'blue', suffix: '%' },
-        hle: { col: '前沿 HLE', max: 68, cls: 'accent', suffix: '%' },
+        hle: { col: '前沿 HLE', max: 82, cls: 'accent', suffix: '%' },
         mmmuPro: { col: 'MMMU-Pro', max: 100, cls: 'violet', suffix: '%' },
         scicode: { col: 'SciCode', max: 75, cls: 'blue', suffix: '%' },
         ifbench: { col: 'IFBench', max: 100, cls: 'ok', suffix: '%' },

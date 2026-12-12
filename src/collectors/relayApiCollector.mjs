@@ -5,7 +5,7 @@ const BROWSER_UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 
 const OPENROUTER_WATCH_PATTERNS = [
-  /^anthropic\/claude-(sonnet|opus|haiku|3\.7|4|5)/i,
+  /^anthropic\/claude-(fable|sonnet|opus|haiku|3\.7|4|5)/i,
   /^openai\/gpt-(4o|5|6|o3|o4)/i,
   /^google\/gemini-(2\.5|3|4)/i,
   /^deepseek\/deepseek-(chat|r1|v3|v4)/i,
@@ -13,6 +13,7 @@ const OPENROUTER_WATCH_PATTERNS = [
   /^qwen\/qwen[34]/i,
   /^z-ai\/glm-[45]/i,
   /^moonshotai\/kimi-/i,
+  /^minimax\/minimax-m/i,
 ]
 
 const NEWAPI_WATCH_PATTERNS = [

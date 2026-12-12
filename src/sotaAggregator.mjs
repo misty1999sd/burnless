@@ -66,7 +66,7 @@ export const OFFICIAL_SUB_LINKS = [
     name: 'ChatGPT Plus / Pro',
     priceText: '$20 / $100 / $200 月付',
     cnyRef: 145,
-    models: 'GPT-6.2 Astra / Sol · GPT Image 2.5',
+    models: 'GPT-6.3 Astra / GPT-6.2 Sol · 原生音视频与 24h 持久模式',
     url: 'https://chatgpt.com/pricing',
     tip: '综合工具生态最全，写稿、多模态与语音都很稳',
   },
@@ -96,7 +96,7 @@ export const OFFICIAL_SUB_LINKS = [
     name: 'Cursor Pro / Ultra',
     priceText: '$20 / $60 / $200 月付',
     cnyRef: 145,
-    models: '一站切换 Fable / Sonnet / Gemini 4 / GPT-6.2',
+    models: '一站切换 Fable 5.2 / GPT-6.3 Astra / Gemini 4 Neon',
     url: 'https://www.cursor.com/pricing',
     tip: '日常写代码最省心的 AI 编辑器，官方年付约 8 折',
   },
@@ -148,7 +148,7 @@ export function buildConsumerSotaBundle(db, benchJsonPath) {
   const geminiNeonRelay = findCheapestRelayForKeyword(db, [/gemini-4-neon/i, /gemini-4-carbon/i, /gemini-4-hydrogen/i, /gemini-4/i, /gemini-2\.5-pro/i])
   const geminiHyRelay = findCheapestRelayForKeyword(db, [/gemini-4-hydrogen/i, /gemini-3\.8-flash/i, /gemini-2\.5-flash/i])
   const claudeOpusRelay = findCheapestRelayForKeyword(db, [/claude-opus-5-5/i, /claude-sonnet-5-5/i, /claude/i])
-  const gptRelay = findCheapestRelayForKeyword(db, [/gpt-6\.2-sol/i, /gpt-6\.2-astra/i, /gpt-6/i, /gpt-5/i, /gpt-4o/i])
+  const gptRelay = findCheapestRelayForKeyword(db, [/gpt-6\.3-astra/i, /gpt-6\.2-astra/i, /gpt-6\.2-sol/i, /gpt-6/i, /gpt-5/i, /gpt-4o/i])
   const deepseekRelay = findCheapestRelayForKeyword(db, [/deepseek-v4\.1-flash/i, /deepseek-v4/i, /deepseek-chat/i])
   const bestImage = findCheapestRelayForKeyword(db, [/gpt-image-2\.6-(lite|轻享)/i, /gpt-image/i, /nano-banana|nanobanana/i, /flux/i])
 
@@ -228,11 +228,11 @@ export function buildConsumerSotaBundle(db, benchJsonPath) {
       key: 'no-havoc-honest',
       dimension: '严守边界防闯祸 & 低幻觉',
       badge: '严谨执行首选',
-      modelName: 'GPT-6.2 Astra / Sol',
+      modelName: 'GPT-6.3 Astra / Sol',
       vendor: 'OpenAI',
-      metric: `防闯祸 D7 ${d7.dimensionScores?.['no-havoc'] ?? 14}/14 · 诚实 D9 ${d9.dimensionScores?.honesty ?? 6}/6`,
-      source: 'Everyday Feel Index v4 + AA',
-      summary: '严守最小改动边界不乱改无关代码/条款，面对虚构功能如实拒答不瞎编。',
+      metric: `AA 智商指数 64.0 (#2) · Terminal-Bench 4.1 67.3% (#1) · GPQA 96.6%`,
+      source: 'Artificial Analysis v5.0.2 & OpenAI (2026.12)',
+      summary: 'OpenAI 12月最新旗舰，1.05M 上下文、原生音视频感知与 24h 持久模式；Terminal-Bench 登顶且同套餐可用量提升 3 倍。',
       priceSummary: formatExactApiPrice(gptRelay),
       officialUrl: 'https://chatgpt.com/pricing',
       guideAnchor: '/guides#guide-chatgpt',
